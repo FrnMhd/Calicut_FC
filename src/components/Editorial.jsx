@@ -84,7 +84,7 @@ export function Home() {
           </a>
         </div>
         <div className="photolabel">37 / MAXIMILIANO URRUTI</div>
-        <img className="postercrest" src={crest} alt="Calicut concept crest" />
+        <img className="postercrest" src={crest} alt="Calicut Football Club crest" />
       </section>
       <MatchCentre compact />
       <section className="wrap block">

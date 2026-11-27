@@ -18,7 +18,7 @@ Publish the contents of `dist/` to a static host. No API keys or server required
 - `data/fixtures.json` holds the 2026–27 league results and next ties. Scores are in home–away order. League-phase counters are derived from those results. Add confirmed kickoff times as ISO timestamps with an explicit UTC offset, e.g. +05:30. Leave venue or kickoff null while pending. Remove postponed or completed entries from upcoming. Results and scores are editorial updates.
 - `data/squad.json` is a season roster snapshot. Edit the number, name, position, country and optional portrait URL. GK, DEF, MID and FWD are the supported positions.
 - `data/news.json` contains dated stories and their original reports. `data/honours.json` holds the historical honours timeline.
-- TODO: Replace the concept beacon in `public/crest.svg`, palette in `src/style.css`, portrait placeholders and footer partner marks with approved assets. Media credits are displayed in the footer. Confirm publication rights for the editorial images or replace with owned match photography before a public club launch.
+- Club branding uses the supplied lighthouse crest and jersey-derived navy and teal palette. Partner names and roles follow the [2026 SLK sponsorship table](https://en.wikipedia.org/wiki/2026_Super_League_Kerala#Personnel_and_sponsorship). Replace portrait placeholders as images become available.
 - Social embeds load when a visitor selects a network. Direct profile links remain available if the provider restricts embedding.
 
 ## Editorial sources

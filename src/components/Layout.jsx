@@ -13,7 +13,7 @@ export const socials = {
   Facebook: "https://www.facebook.com/calicutfootballclub",
   X: "https://x.com/calicutfc",
 };
-export const crest = import.meta.env.BASE_URL + "crest.svg";
+export const crest = import.meta.env.BASE_URL + "crest.webp";
 export function Brand() {
   return (
     <a
@@ -94,40 +94,29 @@ export function Socials() {
     </div>
   );
 }
+const kitPartners = [
+  ["Aster", "Main kit sponsor"],
+  ["Hyve Sports", "Kit manufacturer"],
+  ["Peekay Steel Castings", "Kit sponsor"],
+  ["IBS Software", "Kit sponsor"],
+  ["IBS Futurepoint", "Kit sponsor"],
+];
+
 export function Footer() {
-  return (
-    <footer>
+  return <footer className="club-footer">
+    <section className="partner-wall" aria-label="Season three kit partners">
       <div className="wrap">
-        <div className="footgrid">
-          <div>
-            <Brand />
-            <p>
-              EMS Corporation Stadium
-              <br />
-              Kozhikode, Kerala, India
-            </p>
-          </div>
-          <div>
-            <h3>Contact the club</h3>
-            <a href="mailto:calicutfootballclub2024@gmail.com">
-              calicutfootballclub2024@gmail.com
-            </a>
-            <Socials />
-          </div>
-          <div>
-            <h3>Club partners</h3>
-            {/* TODO: Replace the reserved partner mark with approved sponsor logos. */}
-            <div className="partner">Partner marks pending</div>
-            <a href="https://www.superleaguekerala.com/">
-              Super League Kerala ↗
-            </a>
-          </div>
-        </div>
-        <div className="credits">
-          Independent supporter project by Rashid · Match photography: Super
-          League Kerala via Football Kerala · Concept crest and colours.
-        </div>
+        <div className="partner-heading"><span>CALICUT FC</span><h2>Club partners</h2><span>SLK / SEASON 03</span></div>
+        <ul>{kitPartners.map(([name,role])=><li key={name}><strong>{name}</strong><small>{role}</small></li>)}</ul>
       </div>
-    </footer>
-  );
+    </section>
+    <div className="wrap">
+      <div className="footer-directory">
+        <div><Brand/><p>EMS Corporation Stadium<br/>Kozhikode, Kerala, India</p></div>
+        <div><h3>Explore the club</h3><div className="footer-links">{Object.entries(pages).map(([key,label])=><a key={key} href={"#/"+key}>{label}</a>)}</div></div>
+        <div><h3>Club channels</h3><Socials/><a href="mailto:calicutfootballclub2024@gmail.com">Contact the club ↗</a></div>
+        <div className="jersey-detail" role="img" aria-label="Navy and teal home jersey with the Calicut lighthouse crest"/></div>
+      <div className="footer-base"><span>Independent supporter project by Rashid</span><a href="https://www.superleaguekerala.com/">Super League Kerala ↗</a></div>
+      <small className="photo-credit">Match photography: Super League Kerala via Football Kerala.</small>
+    </div></footer>;
 }

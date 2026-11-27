@@ -1,13 +1,13 @@
 @import "tailwindcss";
-/* TODO: Replace the concept brand tokens when the official brand guide is supplied. */
+/* Jersey-derived palette from the supplied club photography. */
 :root {
-  --wine: #65172f;
-  --burgundy: #391120;
-  --night: #141216;
-  --sand: #f2cb86;
-  --cream: #faf3e6;
-  --muted: #c8bdc0;
-  --line: #41373d;
+  --teal: #036d77;
+  --deep-navy: #062c42;
+  --night: #061725;
+  --aqua: #49dfcf;
+  --white: #f3fafb;
+  --muted: #b9d1d8;
+  --line: #284b59;
   --display: "Barlow Condensed", sans-serif;
   --body: "Barlow", sans-serif;
   color-scheme: dark;
@@ -18,7 +18,7 @@
 body {
   margin: 0;
   background: var(--night);
-  color: var(--cream);
+  color: var(--white);
   font: 1rem/1.55 var(--body);
 }
 a {
@@ -26,7 +26,7 @@ a {
   text-decoration: none;
 }
 a:hover {
-  color: var(--sand);
+  color: var(--aqua);
 }
 button,
 a {
@@ -37,7 +37,7 @@ button {
 }
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--sand);
+  outline: 3px solid var(--aqua);
   outline-offset: 4px;
 }
 main:focus {
@@ -63,8 +63,8 @@ main:focus {
   letter-spacing: 0.12em;
 }
 .utility {
-  background: #241820;
-  color: #dfc699;
+  background: #082335;
+  color: #a7eee9;
   font-size: 0.65rem;
   padding: 0.37rem 0;
 }
@@ -105,8 +105,8 @@ nav a {
   border-bottom: 3px solid transparent;
 }
 nav a[aria-current] {
-  border-color: var(--sand);
-  color: var(--sand);
+  border-color: var(--aqua);
+  color: var(--aqua);
 }
 .menu {
   display: none;
@@ -116,8 +116,8 @@ nav a[aria-current] {
   left: 1rem;
   top: -6rem;
   z-index: 20;
-  background: var(--cream);
-  color: #161016;
+  background: var(--white);
+  color: #071724;
   padding: 0.6rem;
 }
 .skip:focus {
@@ -127,7 +127,7 @@ nav a[aria-current] {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--burgundy);
+  background: var(--deep-navy);
   min-height: clamp(430px, 38vw, 610px);
   display: flex;
   align-items: center;
@@ -142,17 +142,17 @@ nav a[aria-current] {
     repeating-linear-gradient(
       117deg,
       transparent 0 65px,
-      #ebbd8b0a 66px 67px,
+      #89e8df0a 66px 67px,
       transparent 68px 79px
     ),
-    radial-gradient(ellipse at 43% 90%, #80213d, transparent 65%);
+    radial-gradient(ellipse at 43% 90%, #086371, transparent 65%);
 }
 .heroimage {
   position: absolute;
   inset: 0 0 0 38%;
   z-index: -1;
   clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
-  background: #d3a880;
+  background: #87c7c6;
 }
 .heroimage img {
   width: 100%;
@@ -167,15 +167,15 @@ nav a[aria-current] {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #49102866, transparent 45%),
-    linear-gradient(0deg, #200e19bb, transparent 30%);
+    linear-gradient(90deg, #06384a66, transparent 45%),
+    linear-gradient(0deg, #031525bb, transparent 30%);
 }
 .speedlines {
   position: absolute;
   inset: 0 auto 0 43%;
   width: 8px;
   transform: skew(-16deg);
-  background: var(--sand);
+  background: var(--aqua);
   opacity: 0.8;
   z-index: -1;
 }
@@ -185,14 +185,14 @@ nav a[aria-current] {
 .eyebrow,
 .kicker {
   display: block;
-  color: var(--sand);
+  color: var(--aqua);
 }
 .eyebrow i,
 .matchtag i {
   display: inline-block;
   width: 7px;
   height: 7px;
-  background: var(--sand);
+  background: var(--aqua);
   margin-right: 6px;
 }
 .eyebrow span,
@@ -224,14 +224,14 @@ h1 {
 .hero h1 em {
   display: inline-block;
   font-style: normal;
-  color: var(--sand);
+  color: var(--aqua);
   font-size: 0.68em;
 }
 .hero h1 > span,
 .sectionhead h2 span,
 .fanbanner h2 span,
 .pagehead em {
-  color: var(--sand);
+  color: var(--aqua);
   font-style: normal;
 }
 .hero p {
@@ -239,8 +239,8 @@ h1 {
   margin: 0 0 24px;
 }
 .button {
-  background: var(--sand);
-  color: #251517;
+  background: var(--aqua);
+  color: #032231;
   display: inline-flex;
   align-items: center;
   gap: 30px;
@@ -251,7 +251,7 @@ h1 {
 .button:hover,
 .button:focus-visible {
   background: white;
-  color: var(--wine);
+  color: var(--teal);
 }
 .photolabel {
   position: absolute;
@@ -268,8 +268,8 @@ h1 {
   transform: rotate(5deg);
 }
 .matchbar {
-  background: #271b22;
-  border-block: 1px solid #594047;
+  background: #092b3c;
+  border-block: 1px solid #276170;
 }
 .scoreline {
   justify-content: space-between;
@@ -277,7 +277,7 @@ h1 {
   min-height: 92px;
 }
 .matchtag {
-  color: var(--sand);
+  color: var(--aqua);
   white-space: nowrap;
 }
 .matchtag i {
@@ -298,8 +298,8 @@ h1 {
   font: 700 clamp(1.1rem, 2vw, 1.8rem)/1.1 var(--display);
 }
 .scoreteams b {
-  background: var(--sand);
-  color: #28121e;
+  background: var(--aqua);
+  color: #052738;
   padding: 8px 14px;
   white-space: nowrap;
 }
@@ -308,7 +308,7 @@ h1 {
 .story strong,
 .upcoming > a,
 .feed > a {
-  color: var(--sand);
+  color: var(--aqua);
 }
 .block,
 .archive,
@@ -339,7 +339,7 @@ p {
   margin: 0.8em 0 1.1em;
 }
 .hero p {
-  color: var(--cream);
+  color: var(--white);
 }
 .newsgrid,
 .archivegrid,
@@ -357,7 +357,7 @@ p {
 }
 .story {
   display: block;
-  border-top: 2px solid var(--wine);
+  border-top: 2px solid var(--teal);
   padding-bottom: 12px;
 }
 .story img,
@@ -368,7 +368,7 @@ p {
   object-fit: cover;
 }
 .metadata {
-  color: var(--sand);
+  color: var(--aqua);
   text-transform: uppercase;
   font-size: 0.66rem;
   margin: 17px 0 8px;
@@ -381,7 +381,7 @@ p {
 }
 .archive,
 .fanbanner {
-  background: var(--burgundy);
+  background: var(--deep-navy);
 }
 .archivegrid,
 .clubintro,
@@ -390,23 +390,23 @@ p {
   align-items: center;
 }
 .archivegrid h2 {
-  color: var(--sand);
+  color: var(--aqua);
 }
 .stats > div {
-  border-top: 2px solid var(--wine);
+  border-top: 2px solid var(--teal);
   padding: 10px 0;
 }
 .stats b {
   display: block;
   font: 800 4.8rem/1 var(--display);
-  color: var(--sand);
+  color: var(--aqua);
 }
 .nextgrid,
 .upcoming {
   margin-block: 35px;
   padding: 25px;
-  background: #251d23;
-  border-left: 3px solid var(--sand);
+  background: #0d2b3c;
+  border-left: 3px solid var(--aqua);
 }
 .quicklinks a,
 .rivals span {
@@ -415,7 +415,7 @@ p {
   border-bottom: 1px solid var(--line);
 }
 footer {
-  background: #201a1e;
+  background: #081c2b;
   border-top: 1px solid var(--line);
 }
 .footgrid {
@@ -435,7 +435,7 @@ footer {
   margin-top: 15px;
 }
 .socials b {
-  color: var(--sand);
+  color: var(--aqua);
   margin-right: 4px;
 }
 .credits {
@@ -447,7 +447,7 @@ footer {
   padding-top: 15px;
 }
 .partner {
-  border: 1px dashed #76656d;
+  border: 1px dashed #567780;
   padding: 0.6rem;
   margin-bottom: 0.75rem;
   color: var(--muted);
@@ -455,8 +455,8 @@ footer {
 }
 .pagehead {
   background:
-    repeating-linear-gradient(115deg, transparent 0 80px, #f4c4870b 81px 83px),
-    var(--burgundy);
+    repeating-linear-gradient(115deg, transparent 0 80px, #74eae20b 81px 83px),
+    var(--deep-navy);
   padding: 45px 0;
 }
 .pagehead h1,
@@ -476,7 +476,7 @@ footer {
   border-bottom: 1px solid var(--line);
 }
 .timeline > b {
-  color: var(--sand);
+  color: var(--aqua);
   font: 700 3rem var(--display);
 }
 .result {
@@ -492,12 +492,12 @@ footer {
   text-align: right;
 }
 .filters button {
-  border: 1px solid #73636b;
+  border: 1px solid #567c89;
   padding: 10px 14px;
   letter-spacing: 0.03em;
 }
 .filters button[aria-pressed="true"] {
-  background: var(--sand);
+  background: var(--aqua);
   color: var(--night);
 }
 .playergrid {
@@ -513,8 +513,8 @@ footer {
   place-items: center;
   background: repeating-linear-gradient(
     120deg,
-    #331922 0 26px,
-    #3c1c28 26px 29px
+    #053044 0 26px,
+    #073f51 26px 29px
   );
   height: 150px;
   margin-bottom: 12px;
@@ -538,8 +538,8 @@ footer {
     16% 46%,
     0 29%
   );
-  background: var(--wine);
-  color: var(--sand);
+  background: var(--teal);
+  color: var(--aqua);
   width: 120px;
   height: 110px;
   font: 800 3rem var(--display);
@@ -586,7 +586,7 @@ footer {
     top: 100%;
     left: -5.6%;
     right: -5.6%;
-    background: #211b20;
+    background: #092233;
     z-index: 10;
     padding: 8px 5%;
     gap: 0;
@@ -605,7 +605,7 @@ footer {
     opacity: 0.78;
   }
   .heroimage:after {
-    background: linear-gradient(90deg, #3b1022 0%, #3b102258 55%, transparent);
+    background: linear-gradient(90deg, #062c40 0%, #062c4058 55%, transparent);
   }
   .herocontent {
     align-self: end;
@@ -679,7 +679,7 @@ footer {
     object-position: 48% 30%;
   }
   .heroimage:after {
-    background: linear-gradient(0deg, #371020 0%, #371020cc 36%, #37102028 73%);
+    background: linear-gradient(0deg, #032437 0%, #032437cc 36%, #03243728 73%);
   }
   .hero h1 {
     font-size: 17vw;
@@ -739,3 +739,25 @@ footer {
     font-size: 0.65rem;
   }
 }
+
+.club-footer{padding:0 0 24px;background:var(--night)}
+.partner-wall{background:#f1f7f7;color:#052b3e;padding:38px 0 42px;border-top:5px solid #00aaad}
+.partner-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #c1d6d8;padding-bottom:20px}
+.partner-heading h2{font-size:clamp(2rem,4vw,3.6rem)}
+.partner-heading>span,.partner-wall small{font-size:.76rem;letter-spacing:.1em;font-weight:600}
+.partner-wall ul{display:flex;justify-content:center;flex-wrap:wrap;margin-top:25px;gap:20px 0}
+.partner-wall li{flex:1 1 145px;text-align:center;padding:8px 12px;border-left:1px solid #c1d6d8}
+.partner-wall li:first-child{border-left:0}
+.partner-wall strong{display:block;font:700 clamp(1.5rem,2.4vw,2.35rem)/1.15 var(--display)}
+.partner-wall small{display:block;color:#365b64;letter-spacing:.03em;margin-top:6px}
+.footer-directory{display:grid;grid-template-columns:1.1fr 1fr 1fr .8fr;gap:30px;padding:42px 0}
+.footer-directory h3{font-size:1.4rem;margin-bottom:12px}
+.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.footer-directory .socials{margin:0 0 14px}
+.footer-base{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+.photo-credit{color:var(--muted)}
+.jersey-detail{min-height:140px;background:url('./assets/home-kit.webp') center 46%/cover;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.postercrest{transform:none;filter:drop-shadow(0 2px 3px #001522)}
+.brand img{object-fit:contain}
+@media(max-width:780px){.footer-directory{grid-template-columns:1fr 1fr}.partner-wall li{border:0}}
+@media(max-width:480px){.footer-directory{gap:22px 14px}.footer-links{grid-template-columns:1fr}.partner-heading>span:first-child{display:none}.partner-heading h2{font-size:2rem}}
