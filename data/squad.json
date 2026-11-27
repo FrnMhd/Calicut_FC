@@ -4,216 +4,436 @@
     "position": "GK",
     "country": "IND",
     "name": "Debnath Mondal",
-    "photo": null
+    "photo": null,
+    "slug": "debnath-mondal"
   },
   {
     "number": 2,
     "position": "DEF",
     "country": "IND",
     "name": "Tluangpuia",
-    "photo": null
+    "photo": null,
+    "slug": "tluangpuia"
   },
   {
     "number": 6,
     "position": "DEF",
     "country": "ARG",
     "name": "Alexis Sosa",
-    "photo": null
+    "photo": "players/alexis-sosa.webp",
+    "slug": "alexis-sosa",
+    "leagueName": "Alexis Gastón Sosa",
+    "stats": {
+      "Match Played": 7,
+      "Minutes": 576,
+      "Goals": 1,
+      "Assists": 0,
+      "Passes completed": 216,
+      "Interceptions": 20
+    }
   },
   {
     "number": 7,
     "position": "MID",
     "country": "ARG",
     "name": "Máximo García",
-    "photo": null
+    "photo": null,
+    "slug": "maximo-garcia"
   },
   {
     "number": 9,
     "position": "FWD",
     "country": "BRA",
     "name": "Léo David",
-    "photo": null
+    "photo": "players/leo-david.webp",
+    "slug": "leo-david",
+    "leagueName": "Leonardo David Do Espírito Santo",
+    "stats": {
+      "Match Played": 9,
+      "Minutes": 606,
+      "Goals": 6,
+      "Assists": 1,
+      "Passes completed": 96,
+      "Interceptions": 2
+    }
   },
   {
     "number": 10,
     "position": "MID",
     "country": "ARG",
     "name": "Federico Boasso",
-    "photo": null
+    "photo": "players/federico-boasso.webp",
+    "slug": "federico-boasso",
+    "leagueName": "Federico Herman Boasso Fleury",
+    "stats": {
+      "Match Played": 7,
+      "Minutes": 657,
+      "Goals": 3,
+      "Assists": 3,
+      "Passes completed": 228,
+      "Interceptions": 8
+    }
   },
   {
     "number": 11,
     "position": "FWD",
     "country": "IND",
     "name": "Gani Nigam",
-    "photo": null
+    "photo": null,
+    "slug": "gani-nigam"
   },
   {
     "number": 12,
     "position": "MID",
     "country": "IND",
     "name": "Naseeb Rahman",
-    "photo": null
+    "photo": "players/naseeb-rahman.webp",
+    "slug": "naseeb-rahman",
+    "leagueName": "Naseeb Rahman",
+    "stats": {
+      "Match Played": 2,
+      "Minutes": 100,
+      "Goals": 0,
+      "Assists": 0,
+      "Passes completed": 55,
+      "Interceptions": 4
+    }
   },
   {
     "number": 13,
     "position": "FWD",
     "country": "IND",
     "name": "Ajith KR",
-    "photo": null
+    "photo": "players/ajith-kr.webp",
+    "slug": "ajith-kr",
+    "leagueName": "Ajith K R",
+    "stats": {
+      "Match Played": 4,
+      "Minutes": 86,
+      "Goals": 0,
+      "Assists": 0,
+      "Passes completed": 14,
+      "Interceptions": 0
+    }
   },
   {
     "number": 14,
     "position": "MID",
     "country": "IND",
     "name": "Arun Kumar",
-    "photo": null
+    "photo": "players/arun-kumar.webp",
+    "slug": "arun-kumar",
+    "leagueName": "Arun Kumar D",
+    "stats": {
+      "Match Played": 5,
+      "Minutes": 268,
+      "Goals": 0,
+      "Assists": 0,
+      "Passes completed": 93,
+      "Interceptions": 8
+    }
   },
   {
     "number": 15,
     "position": "MID",
     "country": "IND",
     "name": "Emil Benny",
-    "photo": null
+    "photo": "players/emil-benny.webp",
+    "slug": "emil-benny",
+    "leagueName": "Emil Benny",
+    "stats": {
+      "Match Played": 3,
+      "Minutes": 111,
+      "Goals": 1,
+      "Assists": 2,
+      "Passes completed": 31,
+      "Interceptions": 1
+    }
   },
   {
     "number": 17,
     "position": "MID",
     "country": "IND",
     "name": "Andrews A",
-    "photo": null
+    "photo": "players/andrews-a.webp",
+    "slug": "andrews-a",
+    "leagueName": "Andrews A",
+    "stats": {
+      "Match Played": 5,
+      "Minutes": 211,
+      "Goals": 1,
+      "Assists": 0,
+      "Passes completed": 41,
+      "Interceptions": 8
+    }
   },
   {
     "number": 18,
     "position": "MID",
     "country": "IND",
     "name": "Riyas PT",
-    "photo": null
+    "photo": "players/riyas-pt.webp",
+    "slug": "riyas-pt",
+    "leagueName": "Muhammed Riyas Pt",
+    "stats": {
+      "Match Played": 9,
+      "Minutes": 889,
+      "Goals": 0,
+      "Assists": 1,
+      "Passes completed": 344,
+      "Interceptions": 42
+    }
   },
   {
     "number": 19,
     "position": "FWD",
     "country": "IND",
     "name": "Muhammed Ashique",
-    "photo": null
+    "photo": "players/muhammed-ashique.webp",
+    "slug": "muhammed-ashique",
+    "leagueName": "Muhammed K Ashique",
+    "stats": {
+      "Match Played": 9,
+      "Minutes": 441,
+      "Goals": 0,
+      "Assists": 2,
+      "Passes completed": 113,
+      "Interceptions": 3
+    }
   },
   {
     "number": 21,
     "position": "GK",
     "country": "IND",
     "name": "Loitongbam Bishorjit Singh",
-    "photo": null
+    "photo": "players/loitongbam-bishorjit-singh.webp",
+    "slug": "loitongbam-bishorjit-singh",
+    "leagueName": "Loitongbam Bishorjit Singh",
+    "stats": {
+      "Match Played": 2,
+      "Minutes": 147,
+      "Goals": 0,
+      "Assists": 0,
+      "Passes completed": 18,
+      "Saves": 3
+    }
   },
   {
     "number": 22,
     "position": "MID",
     "country": "ARG",
     "name": "Agustín Villalobos",
-    "photo": null
+    "photo": "players/agustin-villalobos.webp",
+    "slug": "agustin-villalobos",
+    "leagueName": "Manuel Agustín Villalobos",
+    "stats": {
+      "Match Played": 8,
+      "Minutes": 744,
+      "Goals": 0,
+      "Assists": 1,
+      "Passes completed": 313,
+      "Interceptions": 25
+    }
   },
   {
     "number": 23,
     "position": "GK",
     "country": "IND",
     "name": "Fayad Firoz",
-    "photo": null
+    "photo": null,
+    "slug": "fayad-firoz"
   },
   {
     "number": 24,
     "position": "DEF",
     "country": "IND",
     "name": "Muhammed Ameen",
-    "photo": null
+    "photo": null,
+    "slug": "muhammed-ameen"
   },
   {
     "number": 25,
     "position": "DEF",
     "country": "IND",
     "name": "Cirin Varghese",
-    "photo": null
+    "photo": null,
+    "slug": "cirin-varghese"
   },
   {
     "number": 28,
     "position": "FWD",
     "country": "IND",
     "name": "Prasanth Mohan",
-    "photo": null
+    "photo": "players/prasanth-mohan.webp",
+    "slug": "prasanth-mohan",
+    "leagueName": "Prasanth Karuthadathkuni Mohan",
+    "stats": {
+      "Match Played": 8,
+      "Minutes": 497,
+      "Goals": 2,
+      "Assists": 0,
+      "Passes completed": 114,
+      "Interceptions": 7
+    }
   },
   {
     "number": 29,
     "position": "FWD",
     "country": "IND",
     "name": "Calwin Thomas",
-    "photo": null
+    "photo": "players/calwin-thomas.webp",
+    "slug": "calwin-thomas",
+    "leagueName": "Calwin Thomas",
+    "stats": {
+      "Match Played": 8,
+      "Minutes": 671,
+      "Goals": 1,
+      "Assists": 2,
+      "Passes completed": 143,
+      "Interceptions": 12
+    }
   },
   {
     "number": 31,
     "position": "DEF",
     "country": "IND",
     "name": "Manoj Markose",
-    "photo": null
+    "photo": "players/manoj-markose.webp",
+    "slug": "manoj-markose",
+    "leagueName": "Manoj M",
+    "stats": {
+      "Match Played": 6,
+      "Minutes": 553,
+      "Goals": 0,
+      "Assists": 0,
+      "Passes completed": 164,
+      "Interceptions": 23
+    }
   },
   {
     "number": 32,
     "position": "GK",
     "country": "IND",
     "name": "Mirshad Michu",
-    "photo": null
+    "photo": "players/mirshad-michu.webp",
+    "slug": "mirshad-michu",
+    "leagueName": "Mirshad Koottappunna Michu",
+    "stats": {
+      "Match Played": 8,
+      "Minutes": 773,
+      "Goals": 0,
+      "Assists": 0,
+      "Passes completed": 144,
+      "Saves": 23
+    }
   },
   {
     "number": 37,
     "position": "FWD",
     "country": "ARG",
     "name": "Maximiliano Urruti",
-    "photo": null
+    "photo": "players/maximiliano-urruti.webp",
+    "slug": "maximiliano-urruti",
+    "leagueName": "Maximiliano Nicolás Urruti Mussa",
+    "stats": {
+      "Match Played": 8,
+      "Minutes": 689,
+      "Goals": 6,
+      "Assists": 3,
+      "Passes completed": 173,
+      "Interceptions": 11
+    }
   },
   {
     "number": 45,
     "position": "MID",
     "country": "IND",
     "name": "Anin Muhammed",
-    "photo": null
+    "photo": null,
+    "slug": "anin-muhammed"
   },
   {
     "number": 47,
     "position": "FWD",
     "country": "IND",
     "name": "Muhammed Roshal",
-    "photo": null
+    "photo": "players/muhammed-roshal.webp",
+    "slug": "muhammed-roshal",
+    "leagueName": "Muhammed Roshal P P",
+    "stats": {
+      "Match Played": 1,
+      "Minutes": 35,
+      "Goals": 0,
+      "Assists": 0,
+      "Passes completed": 20,
+      "Interceptions": 0
+    }
   },
   {
     "number": 60,
     "position": "MID",
     "country": "IND",
     "name": "Girik Khosla",
-    "photo": null
+    "photo": "players/girik-khosla.webp",
+    "slug": "girik-khosla",
+    "leagueName": "Girik Mahesh Khosla",
+    "stats": {
+      "Match Played": 4,
+      "Minutes": 167,
+      "Goals": 0,
+      "Assists": 0,
+      "Passes completed": 40,
+      "Interceptions": 0
+    }
   },
   {
     "number": 77,
     "position": "FWD",
     "country": "IND",
     "name": "Muhammed Shadhil",
-    "photo": null
+    "photo": null,
+    "slug": "muhammed-shadhil"
   },
   {
     "number": 79,
     "position": "MID",
     "country": "IND",
     "name": "Jobin J",
-    "photo": null
+    "photo": null,
+    "slug": "jobin-j"
   },
   {
     "number": 80,
     "position": "MID",
     "country": "IND",
     "name": "Ajad Shaheem",
-    "photo": null
+    "photo": "players/ajad-shaheem.webp",
+    "slug": "ajad-shaheem",
+    "leagueName": "Ajad Saheem",
+    "stats": {
+      "Match Played": 1,
+      "Minutes": 20,
+      "Goals": 0,
+      "Assists": 0,
+      "Passes completed": 8,
+      "Interceptions": 0
+    }
   },
   {
     "number": 99,
     "position": "DEF",
     "country": "IND",
     "name": "Ankit Mukherjee",
-    "photo": null
+    "photo": "players/ankit-mukherjee.webp",
+    "slug": "ankit-mukherjee",
+    "leagueName": "Ankit Mukherjee",
+    "stats": {
+      "Match Played": 7,
+      "Minutes": 698,
+      "Goals": 0,
+      "Assists": 0,
+      "Passes completed": 282,
+      "Interceptions": 16
+    }
   }
 ]

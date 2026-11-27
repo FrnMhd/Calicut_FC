@@ -9,6 +9,7 @@ import { Header, Footer, pages } from "./components/Layout";
 import { Home, Club, NewsGrid } from "./components/Editorial";
 import { Squad, Fans } from "./components/Community";
 import { MatchCentre } from "./components/Matches";
+import { PlayerProfile, playerForRoute } from "./components/Players";
 const routes = {
   club: Club,
   news: NewsGrid,
@@ -30,6 +31,7 @@ function App() {
   const [page, setPage] = useState(current),
     main = useRef(null),
     previous = useRef(page);
+  const player = playerForRoute(page);
   useEffect(() => {
     const change = () => setPage(current());
     window.addEventListener("hashchange", change);
@@ -37,7 +39,8 @@ function App() {
   }, []);
   useEffect(() => {
     document.title =
-      (pages[page] || "Page unavailable") + " · Calicut Football Club";
+      (player?.name || pages[page] || "Page unavailable") +
+      " · Calicut Football Club";
     if (previous.current !== page) {
       main.current.focus({ preventScroll: true });
       window.scrollTo(0, 0);
@@ -61,7 +64,7 @@ function App() {
       .querySelectorAll(".story,.archivegrid,.timeline")
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [page]);
+  }, [page, player]);
   const Page = Object.hasOwn(routes, page) ? routes[page] : null;
   return (
     <>
@@ -75,10 +78,12 @@ function App() {
       >
         Skip to content
       </a>
-      <Header page={page} />
+      <Header page={player ? "squad" : page} />
       <main id="main" tabIndex="-1" ref={main}>
         {page === "home" ? (
           <Home />
+        ) : player ? (
+          <PlayerProfile player={player} />
         ) : Page ? (
           <>
             <div className="pagehead">

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import squad from "../../data/squad.json";
 import { Socials, socials } from "./Layout";
+import { PlayerCard } from "./Players";
 const positions = {
   All: "All positions",
   GK: "Goalkeepers",
@@ -8,7 +9,6 @@ const positions = {
   MID: "Midfielders",
   FWD: "Forwards",
 };
-const nations = { IND: "🇮🇳 India", ARG: "🇦🇷 Argentina", BRA: "🇧🇷 Brazil" };
 export function Squad() {
   const [filter, setFilter] = useState("All");
   const players = squad.filter(
@@ -30,25 +30,9 @@ export function Squad() {
       <p role="status">
         {players.length} players · Season 2026–27 roster archive
       </p>
-      <div className="playergrid">
+      <div className="roster-list">
         {players.map((p) => (
-          <article key={p.number} className="player">
-            <div className="kit">
-              {/* TODO: Set photo in data/squad.json to an approved portrait URL. */}
-              {p.photo ? (
-                <img src={p.photo} alt={p.name} />
-              ) : (
-                <span aria-label={"Shirt number " + p.number}>{p.number}</span>
-              )}
-            </div>
-            <div>
-              <span className="kicker">
-                {p.position} / {nations[p.country]}
-              </span>
-              <h3>{p.name}</h3>
-              {p.photo && <small>Shirt {p.number}</small>}
-            </div>
-          </article>
+          <PlayerCard key={p.slug} player={p} />
         ))}
       </div>
     </>

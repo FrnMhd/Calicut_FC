@@ -1,0 +1,304 @@
+.roster-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 20px;
+}
+.roster-card {
+  display: block;
+  color: var(--white);
+  background: #0b2a3a;
+  border-bottom: 2px solid #126371;
+  position: relative;
+}
+.roster-art,
+.portrait-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(113deg, transparent 0 55px, #aaf9f910 56px 57px),
+    linear-gradient(138deg, #073041, #117d84);
+}
+.roster-art {
+  height: clamp(175px, 17vw, 250px);
+}
+.player-photo {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  position: relative;
+  transition: transform 0.25s;
+}
+.roster-card:hover .player-photo {
+  transform: scale(1.035);
+}
+.roster-caption {
+  padding: 17px 34px 18px 15px;
+  position: relative;
+}
+.roster-caption h3 {
+  font-size: clamp(1.45rem, 2.2vw, 2.15rem);
+  margin-top: 5px;
+}
+.card-arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 17px;
+  color: var(--aqua);
+}
+.card-no,
+.portrait-stage > span {
+  position: absolute;
+  top: -0.11em;
+  left: 0.05em;
+  line-height: 1;
+  font-family: var(--display);
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1px #b9fffa65;
+}
+.card-no {
+  font-size: 7rem;
+}
+.player-label,
+.sheet-kicker {
+  font: 600 0.77rem/1.35 var(--body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aqua);
+}
+.shirt-art {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.shirt-art > div {
+  height: 80%;
+  aspect-ratio: 1.12;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2%;
+  background:
+    linear-gradient(100deg, #00192850, transparent 45%, #00192850),
+    repeating-linear-gradient(90deg, #099fa3 0 15%, #05304b 15% 30%);
+  clip-path: polygon(
+    31% 4%,
+    40% 0,
+    46% 7%,
+    54% 7%,
+    60% 0,
+    69% 4%,
+    81% 8%,
+    100% 29%,
+    85% 46%,
+    74% 36%,
+    75% 96%,
+    26% 96%,
+    26% 36%,
+    15% 46%,
+    0 29%,
+    19% 8%
+  );
+  filter: drop-shadow(0 4px 5px #001928);
+}
+.shirt-art img {
+  height: clamp(20px, 2.4vw, 38px);
+  width: auto;
+}
+.shirt-art b {
+  font: 800 clamp(2.5rem, 4vw, 6rem)/1 var(--display);
+  color: white;
+  text-shadow: 1px 2px #05304b;
+}
+.profile-cover {
+  background: linear-gradient(112deg, #071b29 36%, #0b4353);
+  overflow: hidden;
+}
+.profile-frame {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  min-height: clamp(370px, 36vw, 560px);
+}
+.profile-copy {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding: 30px 0;
+}
+.profile-back {
+  display: inline-block;
+  margin-bottom: clamp(25px, 4vw, 60px);
+  font-weight: 600;
+}
+.profile-copy h1 {
+  font-size: clamp(3.8rem, 8.7vw, 9.3rem);
+  letter-spacing: -0.035em;
+  line-height: 0.86;
+  overflow-wrap: anywhere;
+  color: var(--aqua);
+}
+.profile-copy h1 span {
+  display: block;
+  font-size: 0.46em;
+  color: var(--white);
+  margin-bottom: 0.27em;
+}
+.profile-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font-weight: 600;
+}
+.profile-meta b {
+  background: var(--aqua);
+  color: #042635;
+  padding: 2px 8px;
+}
+.profile-meta i {
+  height: 1em;
+  border-left: 1px solid #618d96;
+}
+.portrait-stage {
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+.portrait-stage > span {
+  font-size: clamp(12rem, 28vw, 29rem);
+  left: 12%;
+  top: 0;
+}
+.portrait-stage .player-photo,
+.portrait-stage .shirt-art {
+  position: absolute;
+  inset: 0;
+}
+.portrait-stage .player-photo {
+  object-position: 65% bottom;
+}
+.portrait-stage .shirt-art {
+  padding-left: 10%;
+}
+.profile-sheet {
+  background: #eff7f6;
+  color: #072a3a;
+  padding: clamp(30px, 5vw, 75px) 0;
+}
+.profile-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8%;
+}
+.sheet-kicker {
+  color: #046b67;
+}
+.profile-sheet h2 {
+  font-size: clamp(2rem, 3.5vw, 3.8rem);
+  margin: 10px 0 18px;
+}
+.dossier div {
+  border-bottom: 1px solid #c1d5d4;
+  padding: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dossier dd {
+  text-align: right;
+  font-weight: 600;
+}
+.role-map {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.role-map svg {
+  width: 110px;
+}
+.player-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.player-stats div {
+  padding: 6px 0;
+  border-top: 2px solid #83bab6;
+}
+.player-stats dd {
+  font: 700 2.8rem/1.2 var(--display);
+  color: #065d60;
+}
+.profile-sheet p {
+  color: #38595f;
+}
+.league-record {
+  color: #05605e;
+  text-decoration: underline;
+}
+.league-record:hover {
+  color: #093748;
+}
+@media (max-width: 640px) {
+  .roster-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .roster-art {
+    height: 150px;
+  }
+  .roster-caption {
+    padding: 12px 17px 12px 10px;
+  }
+  .card-arrow {
+    right: 5px;
+    bottom: 10px;
+  }
+  .roster-caption .player-label {
+    font-size: 0.62rem;
+  }
+  .profile-frame {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .profile-copy {
+    padding: 16px 0 0;
+  }
+  .profile-back {
+    margin-bottom: 8px;
+  }
+  .portrait-stage {
+    height: 245px;
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .portrait-stage > span {
+    font-size: 15rem;
+  }
+  .profile-columns {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .profile-copy h1 {
+    font-size: clamp(3.2rem, 14vw, 5rem);
+  }
+  .player-stats {
+    gap: 10px;
+  }
+  .player-stats dt {
+    font-size: 0.9rem;
+  }
+  .profile-cover {
+    padding-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roster-card .player-photo {
+    transition: none;
+    transform: none;
+  }
+}
