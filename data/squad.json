@@ -1,0 +1,219 @@
+[
+  {
+    "number": 1,
+    "position": "GK",
+    "country": "IND",
+    "name": "Debnath Mondal",
+    "photo": null
+  },
+  {
+    "number": 2,
+    "position": "DEF",
+    "country": "IND",
+    "name": "Tluangpuia",
+    "photo": null
+  },
+  {
+    "number": 6,
+    "position": "DEF",
+    "country": "ARG",
+    "name": "Alexis Sosa",
+    "photo": null
+  },
+  {
+    "number": 7,
+    "position": "MID",
+    "country": "ARG",
+    "name": "Máximo García",
+    "photo": null
+  },
+  {
+    "number": 9,
+    "position": "FWD",
+    "country": "BRA",
+    "name": "Léo David",
+    "photo": null
+  },
+  {
+    "number": 10,
+    "position": "MID",
+    "country": "ARG",
+    "name": "Federico Boasso",
+    "photo": null
+  },
+  {
+    "number": 11,
+    "position": "FWD",
+    "country": "IND",
+    "name": "Gani Nigam",
+    "photo": null
+  },
+  {
+    "number": 12,
+    "position": "MID",
+    "country": "IND",
+    "name": "Naseeb Rahman",
+    "photo": null
+  },
+  {
+    "number": 13,
+    "position": "FWD",
+    "country": "IND",
+    "name": "Ajith KR",
+    "photo": null
+  },
+  {
+    "number": 14,
+    "position": "MID",
+    "country": "IND",
+    "name": "Arun Kumar",
+    "photo": null
+  },
+  {
+    "number": 15,
+    "position": "MID",
+    "country": "IND",
+    "name": "Emil Benny",
+    "photo": null
+  },
+  {
+    "number": 17,
+    "position": "MID",
+    "country": "IND",
+    "name": "Andrews A",
+    "photo": null
+  },
+  {
+    "number": 18,
+    "position": "MID",
+    "country": "IND",
+    "name": "Riyas PT",
+    "photo": null
+  },
+  {
+    "number": 19,
+    "position": "FWD",
+    "country": "IND",
+    "name": "Muhammed Ashique",
+    "photo": null
+  },
+  {
+    "number": 21,
+    "position": "GK",
+    "country": "IND",
+    "name": "Loitongbam Bishorjit Singh",
+    "photo": null
+  },
+  {
+    "number": 22,
+    "position": "MID",
+    "country": "ARG",
+    "name": "Agustín Villalobos",
+    "photo": null
+  },
+  {
+    "number": 23,
+    "position": "GK",
+    "country": "IND",
+    "name": "Fayad Firoz",
+    "photo": null
+  },
+  {
+    "number": 24,
+    "position": "DEF",
+    "country": "IND",
+    "name": "Muhammed Ameen",
+    "photo": null
+  },
+  {
+    "number": 25,
+    "position": "DEF",
+    "country": "IND",
+    "name": "Cirin Varghese",
+    "photo": null
+  },
+  {
+    "number": 28,
+    "position": "FWD",
+    "country": "IND",
+    "name": "Prasanth Mohan",
+    "photo": null
+  },
+  {
+    "number": 29,
+    "position": "FWD",
+    "country": "IND",
+    "name": "Calwin Thomas",
+    "photo": null
+  },
+  {
+    "number": 31,
+    "position": "DEF",
+    "country": "IND",
+    "name": "Manoj Markose",
+    "photo": null
+  },
+  {
+    "number": 32,
+    "position": "GK",
+    "country": "IND",
+    "name": "Mirshad Michu",
+    "photo": null
+  },
+  {
+    "number": 37,
+    "position": "FWD",
+    "country": "ARG",
+    "name": "Maximiliano Urruti",
+    "photo": null
+  },
+  {
+    "number": 45,
+    "position": "MID",
+    "country": "IND",
+    "name": "Anin Muhammed",
+    "photo": null
+  },
+  {
+    "number": 47,
+    "position": "FWD",
+    "country": "IND",
+    "name": "Muhammed Roshal",
+    "photo": null
+  },
+  {
+    "number": 60,
+    "position": "MID",
+    "country": "IND",
+    "name": "Girik Khosla",
+    "photo": null
+  },
+  {
+    "number": 77,
+    "position": "FWD",
+    "country": "IND",
+    "name": "Muhammed Shadhil",
+    "photo": null
+  },
+  {
+    "number": 79,
+    "position": "MID",
+    "country": "IND",
+    "name": "Jobin J",
+    "photo": null
+  },
+  {
+    "number": 80,
+    "position": "MID",
+    "country": "IND",
+    "name": "Ajad Shaheem",
+    "photo": null
+  },
+  {
+    "number": 99,
+    "position": "DEF",
+    "country": "IND",
+    "name": "Ankit Mukherjee",
+    "photo": null
+  }
+]

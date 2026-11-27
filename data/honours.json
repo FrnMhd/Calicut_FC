@@ -1,0 +1,21 @@
+[
+  {
+    "season": 1,
+    "year": 2024,
+    "honour": "Super League Kerala champions",
+    "date": "2024-11-10",
+    "opponent": "Forca Kochi FC",
+    "score": [2, 1],
+    "venue": "EMS Corporation Stadium, Kozhikode",
+    "summary": "Calicut won the inaugural final in front of their home crowd."
+  },
+  {
+    "season": 3,
+    "year": 2026,
+    "honour": "White Gold Super League Kerala Shield",
+    "opponent": "Kannur Warriors FC",
+    "score": [5, 0],
+    "summary": "Maximiliano Urruti scored a hat-trick as Calicut secured the league-phase shield with two rounds to play.",
+    "source": "https://footballkerala.com/clubs/calicut-fc/"
+  }
+]
