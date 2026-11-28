@@ -1,5 +1,5 @@
-export const origin = "https://calicut-fc.vercel.app";
-export const canonical = page => origin + (page === "home" ? "/" : "/" + page);
+import { origin, canonical } from "../src/seo/routes.mjs";
+export { origin, canonical };
 export function structuredData(page, metadata, squad) {
   const url = canonical(page);
   const [name, description] = metadata[page];

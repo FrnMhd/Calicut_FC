@@ -5,6 +5,8 @@ import { pathToFileURL } from "node:url";
 import { origin as base, canonical, structuredData, serializeJsonLd } from "./structured-data.mjs";
 import { pageSocialImage, socialFiles } from "./page-social.mjs";
 import { imageManifest } from "./image-dimensions.mjs";
+import { robotsDirective, sitemapXml } from "../src/seo/routes.mjs";
+const robots = robotsDirective(process.env.VERCEL_ENV);
 const squad = JSON.parse(await readFile("data/squad.json", "utf8"));
 process.env.VITE_BUILD_TIME = String(Date.now());
 await build();
@@ -13,7 +15,7 @@ for(const file of socialFiles) await copyFile("src/assets/"+file,"dist/social/"+
 const dimensions=imageManifest();
 await build({ build: { copyPublicDir: false, ssr: "src/entry-server.jsx", outDir: ".prerender", emptyOutDir: true } });
 const { render, metadata } = await import(pathToFileURL(resolve(".prerender/entry-server.js")).href);
-const template = await readFile("dist/index.html", "utf8");
+const template = (await readFile("dist/index.html", "utf8")).replace(/(<meta name="robots" content=")[^"]*(")/, (_,a,b)=>a+robots+b);
 const esc = s => String(s).replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 for (const [page, [title, description]] of Object.entries(metadata)) {
   const url = canonical(page);
@@ -36,7 +38,8 @@ for (const [page, [title, description]] of Object.entries(metadata)) {
   await mkdir(dirname(file), {recursive:true});
   await writeFile(file, html);
 }
-await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(metadata).map(p=>'  <url><loc>'+base+(p==="home"?"/":"/"+p)+'</loc></url>').join("\n")+'\n</urlset>\n');
-await writeFile("dist/404.html", template.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "").replace(/<link rel="canonical"[^>]*>/, "").replace(/<meta (?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>/g, "").replace(/<title>[^<]*<\/title>/, "<title>Page unavailable | Calicut FC</title>").replace(/(<meta name="robots" content=")[^"]*(")/, "$1noindex$2").replace('<div id="root"></div>', '<div id="root"><main><h1>Page unavailable</h1><a href="/">Return home</a></main></div>'));
+await writeFile("dist/sitemap.xml", sitemapXml(metadata));
+await writeFile("dist/404.html", template.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "").replace(/<link rel="canonical"[^>]*>/, "").replace(/<meta (?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>/g, "").replace(/<title>[^<]*<\/title>/, "<title>Page unavailable | Calicut FC</title>").replace(/(<meta name="robots" content=")[^"]*(")/, (_,a,b)=>a+"noindex, follow"+b)
+  .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, (_,a,b)=>a+"The requested page could not be found."+b).replace('<div id="root"></div>', '<div id="root"><main><h1>Page unavailable</h1><a href="/">Return home</a></main></div>'));
 await rm(".prerender", {recursive:true,force:true});
 console.log("Prerendered "+Object.keys(metadata).length+" pages");
