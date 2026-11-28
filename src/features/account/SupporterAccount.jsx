@@ -9,6 +9,7 @@ import {BlogImages,BlogArticlePreview,emptyImages} from "./BlogImages";
 import {validAttachments,MAX_PREVIEW_POSTS} from "./blog-image-model";
 import matchPhoto from "../../assets/match.webp";
 import "./supporter-account.css";
+import {SupporterOverview} from "./SupporterOverview";
 
 const sessionKey="cfc:account-preview:v1";
 const emptyPost={title:"",category:categories[0],body:""};
@@ -39,7 +40,7 @@ export function SupporterAccount(){
         <div className="supporter-dashboard">
           <nav className="supporter-nav" aria-label="Supporter dashboard">{[[LayoutDashboard,"overview","Overview"],[Ticket,"tickets","My Tickets"],[ShoppingBag,"orders","Shop & orders"],[Award,"vote","Player of the Month"],[PenLine,"blog","Write a blog"],[FileText,"submissions","My submissions"],[UserRound,"profile","Profile"]].map(([Icon,id,label])=><button key={id} type="button" aria-pressed={tab===id} onClick={()=>changeTab(id)}><Icon size={18}/>{label}</button>)}</nav>
           <div className="supporter-panel">
-          {tab==="overview"&&<><div className="supporter-overview-banner"><span>THE BEACONS / MATCHDAY</span><h3>Be part of<br/>every moment.</h3><a href="/tickets">Explore match tickets <ArrowUpRight size={17}/></a></div><div className="supporter-stats"><div><Ticket size={21}/><strong>{passCount}</strong><span>Local demo passes</span></div><div><ShoppingBag size={21}/><strong>0</strong><span>Real orders</span></div><div><PenLine size={21}/><strong>{posts.length}</strong><span>Demo submissions</span></div></div><div className="supporter-quick"><a href="/store">Explore club shop <ArrowUpRight size={17}/></a><button type="button" onClick={()=>changeTab("blog")}>Write a fan story <ArrowRight size={17}/></button></div><button className="supporter-potm-link" type="button" onClick={()=>changeTab("vote")}><Award size={30}/><div><strong>Player of the Month</strong><small>Four nominees. One vote. Your choice.</small></div><ArrowRight size={19}/></button></>}
+          {tab==="overview"&&<SupporterOverview passCount={passCount} submissionCount={posts.length} changeTab={changeTab}/>}
           {tab==="vote"&&<MonthlyVote />}
           {tab==="tickets"&&<><h3>My tickets</h3><p>You have {passCount} demonstration passes saved on this browser. These are not account-linked entry tickets.</p><div className="supporter-quick"><a href="/account/tickets">View digital passes <ArrowUpRight size={17}/></a><a href="/tickets">Explore ticket booking <ArrowUpRight size={17}/></a></div></>}
           {tab==="orders"&&<><h3>Shop & orders</h3><p>Explore jerseys, scarves and club merchandise. Your preview bag and wishlist are available in the club store.</p><div className="supporter-empty"><ShoppingBag size={32}/><strong>No completed orders</strong><p>Real checkout and account order history are not connected.</p></div><a className="supporter-primary" href="/store">Visit club store <ArrowUpRight size={18}/></a></>}

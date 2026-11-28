@@ -1,9 +1,11 @@
 import React,{useEffect,useRef,useState} from "react";
-import {ArrowRight,ArrowLeft,ArrowUpRight,Ticket,Check,Minus,Plus,ShieldCheck,MapPin,CalendarDays,Info} from "lucide-react";
+import {ArrowRight,ArrowLeft,ArrowUpRight,Ticket,Check,Minus,Plus,ShieldCheck,CalendarDays,Info} from "lucide-react";
 import {StadiumPlan} from "./MatchTickets";
 import {classes,zones,clampQuantity} from "./ticket-model";
 import {demoMatches,getSelection,quote,validateContact} from "./ticket-checkout-model";
 import "./ticket-page.css";
+import {TicketOrderSummary} from "./TicketOrderSummary";
+import {TicketFaq} from "./TicketFaq";
 import {TicketHero} from "./TicketHero";
 import {PassCollection} from "./DigitalTicket";
 import {createDemoPasses,savePasses} from "./demo-ticket-wallet";
@@ -52,9 +54,9 @@ export function TicketPage(){
           {step===2&&<div className="ticket-buy-review"><div className="ticket-buy-review-card"><h3>Contact details <button type="button" onClick={()=>setStep(1)}>Edit</button></h3><p>{contact.name}<br/>{contact.email}<br/>{contact.phone}</p></div><div className="ticket-buy-review-card"><h3>Payment preview</h3><p><ShieldCheck size={18}/> No payment provider connected. Do not enter card, bank or UPI details.</p><label className="ticket-buy-consent"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> I understand this will only finish a simulated order.</label></div><div className="ticket-buy-actions"><button type="button" className="ticket-buy-secondary" onClick={()=>setStep(1)}><ArrowLeft size={17}/> Back</button><button type="button" className="ticket-buy-primary" disabled={!confirmed} onClick={finish}>Complete demo order <ArrowRight size={19}/></button></div></div>}
           {step===3&&<div className="ticket-buy-complete"><span className="ticket-complete-icon"><Check size={36}/></span><h3>You're matchday ready — in preview.</h3><p>The demo order has been completed locally. No money was charged, no seat was held, no valid entry ticket was issued, and your entered details were cleared.</p><PassCollection passes={passes}/><p role="status">{saved?"Demo passes saved in My Tickets on this device.":"Browser storage unavailable; print or save these passes before leaving."} No email was sent.</p><a className="ticket-buy-secondary" href="/account/tickets">My Tickets <ArrowUpRight size={17}/></a><button type="button" className="ticket-buy-primary" onClick={restart}>Start another preview <ArrowRight size={18}/></button></div>}
         </div>
-        <aside className="ticket-summary ticket-buy-summary" aria-label="Order summary"><span className="ticket-summary-kicker">YOUR ORDER / DEMO</span><h3>Matchday pass</h3><div className="ticket-summary-match"><img src="/crest.webp" alt="" width="39" height="45"/><div><strong>Calicut FC vs {match.opponent}</strong><small>{match.label} · Illustrative fixture</small></div></div><p className="ticket-buy-location"><MapPin size={15}/> EMS Stadium · Kozhikode</p><dl aria-live="polite"><div><dt>Class</dt><dd>{q.category.name}</dd></div><div><dt>Section</dt><dd>{q.zone.id}</dd></div><div><dt>Tickets × {money(q.unit)}</dt><dd>{money(q.subtotal)}</dd></div><div><dt>Sample service fee</dt><dd>{money(q.fee)}</dd></div></dl><div className="ticket-total"><span>Demo total</span><strong>{money(q.total)}</strong></div><p>Illustrative pricing only. No live inventory or actual checkout.</p><a href="/fixtures">Official schedule updates when confirmed <ArrowUpRight size={15}/></a></aside>
+        <TicketOrderSummary match={match} q={q} money={money}/>
       </div>
-      <section className="ticket-buy-faq" aria-labelledby="ticket-faq-heading"><h2 id="ticket-faq-heading">Matchday information</h2>{[["Are these real tickets?","No. This is an independent supporter project and the booking experience is a demonstration."],["How do I choose seats?","Select an illustrative category and section on the stadium schematic. Individual seat numbers and availability require official venue inventory."],["Can I pay online?","Not yet. A verified ticket provider and secure server-side payment integration are required."],["Where can I find match updates?","Use the fixtures page or the official league and club channels."]].map(([a,b])=><details key={a}><summary>{a}</summary><p>{b}</p></details>)}</section>
+      <TicketFaq/>
     </div>
   </div>;
 }

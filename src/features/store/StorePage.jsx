@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Search, ShoppingBag, Heart, X, Minus, Plus, ChevronRight } from "lucide-react";
 import { ProductArt } from "./ClubStore";
 import products from "../../../data/store-products.json";
-import kitDetail from "../../assets/home-kit.webp";
+import {StoreInformation} from "./StoreInformation";
 import "./store-page.css";
 import {readStorePreview} from "./store-preview-model";
 
@@ -115,8 +115,7 @@ export function StorePage() {
       </article>)}</div>
       {!visible.length&&<div className="shop-empty"><h3>No matching concepts</h3><p>Try a different search or clear the filters.</p><button type="button" onClick={()=>{choose("All");setQuery("");}}>Show all concepts</button></div>}
     </section>
-    <section className="shop-story"><div className="wrap shop-story-inner"><img src={kitDetail} alt="Close-up of the Calicut FC crest on the navy and teal shirt" loading="lazy" width="620" height="594"/><div><span className="shop-eyebrow">BEYOND THE SHIRT</span><h2>For the club.<br/>For the city.</h2><p>Discover the lighthouse, the colours and the identity that unite the Beacons.</p><a href="/club/identity">Explore club identity <ArrowUpRight size={19}/></a></div></div></section>
-    <section className="wrap shop-help"><h2>Store information.</h2><div><details><summary>When will products be available?</summary><p>This is an independent supporter-site collection preview. Product availability and launch dates are not confirmed.</p></details><details><summary>Can I place an order?</summary><p>No. The preview bag is a local demonstration. Checkout, payments and shipping are not active.</p></details><details><summary>How do I know my size?</summary><p>Sizes shown are illustrative options only. A verified size chart will be provided with real product data.</p></details></div></section>
+    <StoreInformation/>
     <dialog ref={dialog} className="shop-dialog" onClose={close} aria-labelledby="shop-dialog-title">
       {panel && <><header className="shop-dialog-header"><h2 id="shop-dialog-title">{panel==="bag"?"Your preview bag":selected?.name}</h2><button type="button" autoFocus aria-label="Close" onClick={()=>dialog.current.close()}><X size={24}/></button></header>
         {selected&&<div className="shop-detail"><div className="shop-detail-art"><ProductArt type={selected.art}/></div><div><span className="shop-eyebrow">ILLUSTRATIVE CONCEPT</span><h3>{selected.name}</h3><p>{selected.description}</p><p>Pricing and availability are not confirmed.</p><fieldset><legend>Preview size</legend><div className="shop-sizes">{selected.sizes.map(s=><button key={s} type="button" aria-pressed={size===s} onClick={()=>setSize(s)}>{s}</button>)}</div></fieldset><button type="button" className="shop-action" disabled={!size} onClick={add}>Add to preview bag <ShoppingBag size={19}/></button><p className="shop-small">No purchase or order is created.</p></div></div>}
