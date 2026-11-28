@@ -84,6 +84,8 @@ function App() {
           <Home />
         ) : player ? (
           <PlayerProfile player={player} />
+        ) : page === "squad" ? (
+          <Squad />
         ) : Page ? (
           <>
             <div className="pagehead">
