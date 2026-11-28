@@ -2,7 +2,7 @@ import React,{useEffect,useState} from "react";
 import {ArrowUpRight,ArrowRight,CalendarDays,Clock,MapPin,Ticket,Users} from "lucide-react";
 import {nextFixture,kickoffCountdown} from "./next-fixture-model";
 import "./next-fixture.css";
-import { teamIdentity } from "../lib/teams.js";
+import { teamIdentity } from "../../lib/teams.js";
 const dateFormat=new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});
 const timeFormat=new Intl.DateTimeFormat("en-IN",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"});
 function Team({name,side}){

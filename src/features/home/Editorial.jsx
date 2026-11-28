@@ -12,7 +12,7 @@ import { InstantVideos } from "./InstantVideos";
 import { ClubStore } from "../../components/ClubStore";
 import { FanRegistration } from "../../components/FanRegistration";
 import { MatchTickets } from "../../components/MatchTickets";
-import { MatchCentre, NextFixture, results } from "../../components/Matches";
+import { MatchCentre, NextFixture, results } from "../fixtures/Matches";
 const images = { shield, match, champions };
 export function NewsGrid() {
   return (

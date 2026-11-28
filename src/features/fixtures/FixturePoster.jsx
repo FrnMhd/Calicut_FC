@@ -2,7 +2,7 @@ import React from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import "./fixture-poster.css";
 
-import { fixtureBadge } from "../lib/teams.js";
+import { fixtureBadge } from "../../lib/teams.js";
 
 const monthLabel = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 const dayLabel = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata" });

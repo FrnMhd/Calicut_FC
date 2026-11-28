@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import squad from "../../data/squad.json";
-import { crest } from "./Layout";
+import squad from "../../../data/squad.json";
+import { crest } from "../../components/Layout";
 import "./players.css";
 
 const roles = {

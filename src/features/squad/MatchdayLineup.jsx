@@ -1,7 +1,7 @@
 import React,{useState} from "react";
 import {ArrowLeft,ArrowUpRight,Info} from "lucide-react";
-import squad from "../../data/squad.json";
-import fixtures from "../../data/fixtures.json";
+import squad from "../../../data/squad.json";
+import fixtures from "../../../data/fixtures.json";
 import {availableLineup} from "./matchday-lineup-model";
 import "./matchday-lineup.css";
 const lineup=availableLineup(squad);

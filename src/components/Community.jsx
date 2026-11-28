@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import squad from "../../data/squad.json";
 import { Socials, socials } from "./Layout";
-import { DirectoryCard } from "./Players";
+import { DirectoryCard } from "../features/squad/Players";
 import { FanHero } from "./FanHero";
 import "./squad.css";
 const positions = {

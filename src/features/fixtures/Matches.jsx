@@ -1,7 +1,7 @@
 import React from "react";
-import fixtures from "../../data/fixtures.json";
-import { scoreboardCrest } from "../lib/teams.js";
-import { dateLabel } from "../lib/editorial-format.js";
+import fixtures from "../../../data/fixtures.json";
+import { scoreboardCrest } from "../../lib/teams.js";
+import { dateLabel } from "../../lib/editorial-format.js";
 import "./scoreboard.css";
 import { FixturePoster } from "./FixturePoster";
 import { NextFixtureCard } from "./NextFixtureCard";
