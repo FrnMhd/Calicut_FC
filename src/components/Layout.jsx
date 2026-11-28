@@ -1,7 +1,7 @@
-import { SponsorLogo } from "./SponsorLogo";
+import { SponsorLogo } from "../features/club/SponsorLogo";
 import { UserRound } from "lucide-react";
 import { KitThemeSwitch } from "./KitThemeSwitch";
-import { SponsorLaser } from "./SponsorLaser";
+import { SponsorLaser } from "../features/club/SponsorLaser";
 import React, { useEffect, useRef, useState } from "react";
 
 import sections from "../../data/club-sections.json";

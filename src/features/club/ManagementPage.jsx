@@ -1,6 +1,6 @@
 import React from "react";
-import launchPhoto from "../assets/season-launch.webp";
-import sections from "../../data/club-sections.json";
+import launchPhoto from "../../assets/season-launch.webp";
+import sections from "../../../data/club-sections.json";
 import "./management.css";
 
 const launch =

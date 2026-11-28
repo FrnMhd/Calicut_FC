@@ -1,9 +1,9 @@
 import React, { useRef } from "react";
-import Crosshair from "./Crosshair";
-import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
+import Crosshair from "../../components/Crosshair";
+import { useCrosshairEnabled } from "../../hooks/useCrosshairEnabled.js";
 import {ArrowUpRight,ArrowDown,MapPin,Ticket,CalendarDays,Trophy} from "lucide-react";
-import matchPhoto from "../assets/match.webp";
-import champions from "../assets/champions.webp";
+import matchPhoto from "../../assets/match.webp";
+import champions from "../../assets/champions.webp";
 import {StadiumGlobe} from "./StadiumGlobe";
 import "./stadium-page.css";
 

@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import sections from "../../data/club-sections.json";
-import honours from "../../data/honours.json";
-import fixtures from "../../data/fixtures.json";
-import champions from "../assets/champions.webp";
-import shield from "../assets/shield.webp";
-import kit from "../assets/home-kit.webp";
-import { crest } from "./Layout";
+import sections from "../../../data/club-sections.json";
+import honours from "../../../data/honours.json";
+import fixtures from "../../../data/fixtures.json";
+import champions from "../../assets/champions.webp";
+import shield from "../../assets/shield.webp";
+import kit from "../../assets/home-kit.webp";
+import { crest } from "../../components/Layout";
 import "./about-club.css";
 
 const archiveImages = { 2024: champions, 2026: shield };

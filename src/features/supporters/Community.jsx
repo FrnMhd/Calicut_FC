@@ -3,7 +3,7 @@ import squad from "../../../data/squad.json";
 import { Socials, socials } from "../../components/Layout";
 import { DirectoryCard } from "../squad/Players";
 import { FanHero } from "./FanHero";
-import "../../components/squad.css";
+import "../squad/squad.css";
 const positions = {
   All: "All positions",
   GK: "Goalkeepers",

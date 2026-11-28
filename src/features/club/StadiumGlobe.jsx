@@ -1,6 +1,6 @@
 import React,{useMemo,useRef,useState} from "react";
 import {ArrowLeft,ArrowRight,ArrowUp,ArrowDown,LocateFixed,MapPin} from "lucide-react";
-import landDots from "../../data/globe-land-dots.json";
+import landDots from "../../../data/globe-land-dots.json";
 import {stadium,initialView,rotateView,project} from "./stadium-globe-model";
 
 function linePath(view,latitude,fixed){

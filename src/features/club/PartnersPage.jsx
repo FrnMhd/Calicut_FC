@@ -1,8 +1,8 @@
 import React from "react";
 import { KitShowcase } from "./KitShowcase";
-import sections from "../../data/club-sections.json";
-import kit from "../assets/home-kit.webp";
-import launch from "../assets/season-launch.webp";
+import sections from "../../../data/club-sections.json";
+import kit from "../../assets/home-kit.webp";
+import launch from "../../assets/season-launch.webp";
 import "./partners.css";
 
 const launchReport =

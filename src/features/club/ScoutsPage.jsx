@@ -1,6 +1,6 @@
 import React,{useState} from "react";
 import {ArrowUpRight,ArrowDown,ArrowLeft,Target,Eye,ClipboardList,ShieldCheck,Check,MapPin} from "lucide-react";
-import matchPhoto from "../assets/match.webp";
+import matchPhoto from "../../assets/match.webp";
 import {scoutBlank,scoutPositions,scoutLevels,prepareScoutReport} from "./scout-preview-model";
 import "./scouts.css";
 

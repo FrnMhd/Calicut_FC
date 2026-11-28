@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import LaserFlow from "./LaserFlow";
+import LaserFlow from "../../components/LaserFlow";
 
 // Keep the artwork static for reduced motion and mount the shader only near the viewport.
 export function SponsorLaser({ surfaceRef }) {

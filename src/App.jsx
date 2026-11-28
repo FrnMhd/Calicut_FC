@@ -8,7 +8,7 @@ import { MatchdayLineup } from "./features/squad/MatchdayLineup";
 import { MatchCentre } from "./features/fixtures/Matches";
 import { PlayerProfile, playerForRoute } from "./features/squad/Players";
 import sections from "../data/club-sections.json";
-import { ClubHub } from "./components/ClubHub";
+import { ClubHub } from "./features/club/ClubHub";
 import { StorePage } from "./features/store/StorePage";
 import { TicketPage } from "./features/tickets/TicketPage";
 import { MyTickets } from "./features/tickets/MyTickets";
