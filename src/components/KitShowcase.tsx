@@ -3,17 +3,18 @@
 import React, { useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import "./kit-showcase.css";
+import { SponsorLogo } from "./SponsorLogo";
 
 type Season = "03" | "02" | "01";
 const years: Record<Season, number> = {"03":2026, "02":2025, "01":2024};
 const supporting = [
-  { name:"Peekay Steel Castings", badge:"PK" },
-  { name:"IBS Software", badge:"IS" },
-  { name:"IBS Futurepoint", badge:"IF" },
+  { name:"Peekay Steel Castings" },
+  { name:"IBS Software" },
+  { name:"IBS Futurepoint" },
 ];
 const principal = [
-  {name:"Aster", role:"Main kit sponsor", url:"https://www.asterdmhealthcare.com/", mark:"M16 1l3 10 10-3-7 8 7 8-10-3-3 10-3-10-10 3 7-8-7-8 10 3Z"},
-  {name:"Hyve Sports", role:"Kit manufacturer", url:"https://hyvesports.com/", mark:"M2 6h6l7 10 7-10h8L16 28Zm7 0h6l3 4-3 4Z"},
+  {name:"Aster", role:"Main kit sponsor", url:"https://www.asterdmhealthcare.com/"},
+  {name:"Hyve Sports", role:"Kit manufacturer", url:"https://hyvesports.com/"},
 ];
 const micro="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#063538]/70";
 
@@ -32,11 +33,11 @@ export function KitShowcase(){
    <h3 className={micro}>Principal partners · {year}</h3>
    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">{principal.map((p,i)=>
      <a key={p.name} href={p.url} className={'kit-principal group flex min-h-[180px] flex-col justify-between border border-t-[3px] p-6 '+(i===0?'bg-[#EBF3F1]':'bg-white')}>
-       <div className="flex flex-1 items-center justify-center gap-3"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 32 32"><path fill="currentColor" d={p.mark}/></svg><strong className="text-3xl font-semibold tracking-tight md:text-4xl">{p.name}</strong></div>
+       <div className="flex flex-1 items-center justify-center gap-3"><SponsorLogo name={p.name}/></div>
        <div className="flex items-center justify-between"><span className={micro}>{p.role}</span><ArrowUpRight aria-hidden size={20} className="motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/></div>
      </a>)}</div>
    <h3 className={micro}>Supporting kit sponsors</h3>
-   {season==="03"?<ul className="grid grid-cols-1 gap-3.5 md:grid-cols-3">{supporting.map(p=><li key={p.name} className="flex items-center gap-4 border border-[#D8E2DF] bg-white p-5"><span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-[#EBF3F1] text-xs font-bold">{p.badge}</span><strong className="text-lg font-semibold md:text-xl">{p.name}</strong></li>)}</ul>:<p className="kit-note">The {year} season record lists the shirt sponsor and kit manufacturer. Additional kit sponsors are unconfirmed.</p>}
+   {season==="03"?<ul className="grid grid-cols-1 gap-3.5 md:grid-cols-3">{supporting.map(p=><li key={p.name} className="kit-supporting flex min-h-24 items-center justify-center border border-[#D8E2DF] bg-white p-5"><SponsorLogo name={p.name}/></li>)}</ul>:<p className="kit-note">The {year} season record lists the shirt sponsor and kit manufacturer. Additional kit sponsors are unconfirmed.</p>}
    <a className="kit-source" href={'https://en.wikipedia.org/wiki/'+year+'_Super_League_Kerala#Personnel_and_sponsorship'}>{year} season record <ArrowUpRight aria-hidden size={15}/></a>
    </div></div></section>
 }

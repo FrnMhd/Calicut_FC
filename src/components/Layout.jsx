@@ -1,3 +1,4 @@
+import { SponsorLogo } from "./SponsorLogo";
 import React, { useEffect, useRef, useState } from "react";
 
 import sections from "../../data/club-sections.json";
@@ -168,7 +169,7 @@ export function Footer() {
           <ul>
             {kitPartners.map(([name, role]) => (
               <li key={name}>
-                <strong>{name}</strong>
+                <SponsorLogo name={name}/>
                 <small>{role}</small>
               </li>
             ))}

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 264.7 69.3" version="1.1" xmlns="http://www.w3.org/2000/svg" id="Layer_1">
+  
+  <defs>
+    <style>
+      .st0 {
+        fill: #f8ec3b;
+      }
+    </style>
+  </defs>
+  <path d="M63.3,9v50.7h-16.8v-18.9h-18.8v18.9H10.9V9h16.8v17.6h18.8V9h16.8Z"></path>
+  <path d="M127.1,9l-21.3,33.6v17.1h-16.8v-16.8l-21.5-33.9h19.1l11.9,18.9,11.9-18.9h16.6Z"></path>
+  <path d="M187.2,9l-17.8,50.7h-23.9l-17.8-50.7h17.4l12.4,35.3,12.4-35.3h17.4Z"></path>
+  <path d="M237,45.5v14.2h-45.1V9h43.5v14.2h-26.7v4.4h24.6v12.3h-24.6v5.6h28.3Z"></path>
+  <path d="M260.1,45.8v13.9h-18.5v-13.9h18.5Z" class="st0"></path>
+</svg>

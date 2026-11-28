@@ -7,3 +7,6 @@
 .kit-showcase .kit-source{display:inline-flex;align-items:center;gap:4px;margin-top:16px;color:#17544f;font-size:.88rem}
 .kit-note{color:#3b5c59}
 @media(prefers-reduced-motion:no-preference){.kit-season{animation:kit-fade .24s ease-out}@keyframes kit-fade{from{opacity:.2}to{opacity:1}}}
+
+.kit-principal .sponsor-logo { width: min(72%, 220px); height: 70px; object-fit: contain; }
+.kit-supporting .sponsor-logo { width: min(85%, 158px); height: 50px; object-fit: contain; }
