@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 
 
 import { Header, Footer } from "./components/Layout";
-import { Home, NewsPage } from "./components/Editorial";
+import { Home, NewsPage } from "./features/home/Editorial";
 import { Squad, Fans } from "./components/Community";
 import { MatchdayLineup } from "./components/MatchdayLineup";
 import { MatchCentre } from "./components/Matches";

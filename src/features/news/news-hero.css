@@ -1,7 +1,7 @@
 /* Newsroom hero shares the home poster's width, palette and editorial type. */
 .news-hero{position:relative;isolation:isolate;overflow:hidden;width:min(98%,1720px);margin:clamp(8px,1vw,16px) auto;border-radius:6px;background:#064657;color:#fff;--nh-accent:#70ffdc;--nh-copy:#f1fffe;--nh-muted:#d3fffa}
 .news-hero-field{position:absolute;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(104deg,#021f32 0%,#074455 33%,#07767c 56%,#13a79e 76%,#075564 100%);pointer-events:none}
-.news-hero-field::before{content:"";position:absolute;inset:0;background:url('../assets/home-kit.webp') center 57%/cover;mix-blend-mode:soft-light;opacity:.15;filter:grayscale(1)}
+.news-hero-field::before{content:"";position:absolute;inset:0;background:url('../../assets/home-kit.webp') center 57%/cover;mix-blend-mode:soft-light;opacity:.15;filter:grayscale(1)}
 .news-hero-field::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#011e3088,transparent 46%),linear-gradient(90deg,#031e30a0,transparent 52%)}
 .news-hero-field>span{position:absolute;left:28%;top:4%;font:800 clamp(8rem,22vw,25rem)/.9 var(--display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px #baffef42;white-space:nowrap}
 .news-hero-pitch{position:absolute;width:90%;height:150%;top:20%;left:8%;transform:rotate(-17deg);border:2px solid #b8fff73a}.news-hero-pitch::before,.news-hero-pitch::after{content:"";position:absolute}.news-hero-pitch::before{height:100%;left:50%;border-left:2px solid #b8fff73a}.news-hero-pitch::after{border:2px solid #b8fff73a;border-radius:50%;width:29%;aspect-ratio:1;top:18%;left:35.5%}

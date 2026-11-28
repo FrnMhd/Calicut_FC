@@ -1,9 +1,9 @@
 import React, { useRef, useState } from "react";
-import Crosshair from "./Crosshair";
-import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
-import squad from "../../data/squad.json";
-import honours from "../../data/honours.json";
-import { crest } from "./Layout";
+import Crosshair from "../../components/Crosshair";
+import { useCrosshairEnabled } from "../../hooks/useCrosshairEnabled.js";
+import squad from "../../../data/squad.json";
+import honours from "../../../data/honours.json";
+import { crest } from "../../components/Layout";
 import "./home-hero.css";
 
 const featured = ["maximiliano-urruti", "emil-benny", "mirshad-michu"]

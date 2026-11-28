@@ -1,6 +1,6 @@
 .match-poster{isolation:isolate;position:relative;overflow:hidden;background:#064657;color:#fff;margin:clamp(8px,1vw,16px) auto;width:min(98%,1720px);border-radius:6px}
 .poster-field{position:absolute;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(104deg,#021f32 0%,#074455 33%,#07767c 56%,#13a79e 76%,#075564 100%)}
-.poster-field:before{content:"";position:absolute;inset:0;background:url('../assets/home-kit.webp') center 57%/cover;mix-blend-mode:soft-light;opacity:.19;filter:grayscale(1)}
+.poster-field:before{content:"";position:absolute;inset:0;background:url('../../assets/home-kit.webp') center 57%/cover;mix-blend-mode:soft-light;opacity:.19;filter:grayscale(1)}
 .poster-field:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#011e30b8,transparent 36%),linear-gradient(90deg,#031e30b8,transparent 52%)}
 .pitch-markings{position:absolute;top:21%;left:8%;height:160%;width:90%;transform:rotate(-17deg);border:2px solid #b8fff755}
 .pitch-markings:before,.pitch-markings:after{content:"";position:absolute}.pitch-markings:before{height:100%;left:50%;border-left:2px solid #b8fff744}.pitch-markings:after{border:2px solid #b8fff755;border-radius:50%;width:29%;aspect-ratio:1;top:18%;left:35.5%}

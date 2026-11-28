@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, X, ArrowUpRight } from "lucide-react";
-import videos from "../../data/instant-videos.json";
+import videos from "../../../data/instant-videos.json";
 import "./instant-videos.css";
 
 const watchUrl = (id) => "https://www.youtube.com/watch?v=" + id;

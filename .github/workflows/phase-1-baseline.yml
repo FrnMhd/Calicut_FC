@@ -1,7 +1,7 @@
 name: Phase 1 regression verification
 on:
   push:
-    branches: ["engineering/phase-1-*"]
+    branches: ["engineering/phase-1-*", "engineering/phase-2-*"]
   workflow_dispatch:
 permissions:
   contents: read

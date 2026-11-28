@@ -1,18 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
-import news from "../../data/news.json";
-import shield from "../assets/shield.webp";
-import match from "../assets/match.webp";
-import champions from "../assets/champions.webp";
+import news from "../../../data/news.json";
+import shield from "../../assets/shield.webp";
+import match from "../../assets/match.webp";
+import champions from "../../assets/champions.webp";
 import { HomeHero } from "./HomeHero";
-import { NewsHero } from "./NewsHero";
-import { articleHref, dateLabel } from "../lib/editorial-format.js";
-import { SupporterVoice } from "./SupporterAccount";
-import { MonthlyVote } from "./MonthlyVote";
+import { NewsHero } from "../news/NewsHero";
+import { articleHref, dateLabel } from "../../lib/editorial-format.js";
+import { SupporterVoice } from "../../components/SupporterAccount";
+import { MonthlyVote } from "../../components/MonthlyVote";
 import { InstantVideos } from "./InstantVideos";
-import { ClubStore } from "./ClubStore";
-import { FanRegistration } from "./FanRegistration";
-import { MatchTickets } from "./MatchTickets";
-import { MatchCentre, NextFixture, results } from "./Matches";
+import { ClubStore } from "../../components/ClubStore";
+import { FanRegistration } from "../../components/FanRegistration";
+import { MatchTickets } from "../../components/MatchTickets";
+import { MatchCentre, NextFixture, results } from "../../components/Matches";
 const images = { shield, match, champions };
 export function NewsGrid() {
   return (

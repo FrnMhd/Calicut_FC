@@ -1,10 +1,10 @@
 import React, { useRef, useState } from "react";
 import {ArrowUpRight,ArrowDown,ArrowLeft,ArrowRight} from "lucide-react";
-import Crosshair from "./Crosshair";
-import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
+import Crosshair from "../../components/Crosshair";
+import { useCrosshairEnabled } from "../../hooks/useCrosshairEnabled.js";
 import "./news-hero.css";
 
-import { articleHref, dateLabel } from "../lib/editorial-format.js";
+import { articleHref, dateLabel } from "../../lib/editorial-format.js";
 export function NewsHero({articles,images}){
  const stories=[...articles].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
  const [active,setActive]=useState(0);
