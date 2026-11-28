@@ -9,3 +9,7 @@ All three CI workflows passed at 3b1def6. Extracted TicketSelection, TicketConta
 ## Store modularization
 
 All three CI workflows passed at 44e3f7e. Extract StoreNavigation, StoreCatalogue, StoreProductDetails and StoreShoppingBag; keep the native dialog, refs, effects, trigger focus restoration, filtering, sorting, favorites, bag persistence and mutations in StorePage. ProductArt, CSS classes, DOM elements, text, accessibility attributes and event targets retained. Removal and continue-browsing callbacks preserve previous behavior. Inventory now 84 feature files (10 store files). Existing regression, browser journeys and accessibility checks remain release gates.
+
+## Supporter account modularization
+
+All three CI workflows passed at 2b20cf3. Extract SupporterLogin, SupporterNavigation, SupporterBlogEditor and SupporterSubmissions. Preserve the existing JSX markup and conditional mounting, CSS, sessionStorage demo flag, local ticket wallet count, parent-owned state, authentication validation, draft reset and image attachment validation. Mode selection, sample credentials and submission removal are parent callbacks with identical logic. No new DOM wrappers or storage keys. Feature inventory is now 88 files (13 account files). Existing CI gates remain required.
