@@ -1,11 +1,270 @@
-.team-directory{background:#eaf3ef;color:#052935}
-.team-banner{background:repeating-linear-gradient(118deg,transparent 0 57px,#a6fff011 58px 59px),linear-gradient(108deg,#061f31 27%,#035563 65%,#139687);color:white;overflow:hidden}
-.team-banner>.wrap{position:relative;display:flex;align-items:center;min-height:clamp(240px,24vw,360px)}
-.team-banner-copy{position:relative;z-index:1;padding:25px 0}.team-banner-copy>span,.team-group-head span{font:600 .78rem/1.4 var(--body);letter-spacing:.12em}.team-banner-copy>span{color:#a5f4df}.team-banner h1{font:800 clamp(4.2rem,7.6vw,8rem)/.83 var(--display);letter-spacing:-.04em;margin-top:14px}.team-banner em{font-style:normal;color:#6cf1d7}
-.team-lineup{position:absolute;bottom:0;right:0;width:52%;height:100%;isolation:isolate}.team-lineup img{position:absolute;bottom:-12%;height:104%;width:50%;object-fit:contain;object-position:center bottom;left:0;filter:drop-shadow(-8px 3px 10px #05293460)}.team-lineup img:nth-child(2){height:112%;left:26%;z-index:1}.team-lineup img:nth-child(3){left:52%}
-.team-toolbar{background:#072836;color:#fff}.team-toolbar>.wrap{display:flex;gap:clamp(10px,3vw,45px);flex-wrap:wrap}.team-toolbar button{padding:15px 2px;border-bottom:3px solid transparent;font-weight:600}.team-toolbar button[aria-pressed=true]{border-color:#51e4c9;color:#96ffe6}
-.team-groups{padding-block:clamp(25px,4vw,56px)}.team-groups section+section{margin-top:clamp(32px,5vw,76px)}.team-group-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid #124b54;padding-bottom:10px;margin-bottom:18px}.team-group-head h2{font-size:clamp(2rem,3.8vw,4rem)}.team-group-head span{color:#38615c;font-size:.68rem}
-.team-groups .roster-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,24px)}
-.team-groups .roster-card{background:white;color:#092d39;border-bottom:3px solid #0e776e}.team-groups .roster-card:focus-visible{outline:3px solid #087064}.team-groups .roster-art{height:clamp(165px,18vw,280px);background:linear-gradient(121deg,#06475b 0 61%,#0b6670 61% 73%,#137e7c 73%)}.team-groups .card-no{font-style:italic;left:.07em;font-size:clamp(5rem,9vw,9rem);color:#9ff2e1;-webkit-text-stroke:0}.team-groups .roster-caption{padding:15px 24px 16px 14px}.team-groups .player-label,.team-groups .card-arrow{color:#09655c}
-@media(max-width:740px){.team-groups .roster-list{grid-template-columns:repeat(2,minmax(0,1fr))}.team-lineup{width:55%;right:-5%}.team-toolbar>.wrap{gap:0;justify-content:space-between}.team-toolbar button{font-size:.82rem;padding:12px 3px}.team-banner h1{font-size:clamp(3.5rem,9vw,5rem)}.team-banner>.wrap{min-height:205px}.team-groups .roster-caption{padding:10px 18px 12px 9px}}
-@media(max-width:480px){.team-banner>.wrap{min-height:178px}.team-lineup img{width:65%;left:-4%;bottom:-8%;height:84%}.team-lineup img:nth-child(2){height:102%;left:31%}.team-lineup img:nth-child(3){display:none}.team-toolbar>.wrap{width:96%;justify-content:flex-start;gap:0 9px}.team-toolbar button{font-size:.78rem}.team-groups .roster-art{height:155px}}
+.team-directory {
+  background: #eaf3ef;
+  color: #052935;
+}
+.team-banner {
+  background:
+    repeating-linear-gradient(118deg, transparent 0 57px, #a6fff011 58px 59px),
+    linear-gradient(108deg, #061f31 27%, #035563 65%, #139687);
+  color: white;
+  overflow: hidden;
+}
+.team-banner > .wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(240px, 24vw, 360px);
+}
+.team-banner-copy {
+  position: relative;
+  z-index: 1;
+  padding: 25px 0;
+}
+.team-banner-copy > span,
+.team-group-head span {
+  font: 600 0.78rem/1.4 var(--body);
+  letter-spacing: 0.12em;
+}
+.team-banner-copy > span {
+  color: #a5f4df;
+}
+.team-banner h1 {
+  font: 800 clamp(4.2rem, 7.6vw, 8rem)/0.83 var(--display);
+  letter-spacing: -0.04em;
+  margin-top: 14px;
+}
+.team-banner em {
+  font-style: normal;
+  color: #6cf1d7;
+}
+.team-lineup {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 52%;
+  height: 100%;
+  isolation: isolate;
+}
+.team-lineup img {
+  position: absolute;
+  bottom: -12%;
+  height: 104%;
+  width: 50%;
+  object-fit: contain;
+  object-position: center bottom;
+  left: 0;
+  filter: drop-shadow(-8px 3px 10px #05293460);
+}
+.team-lineup img:nth-child(2) {
+  height: 112%;
+  left: 26%;
+  z-index: 1;
+}
+.team-lineup img:nth-child(3) {
+  left: 52%;
+}
+.team-toolbar {
+  background: #072836;
+  color: #fff;
+}
+.team-toolbar > .wrap {
+  display: flex;
+  gap: clamp(10px, 3vw, 45px);
+  flex-wrap: wrap;
+}
+.team-toolbar button {
+  padding: 15px 2px;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+}
+.team-toolbar button[aria-pressed="true"] {
+  border-color: #51e4c9;
+  color: #96ffe6;
+}
+
+.team-directory {
+  background: #fafcfb;
+}
+.team-groups {
+  padding-block: clamp(22px, 4vw, 58px);
+}
+.position-section + .position-section {
+  margin-top: clamp(20px, 3.5vw, 48px);
+}
+.position-section summary {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 48px;
+  list-style: none;
+  cursor: pointer;
+  color: #092c39;
+}
+.position-section summary::-webkit-details-marker {
+  display: none;
+}
+.position-section summary::before,
+.position-section summary::after {
+  content: "";
+  height: 1px;
+  background: #a9c3bc;
+  flex: 1;
+}
+.position-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 clamp(1.45rem, 2.8vw, 2.6rem)/1 var(--display);
+  letter-spacing: 0.045em;
+}
+.position-chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #08776e;
+  border-bottom: 2px solid #08776e;
+  transform: translateY(-2px) rotate(45deg);
+}
+.position-section[open] .position-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+.directory-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+  margin-top: 15px;
+}
+.directory-card {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: 170px;
+  aspect-ratio: 1.92;
+  overflow: hidden;
+  padding: clamp(15px, 1.6vw, 25px);
+  color: #082d3c;
+  border-radius: 5px 13px 5px 5px;
+  border-bottom: 2px solid #167a73;
+  background: linear-gradient(
+    115deg,
+    #f0f4f2 0%,
+    #e5efea 53%,
+    #d2e8de 53.2%,
+    #c2dbd2 77%,
+    #afcec5 77.2%
+  );
+}
+.directory-card:hover {
+  color: #045a54;
+  border-color: #00534d;
+}
+.directory-card:focus-visible,
+.position-section summary:focus-visible {
+  outline: 3px solid #086e65;
+  outline-offset: 3px;
+}
+.directory-copy {
+  width: 54%;
+  position: relative;
+  z-index: 1;
+}
+.directory-number {
+  display: block;
+  color: #076457;
+  font: 700 1.55rem/1 var(--display);
+  margin-bottom: 5px;
+}
+.directory-copy h3 {
+  font: 700 clamp(1.4rem, 2.25vw, 2.4rem)/0.98 var(--display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.directory-copy h3 span {
+  display: block;
+}
+.directory-country {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.94rem;
+  margin-top: 8px;
+}
+.directory-portrait {
+  position: absolute;
+  inset: 5% 0 0 51%;
+}
+.directory-portrait .player-photo {
+  object-position: center top;
+  height: 137%;
+}
+.directory-portrait .shirt-art > div {
+  width: 90%;
+  height: auto;
+}
+@media (max-width: 1000px) {
+  .directory-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .team-lineup {
+    width: 55%;
+    right: -5%;
+  }
+  .team-toolbar > .wrap {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .team-toolbar button {
+    font-size: 0.82rem;
+    padding: 12px 3px;
+  }
+  .team-banner h1 {
+    font-size: clamp(3.5rem, 9vw, 5rem);
+  }
+  .team-banner > .wrap {
+    min-height: 205px;
+  }
+}
+@media (max-width: 650px) {
+  .directory-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .directory-copy h3 {
+    font-size: clamp(1.5rem, 5.9vw, 2.3rem);
+  }
+  .directory-card {
+    padding: 17px;
+  }
+  .team-groups {
+    width: 92%;
+  }
+}
+@media (max-width: 480px) {
+  .team-banner > .wrap {
+    min-height: 152px;
+  }
+  .team-lineup img {
+    width: 65%;
+    left: -4%;
+    bottom: -8%;
+    height: 84%;
+  }
+  .team-lineup img:nth-child(2) {
+    height: 102%;
+    left: 31%;
+  }
+  .team-lineup img:nth-child(3) {
+    display: none;
+  }
+  .team-toolbar > .wrap {
+    width: 96%;
+    justify-content: flex-start;
+    gap: 0 9px;
+  }
+  .team-toolbar button {
+    font-size: 0.78rem;
+  }
+}

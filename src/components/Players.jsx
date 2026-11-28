@@ -39,6 +39,38 @@ function PlayerImage({ player, priority = false }) {
   );
 }
 
+const flags = { IND: "🇮🇳", ARG: "🇦🇷", BRA: "🇧🇷" };
+
+export function DirectoryCard({ player }) {
+  const [first, ...rest] = player.name.split(" ");
+  return (
+    <a className="directory-card" href={profileUrl(player)}>
+      <div className="directory-copy">
+        <span className="directory-number">
+          <span className="sr-only">Shirt number </span>
+          {player.number}
+        </span>
+        <h3>
+          {first}
+          {rest.length > 0 && (
+            <>
+              {" "}
+              <span>{rest.join(" ")}</span>
+            </>
+          )}
+        </h3>
+        <span className="directory-country">
+          <span aria-hidden="true">{flags[player.country]}</span>{" "}
+          {nations[player.country] || player.country}
+        </span>
+      </div>
+      <div className="directory-portrait">
+        <PlayerImage player={player} />
+      </div>
+    </a>
+  );
+}
+
 export function PlayerCard({ player }) {
   return (
     <a href={profileUrl(player)} className="roster-card">

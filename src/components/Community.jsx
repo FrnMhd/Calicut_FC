@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import squad from "../../data/squad.json";
 import { Socials, socials } from "./Layout";
-import { PlayerCard } from "./Players";
+import { DirectoryCard } from "./Players";
 import "./squad.css";
 const positions = {
   All: "All positions",
@@ -10,26 +10,81 @@ const positions = {
   MID: "Midfielders",
   FWD: "Forwards",
 };
+function PositionSection({ label, players }) {
+  return (
+    <details className="position-section" open>
+      <summary>
+        <h2>
+          {label}
+          <span aria-hidden="true" className="position-chevron" />
+        </h2>
+      </summary>
+      <ul className="directory-list" aria-label={label}>
+        {players.map((player) => (
+          <li key={player.slug}>
+            <DirectoryCard player={player} />
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 export function Squad() {
   const [filter, setFilter] = useState("All");
   const groups = Object.entries(positions)
     .filter(([key]) => key !== "All" && (filter === "All" || key === filter))
-    .map(([key,label]) => ({key,label,players:squad.filter(p=>p.position===key).sort((a,b)=>a.number-b.number)}));
-  return <div className="team-directory">
-    <header className="team-banner"><div className="wrap">
-      <div className="team-banner-copy"><span>CALICUT FC / 2026–27</span><h1>Men’s first<br/><em>team.</em></h1></div>
-      <div className="team-lineup" aria-hidden="true">{["emil-benny","maximiliano-urruti","mirshad-michu"].map(slug=><img key={slug} src={"players/"+slug+".webp"} alt=""/>)}</div>
-    </div></header>
-    <div className="team-toolbar"><div className="wrap" role="group" aria-label="Filter by position">
-      {Object.entries(positions).map(([key,label])=><button key={key} aria-pressed={filter===key} onClick={()=>setFilter(key)}>{key==="All"?"All players":label}</button>)}
-    </div></div>
-    <div className="wrap team-groups"><span className="sr-only" role="status">{groups.reduce((n,g)=>n+g.players.length,0)} players shown</span>
-      {groups.map(({key,label,players})=><section key={key} aria-labelledby={"group-"+key}>
-        <div className="team-group-head"><h2 id={"group-"+key}>{label}</h2><span>{String(players.length).padStart(2,"0")} PLAYERS</span></div>
-        <div className="roster-list">{players.map(p=><PlayerCard key={p.slug} player={p}/>)}</div>
-      </section>)}
+    .map(([key, label]) => ({
+      key,
+      label,
+      players: squad
+        .filter((p) => p.position === key)
+        .sort((a, b) => a.number - b.number),
+    }));
+  return (
+    <div className="team-directory">
+      <header className="team-banner">
+        <div className="wrap">
+          <div className="team-banner-copy">
+            <span>CALICUT FC / 2026–27</span>
+            <h1>
+              Men’s first
+              <br />
+              <em>team.</em>
+            </h1>
+          </div>
+          <div className="team-lineup" aria-hidden="true">
+            {["emil-benny", "maximiliano-urruti", "mirshad-michu"].map(
+              (slug) => (
+                <img key={slug} src={"players/" + slug + ".webp"} alt="" />
+              ),
+            )}
+          </div>
+        </div>
+      </header>
+      <div className="team-toolbar">
+        <div className="wrap" role="group" aria-label="Filter by position">
+          {Object.entries(positions).map(([key, label]) => (
+            <button
+              key={key}
+              aria-pressed={filter === key}
+              onClick={() => setFilter(key)}
+            >
+              {key === "All" ? "All players" : label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="wrap team-groups">
+        <span className="sr-only" role="status">
+          {groups.reduce((n, g) => n + g.players.length, 0)} players in
+          selection
+        </span>
+        {groups.map(({ key, label, players }) => (
+          <PositionSection key={filter + key} label={label} players={players} />
+        ))}
+      </div>
     </div>
-  </div>;
+  );
 }
 function XFeed() {
   const container = useRef(null);
