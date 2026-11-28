@@ -2,7 +2,7 @@ import {readdir,readFile,stat} from "node:fs/promises";
 import {resolve,dirname,relative,sep} from "node:path";
 const root=process.cwd();
 async function walk(dir){const out=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=resolve(dir,e.name);if(e.isDirectory())out.push(...await walk(p));else if(e.isFile())out.push(p);}return out;}
-const expected={account:13,club:19,fixtures:7,home:5,news:2,squad:6,store:10,supporters:8,tickets:18};
+const expected={account:13,club:19,fixtures:7,home:5,news:2,squad:6,store:10,supporters:11,tickets:18};
 const shared=["Crosshair.LICENSE.md","Crosshair.jsx","KitThemeSwitch.jsx","LaserFlow.LICENSE.md","LaserFlow.css","LaserFlow.jsx","Layout.jsx","club-loader.css","club-loader.js","kit-theme.css"].sort();
 const errors=[];
 const domains=(await readdir("src/features",{withFileTypes:true})).filter(e=>e.isDirectory()).map(e=>e.name).sort();

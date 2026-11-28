@@ -13,3 +13,7 @@ All three CI workflows passed at 44e3f7e. Extract StoreNavigation, StoreCatalogu
 ## Supporter account modularization
 
 All three CI workflows passed at 2b20cf3. Extract SupporterLogin, SupporterNavigation, SupporterBlogEditor and SupporterSubmissions. Preserve the existing JSX markup and conditional mounting, CSS, sessionStorage demo flag, local ticket wallet count, parent-owned state, authentication validation, draft reset and image attachment validation. Mode selection, sample credentials and submission removal are parent callbacks with identical logic. No new DOM wrappers or storage keys. Feature inventory is now 88 files (13 account files). Existing CI gates remain required.
+
+## Monthly voting and final modularization
+
+All three CI workflows passed at 5d000d2. Extracted useVoteCursorGlow, useMonthlyVote and MonthlyVoteBallot. The glow hook retains pointer events, media query, requestAnimationFrame and cleanup; the voting hook retains month rollover, 30-second sync, storage/focus listeners, confirmation guard and error handling. The ballot preserves radio controls, image fallback, receipt, labels and existing DOM. Feature inventory is 91 files, including 11 supporters files. Phase 2.2 comprises 17 new presentation modules and two hooks; no changes to route metadata, CSS, dependencies or data. Final CI is the certification gate; inventory and static reference checks do not substitute for behavioral tests.
