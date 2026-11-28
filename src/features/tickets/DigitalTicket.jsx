@@ -1,7 +1,7 @@
 import React,{useState} from "react";
 import { Mail, Printer, ScanLine, X } from "lucide-react";
 import { demoMatches,quote } from "./ticket-checkout-model";
-import matchPhoto from "../assets/match.webp";
+import matchPhoto from "../../assets/match.webp";
 import "./digital-ticket.css";
 
 export function DigitalTicket({pass}){

@@ -9,9 +9,9 @@ import { articleHref, dateLabel } from "../../lib/editorial-format.js";
 import { SupporterVoice } from "../../components/SupporterAccount";
 import { MonthlyVote } from "../../components/MonthlyVote";
 import { InstantVideos } from "./InstantVideos";
-import { ClubStore } from "../../components/ClubStore";
+import { ClubStore } from "../store/ClubStore";
 import { FanRegistration } from "../../components/FanRegistration";
-import { MatchTickets } from "../../components/MatchTickets";
+import { MatchTickets } from "../tickets/MatchTickets";
 import { MatchCentre, NextFixture, results } from "../fixtures/Matches";
 const images = { shield, match, champions };
 export function NewsGrid() {

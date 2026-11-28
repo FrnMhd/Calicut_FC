@@ -1,9 +1,9 @@
 import React, { useRef } from "react";
 import {ArrowDown,ArrowUpRight,ArrowLeft,Ticket,MapPin,Wallet,ScanLine} from "lucide-react";
-import Crosshair from "./Crosshair";
-import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
-import matchPhoto from "../assets/match.webp";
-import "../features/news/news-hero.css";
+import Crosshair from "../../components/Crosshair";
+import { useCrosshairEnabled } from "../../hooks/useCrosshairEnabled.js";
+import matchPhoto from "../../assets/match.webp";
+import "../news/news-hero.css";
 import "./ticket-hero.css";
 
 const labels=["Choose your tickets","Enter your details","Review your order","View demo passes"];

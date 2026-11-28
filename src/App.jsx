@@ -9,9 +9,9 @@ import { MatchCentre } from "./features/fixtures/Matches";
 import { PlayerProfile, playerForRoute } from "./features/squad/Players";
 import sections from "../data/club-sections.json";
 import { ClubHub } from "./components/ClubHub";
-import { StorePage } from "./components/StorePage";
-import { TicketPage } from "./components/TicketPage";
-import { MyTickets } from "./components/MyTickets";
+import { StorePage } from "./features/store/StorePage";
+import { TicketPage } from "./features/tickets/TicketPage";
+import { MyTickets } from "./features/tickets/MyTickets";
 import { SupporterAccount } from "./components/SupporterAccount";
 import { FanRegistration } from "./components/FanRegistration";
 export function App({ page = "home" }) {

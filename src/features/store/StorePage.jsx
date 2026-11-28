@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Search, ShoppingBag, Heart, X, Minus, Plus, ChevronRight } from "lucide-react";
 import { ProductArt } from "./ClubStore";
-import products from "../../data/store-products.json";
-import kitDetail from "../assets/home-kit.webp";
+import products from "../../../data/store-products.json";
+import kitDetail from "../../assets/home-kit.webp";
 import "./store-page.css";
 import {readStorePreview} from "./store-preview-model";
 

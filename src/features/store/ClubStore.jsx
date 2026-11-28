@@ -1,6 +1,6 @@
 import React, { useId, useState } from "react";
 import { ArrowRight, ArrowLeft, ArrowUpRight } from "lucide-react";
-import kitDetail from "../assets/home-kit.webp";
+import kitDetail from "../../assets/home-kit.webp";
 import "./club-store.css";
 
 const collection = [
