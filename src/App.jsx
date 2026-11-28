@@ -11,14 +11,12 @@ import { ClubHub } from "./components/ClubHub";
 const routes = {
   news: NewsGrid,
   squad: Squad,
-  fixtures: MatchCentre,
   fans: Fans,
 };
 const titles = {
   club: "The club",
   squad: "First team",
   news: "Club dispatch",
-  fixtures: "Match centre",
   fans: "Fan zone",
 };
 export function App({ page = "home" }) {
@@ -68,6 +66,8 @@ export function App({ page = "home" }) {
           <PlayerProfile player={player} />
         ) : page === "squad" ? (
           <Squad />
+        ) : page === "fixtures" ? (
+          <MatchCentre />
         ) : Page ? (
           <>
             <div className="pagehead">

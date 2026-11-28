@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import fixtures from "../../data/fixtures.json";
 import "./scoreboard.css";
+import { FixturePoster } from "./FixturePoster";
 export const results = [...fixtures.results].sort((a, b) =>
   b.date.localeCompare(a.date),
 );
@@ -75,31 +76,5 @@ export function MatchCentre({ compact = false }) {
         <div className="board-base"><div><time dateTime={m.date}>{dateLabel(m.date)}</time><span>{m.venue}</span></div><a href="/fixtures">Match centre <span aria-hidden="true">→</span></a></div>
       </section>
     );
-  return (
-    <>
-      <section className="upcoming">
-        <span className="kicker">NEXT FIXTURE</span>
-        <NextFixture />
-      </section>
-      <div className="sectionhead">
-        <h2>Results</h2>
-        <a href="https://www.superleaguekerala.com/standings">
-          SLK standings ↗
-        </a>
-      </div>
-      {results.map((m) => (
-        <article className="result" key={m.date}>
-          <div>
-            <b>{dateLabel(m.date)}</b>
-            <small>{m.venue}</small>
-          </div>
-          <div className="scoreteams">
-            <span>{m.home}</span>
-            <b>{m.score.join(" : ")}</b>
-            <span>{m.away}</span>
-          </div>
-        </article>
-      ))}
-    </>
-  );
+  return <FixturePoster season={fixtures.season} results={results} upcoming={fixtures.upcoming} />;
 }

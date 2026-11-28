@@ -1,0 +1,66 @@
+.fixture-poster {
+  background: var(--night);
+  color: var(--white);
+  padding: clamp(24px,4vw,64px) 0 clamp(48px,8vw,112px);
+}
+.fp-label,.fp-season span,.fp-ribbon,.fp-face small,.fp-month > h3 {
+  font: 700 .76rem/1.35 var(--body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.fp-mast {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(24px,4vw,64px);
+  background: var(--deep-navy);
+  border-bottom: 4px solid var(--aqua);
+}
+.fp-mast::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(114deg,transparent 53%,#094757 53% 63%,transparent 63% 67%,#0a5360 67% 82%,transparent 82%);
+}
+.fp-mast h1,.fp-results h2,.fp-face h4,.fp-next h3,.fp-score,.fp-season strong {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: .96;
+}
+.fp-mast h1 {font-size:clamp(4rem,10.8vw,10rem);text-transform:uppercase;letter-spacing:-.035em;margin:.12em 0 0}
+.fp-mast h1 span,.fp-mast .fp-label b,.fp-next .fp-label {color:var(--aqua)}
+.fp-season {display:grid;gap:.4rem;text-align:right}
+.fp-season strong {font-size:clamp(1.8rem,4vw,3.7rem)}
+.fp-next {padding:1.5rem clamp(18px,3vw,44px);background:#0c303c}
+.fp-next-game {display:grid;grid-template-columns:auto 1fr auto;gap:1.25rem;align-items:center;margin-top:.9rem}
+.fp-next-game .fp-badge {width:56px;height:56px}
+.fp-next h3 {font-size:clamp(1.35rem,2.6vw,2.4rem);line-height:1.12;margin:.18em 0}
+.fp-next h3 i,.fp-score i {color:var(--aqua);font-style:normal}
+.fp-next-info {display:grid;font-size:.94rem}
+.fp-next-info span {color:var(--muted)}
+.fp-results > header {display:flex;align-items:baseline;justify-content:space-between;margin:clamp(32px,5vw,72px) 0 1.5rem}
+.fp-results h2 {font-size:clamp(2.5rem,5vw,4.75rem);text-transform:uppercase}
+.fp-results a {display:inline-flex;align-items:center;gap:.3em;color:var(--aqua);font-weight:600}
+.fp-month {margin-top:2rem}
+.fp-month > h3 {display:flex;align-items:center;gap:1rem;color:var(--muted);margin-bottom:.85rem}
+.fp-month > h3::after {content:"";height:1px;background:var(--line);flex:1}
+.fp-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.15vw,18px)}
+.fp-card {display:flex;flex-direction:column;background:#07565e;border-top:3px solid var(--aqua);min-width:0}
+.fp-ribbon {display:flex;align-items:center;justify-content:space-between;gap:.4em;flex-wrap:wrap;padding:.8rem 1rem;font-size:.68rem;letter-spacing:.06em}
+.fp-ribbon span {color:#063538;background:#a1f1e5;padding:.15rem .4rem}
+.fp-face {display:flex;flex:1;flex-direction:column;align-items:center;text-align:center;padding:clamp(10px,1.5vw,24px);background:linear-gradient(115deg,transparent 68%,#ffffff05 68% 79%,transparent 79%)}
+.fp-badge {object-fit:contain;height:76px;width:76px}
+.fp-initials {display:grid;place-items:center;border:2px solid currentColor;width:68px;height:74px;font:700 1.5rem var(--display)}
+.fp-face h4 {font-size:clamp(1.15rem,2vw,1.75rem);line-height:1.04;margin:.65rem 0 auto;overflow-wrap:anywhere}
+.fp-score {font-size:clamp(2.45rem,4.5vw,4.2rem);margin:.6rem 0 .3rem}
+.fp-face small {font-size:.66rem;letter-spacing:.09em;color:#cdf7ef}
+.fp-venue {display:flex;align-items:center;justify-content:center;text-align:center;gap:.4em;padding:.55rem .65rem;min-height:3.5rem;background:#092b38;color:#d7e7e9;font-size:.8rem;line-height:1.25}
+.fp-venue svg {flex:none}
+@media(max-width:850px){.fp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fp-next-game{grid-template-columns:auto 1fr}.fp-next-info{grid-column:2}}
+@media(max-width:560px){.fp-mast{display:block}.fp-season{margin-top:1.2rem;display:flex;align-items:center;gap:.6rem;text-align:left}.fp-season strong{font-size:1.2rem}.fp-ribbon{padding:.55rem}.fp-badge{width:60px;height:60px}.fp-venue{min-height:3.8rem}.fp-next-game{gap:.6rem}.fp-next-game .fp-badge{width:42px}.fp-results a{font-size:.85rem}}
+.fp-score-label {font:600 .67rem var(--body);color:#cdf7ef;letter-spacing:.06em;text-transform:uppercase}
