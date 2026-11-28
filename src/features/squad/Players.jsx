@@ -1,3 +1,4 @@
+import {pageUrl,playerPage,findPlayer} from "../../routes/registry.js";
 import React, { useState } from "react";
 import squad from "../../../data/squad.json";
 import { crest } from "../../components/Layout";
@@ -10,10 +11,10 @@ const roles = {
   FWD: "Forward",
 };
 const nations = { IND: "India", ARG: "Argentina", BRA: "Brazil" };
-const profileUrl = (p) => "/squad/" + p.slug;
+const profileUrl = (p) => pageUrl(playerPage(p.slug));
 
 export function playerForRoute(route) {
-  return squad.find((p) => route === "squad/" + p.slug);
+  return findPlayer(route,squad);
 }
 
 function PlayerImage({ player, priority = false }) {

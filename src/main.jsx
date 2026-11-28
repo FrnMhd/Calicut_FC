@@ -11,18 +11,17 @@ import "./components/kit-theme.css";
 import { showClubIntro } from "./components/club-loader";
 import { App } from "./App";
 import { metadata } from "./route-meta";
-const legacy = location.hash.startsWith("#/") ? location.hash.slice(2) : null;
-const path = location.pathname.replace(/^\/+|\/+$/g, "") || "home";
-const page = legacy && Object.hasOwn(metadata, legacy) ? legacy : path;
+import {resolveLocation} from "./routes/registry.js";
+const {page,redirect,known}=resolveLocation(location.pathname,location.hash,location.search,metadata);
 const root = document.getElementById("root");
-if (legacy && Object.hasOwn(metadata, legacy)) {
-  location.replace((legacy === "home" ? "/" : "/" + legacy) + location.search);
+if (redirect) {
+  location.replace(redirect);
 } else {
-  if (Object.hasOwn(metadata, page)) showClubIntro();
+  if (known) showClubIntro();
   if (root.dataset.page === page && root.hasChildNodes()) {
     hydrateRoot(root, <App page={page} />);
   } else {
-    const info = metadata[page];
+    const info = known ? metadata[page] : undefined;
     document.title = info?.[0] || "Page unavailable | Calicut FC";
     createRoot(root).render(<App page={page} />);
   }

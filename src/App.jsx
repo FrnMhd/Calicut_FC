@@ -6,8 +6,10 @@ import { Home, NewsPage } from "./features/home/Editorial";
 import { Squad, Fans } from "./features/supporters/Community";
 import { MatchdayLineup } from "./features/squad/MatchdayLineup";
 import { MatchCentre } from "./features/fixtures/Matches";
-import { PlayerProfile, playerForRoute } from "./features/squad/Players";
+import { PlayerProfile } from "./features/squad/Players";
 import sections from "../data/club-sections.json";
+import squad from "../data/squad.json";
+import {resolveRoute} from "./routes/registry.js";
 import { ClubHub } from "./features/club/ClubHub";
 import { StorePage } from "./features/store/StorePage";
 import { TicketPage } from "./features/tickets/TicketPage";
@@ -16,8 +18,7 @@ import { SupporterAccount } from "./features/account/SupporterAccount";
 import { FanRegistration } from "./features/supporters/FanRegistration";
 export function App({ page = "home" }) {
   const main = useRef(null);
-  const section = sections.find((item) => item.path === page);
-  const player = playerForRoute(page);
+  const {kind,activePage,section,player}=resolveRoute(page,sections,squad);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver !== "function") return;
     const observer = new IntersectionObserver((entries) => {
@@ -50,33 +51,33 @@ export function App({ page = "home" }) {
       >
         Skip to content
       </a>
-      <Header page={player || page === "squad/matchday" ? "squad" : page === "fans/register" ? "fans" : page} />
+      <Header page={activePage} />
       <main id="main" tabIndex="-1" ref={main}>
-        {page === "home" ? (
+        {kind === "home" ? (
           <Home />
-        ) : page === "account" ? (
+        ) : kind === "account" ? (
           <SupporterAccount />
-        ) : page === "account/tickets" ? (
+        ) : kind === "account/tickets" ? (
           <MyTickets />
-        ) : page === "tickets" ? (
+        ) : kind === "tickets" ? (
           <TicketPage />
-        ) : page === "store" ? (
+        ) : kind === "store" ? (
           <StorePage />
-        ) : page === "fans/register" ? (
+        ) : kind === "fans/register" ? (
           <div className="wrap block"><FanRegistration standalone /></div>
-        ) : section ? (
+        ) : kind === "club-section" ? (
           <ClubHub section={section} />
-        ) : player ? (
+        ) : kind === "player" ? (
           <PlayerProfile player={player} />
-        ) : page === "squad/matchday" ? (
+        ) : kind === "squad/matchday" ? (
           <MatchdayLineup />
-        ) : page === "squad" ? (
+        ) : kind === "squad" ? (
           <Squad />
-        ) : page === "fans" ? (
+        ) : kind === "fans" ? (
           <Fans />
-        ) : page === "news" ? (
+        ) : kind === "news" ? (
           <NewsPage />
-        ) : page === "fixtures" ? (
+        ) : kind === "fixtures" ? (
           <MatchCentre />
         ) : (
           <div className="wrap block">
