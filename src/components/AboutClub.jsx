@@ -156,17 +156,18 @@ export function AboutClub() {
         <div className="wrap">
           <h2>Inside Calicut FC</h2>
           <div className="ac-links">
-            {sections
-              .filter((s) => s.path !== "club")
-              .map((s) => (
-                <a key={s.path} href={"#/" + s.path}>
-                  <span>
-                    {s.label}
-                    <small>{s.description}</small>
-                  </span>
-                  <i aria-hidden="true">↗</i>
+            <a className="ac-ground-link" href="#/club/stadium">
+              <img src={shield} alt="" loading="lazy" />
+              <span><small>OUR STADIUM</small>EMS Corporation Stadium</span>
+              <i className="ac-chevron" aria-hidden="true" />
+            </a>
+            <div className="ac-chapter-list">
+              {sections.filter(s => !["club","club/stadium"].includes(s.path)).map(s =>
+                <a key={s.path} href={"#/"+s.path}>
+                  {s.label}<i className="ac-chevron" aria-hidden="true" />
                 </a>
-              ))}
+              )}
+            </div>
           </div>
           <details>
             <summary>Across Super League Kerala</summary>
