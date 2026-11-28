@@ -1,9 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Search, ShoppingBag, Heart, X, Minus, Plus, ChevronRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShoppingBag, Heart, X, ChevronRight } from "lucide-react";
 import { ProductArt } from "./ClubStore";
 import products from "../../../data/store-products.json";
 import {StoreInformation} from "./StoreInformation";
 import "./store-page.css";
+import {StoreNavigation} from "./StoreNavigation";
+import {StoreCatalogue} from "./StoreCatalogue";
+import {StoreProductDetails} from "./StoreProductDetails";
+import {StoreShoppingBag} from "./StoreShoppingBag";
 import {readStorePreview} from "./store-preview-model";
 
 const categories = ["All", "Kits", "Lifestyle", "Accessories"];
@@ -61,6 +65,7 @@ export function StorePage() {
     });
     setPanel("bag");
   }
+  function remove(id, variant) { setBag(prev=>prev.filter(x=>x.id!==id||x.size!==variant)); }
   function quantity(id, variant, delta) {
     setBag(prev => prev.map(l => l.id === id && l.size === variant ? {...l,qty:Math.min(20,l.qty+delta)} : l).filter(l => l.qty > 0));
   }
@@ -74,14 +79,7 @@ export function StorePage() {
         <button type="button" aria-label={"Preview bag, "+count+" items"} onClick={e=>open("bag",e)}><ShoppingBag size={21}/><span>{count}</span></button>
       </div>
     </div>
-    <div className="shop-nav">
-      <div className="wrap shop-nav-inner">
-        <div className="shop-categories" aria-label="Shop categories">
-          {categories.map(c=><button key={c} type="button" aria-pressed={!savedOnly&&category===c} onClick={()=>choose(c)}>{c==="All"?"All collections":c}</button>)}
-        </div>
-        <label className="shop-search"><Search size={18} aria-hidden="true"/><input type="search" value={query} placeholder="Search collection" aria-label="Search products" onChange={e=>setQuery(e.target.value)}/></label>
-      </div>
-    </div>
+    <StoreNavigation categories={categories} category={category} savedOnly={savedOnly} query={query} choose={choose} setQuery={setQuery}/>
     <section className="shop-campaign" aria-labelledby="shop-title">
       <div className="wrap shop-campaign-inner">
         <div className="shop-campaign-copy">
@@ -100,26 +98,12 @@ export function StorePage() {
           <div className="shop-tile-art"><ProductArt type={art}/></div><div><span>{sub}</span><h3>{label}</h3><ArrowUpRight size={22} aria-hidden="true"/></div>
         </a>)}</div>
     </section>
-    <section className="wrap shop-catalog" id="collection" aria-labelledby="catalog-title">
-      <div className="shop-sectionhead"><div><span className="shop-eyebrow">THE COLLECTION / PREVIEW</span><h2 id="catalog-title">{savedOnly?"Saved items":category==="All"?"Explore the range":category}.</h2></div><label className="shop-sort">Sort by <select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="az">Name A–Z</option></select></label></div>
-      <div className="shop-filterbar"><span role="status">{visible.length} {visible.length===1?"concept":"concepts"}</span>{(savedOnly||category!=="All"||query)&&<button type="button" onClick={()=>{choose("All");setQuery("");}}>Clear filters <X size={15}/></button>}</div>
-      <div className="shop-products">{visible.map(p=><article className="shop-product" key={p.id}>
-        <div className="shop-product-image">
-          <button type="button" className="shop-product-open" aria-label={"View "+p.name} onClick={e=>open(p.id,e)}><ProductArt type={p.art}/></button>
-          <span className="shop-product-tag">CONCEPT</span>
-          <button type="button" className="shop-heart" aria-label={(favorites.includes(p.id)?"Unsave ":"Save ")+p.name} aria-pressed={favorites.includes(p.id)} onClick={()=>favorite(p.id)}><Heart size={20} fill={favorites.includes(p.id)?"currentColor":"none"}/></button>
-        </div>
-        <span className="shop-eyebrow">{p.category}</span>
-        <h3>{p.name}</h3><p>Price and availability to be confirmed</p>
-        <button type="button" className="shop-product-cta" onClick={e=>open(p.id,e)}>View concept <ArrowRight size={17}/></button>
-      </article>)}</div>
-      {!visible.length&&<div className="shop-empty"><h3>No matching concepts</h3><p>Try a different search or clear the filters.</p><button type="button" onClick={()=>{choose("All");setQuery("");}}>Show all concepts</button></div>}
-    </section>
+    <StoreCatalogue savedOnly={savedOnly} category={category} sort={sort} setSort={setSort} visible={visible} query={query} choose={choose} setQuery={setQuery} favorites={favorites} favorite={favorite} open={open}/>
     <StoreInformation/>
     <dialog ref={dialog} className="shop-dialog" onClose={close} aria-labelledby="shop-dialog-title">
       {panel && <><header className="shop-dialog-header"><h2 id="shop-dialog-title">{panel==="bag"?"Your preview bag":selected?.name}</h2><button type="button" autoFocus aria-label="Close" onClick={()=>dialog.current.close()}><X size={24}/></button></header>
-        {selected&&<div className="shop-detail"><div className="shop-detail-art"><ProductArt type={selected.art}/></div><div><span className="shop-eyebrow">ILLUSTRATIVE CONCEPT</span><h3>{selected.name}</h3><p>{selected.description}</p><p>Pricing and availability are not confirmed.</p><fieldset><legend>Preview size</legend><div className="shop-sizes">{selected.sizes.map(s=><button key={s} type="button" aria-pressed={size===s} onClick={()=>setSize(s)}>{s}</button>)}</div></fieldset><button type="button" className="shop-action" disabled={!size} onClick={add}>Add to preview bag <ShoppingBag size={19}/></button><p className="shop-small">No purchase or order is created.</p></div></div>}
-        {panel==="bag"&&<div className="shop-bag">{bag.length===0?<p>Your preview bag is empty.</p>:bag.map(l=>{const p=products.find(x=>x.id===l.id);return <div className="shop-bag-line" key={l.id+"-"+l.size}><ProductArt type={p.art}/><div><strong>{p.name}</strong><p>Size: {l.size}</p><div className="shop-qty"><button type="button" aria-label={"Decrease "+p.name} onClick={()=>quantity(l.id,l.size,-1)}><Minus size={15}/></button><span>{l.qty}</span><button type="button" aria-label={"Increase "+p.name} disabled={l.qty>=20} onClick={()=>quantity(l.id,l.size,1)}><Plus size={15}/></button></div></div><button type="button" aria-label={"Remove "+p.name} onClick={()=>setBag(prev=>prev.filter(x=>x.id!==l.id||x.size!==l.size))}><X size={18}/></button></div>})}<p className="shop-small">Preview only. Checkout and payments are not available.</p><button type="button" className="shop-action" onClick={()=>dialog.current.close()}>Continue browsing <ArrowRight size={18}/></button></div>}
+        {selected&&<StoreProductDetails selected={selected} size={size} setSize={setSize} add={add}/>}
+        {panel==="bag"&&<StoreShoppingBag bag={bag} products={products} quantity={quantity} onRemove={remove} onContinue={()=>dialog.current.close()}/>}
       </>}
     </dialog>
   </div>;

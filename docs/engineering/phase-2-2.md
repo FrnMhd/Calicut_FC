@@ -5,3 +5,7 @@ Audit of 40 JSX/TSX files by byte size: LaserFlow 35,083; Crosshair 15,046; Supp
 ## Ticket checkout modularization
 
 All three CI workflows passed at 3b1def6. Extracted TicketSelection, TicketContactForm, TicketReview and TicketCompletion from TicketPage, preserving rendered elements, controls, aria attributes, existing CSS cascade/import order and step-dependent mounting. TicketPage retains state, quote, query hydration, focus management, contact validation, completion guard, wallet persistence and reset. Sample detail population remains in the parent via a callback. No new DOM wrappers. Feature inventory increases to 80 files, including 18 ticket files. Existing regression and checkout journey gates are required before certification.
+
+## Store modularization
+
+All three CI workflows passed at 44e3f7e. Extract StoreNavigation, StoreCatalogue, StoreProductDetails and StoreShoppingBag; keep the native dialog, refs, effects, trigger focus restoration, filtering, sorting, favorites, bag persistence and mutations in StorePage. ProductArt, CSS classes, DOM elements, text, accessibility attributes and event targets retained. Removal and continue-browsing callbacks preserve previous behavior. Inventory now 84 feature files (10 store files). Existing regression, browser journeys and accessibility checks remain release gates.
