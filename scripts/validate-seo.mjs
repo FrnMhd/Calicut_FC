@@ -26,6 +26,9 @@ for(const p of expected){
  const ld=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
  assert.ok(ld,p);assert.ok(JSON.parse(ld[1])["@graph"].some(x=>x.url===canonical(p)),p);
 }
+const preload=read("index.html").match(/<link rel="preload" as="image" href="(\/assets\/home-kit-[^"]+\.webp)" fetchpriority="high"/);
+assert.ok(preload,"Homepage LCP background preload missing");
+assert.ok(readFileSync("dist"+preload[1]).length>0,"Preloaded asset missing");
 const notFound=read("404.html");
 assert.ok(notFound.includes('name="robots" content="noindex, follow"'));
 assert.ok(!notFound.includes('rel="canonical"')&&!notFound.includes('application/ld+json'));

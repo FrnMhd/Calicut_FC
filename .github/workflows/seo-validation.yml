@@ -34,9 +34,12 @@ jobs:
           trap 'kill "$SERVER_PID" || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           mkdir -p lighthouse-reports
-          npx --yes lighthouse@13.6.0 http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=lighthouse-reports/home.json
-          node scripts/check-lighthouse.mjs lighthouse-reports/home.json
+          for run in 1 2 3; do
+            npx --yes lighthouse@13.6.0 http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox" --output=json --output-path="lighthouse-reports/home-$run.json"
+          done
+          node scripts/check-lighthouse.mjs lighthouse-reports/home-*.json
       - name: Preview noindex build
+        if: always()
         run: npm run build && npm run validate:seo
         env:
           VERCEL_ENV: preview
