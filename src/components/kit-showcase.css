@@ -1,0 +1,9 @@
+.kit-showcase{color-scheme:light}
+.kit-showcase #kit-title{font:700 clamp(1.875rem,3vw,2.25rem)/1.1 var(--body);letter-spacing:-.035em}
+.kit-showcase h3{font-family:var(--body);font-size:11px;line-height:1.5;margin:28px 0 12px}
+.kit-showcase a.kit-principal{color:#063538;text-decoration:none;border-color:#d8e2df;border-top-color:#00b4b6}
+.kit-showcase a.kit-principal:nth-child(2){border-top-color:#063538}
+.kit-showcase a.kit-principal:hover,.kit-showcase a.kit-principal:focus-visible{border-color:#063538}
+.kit-showcase .kit-source{display:inline-flex;align-items:center;gap:4px;margin-top:16px;color:#17544f;font-size:.88rem}
+.kit-note{color:#3b5c59}
+@media(prefers-reduced-motion:no-preference){.kit-season{animation:kit-fade .24s ease-out}@keyframes kit-fade{from{opacity:.2}to{opacity:1}}}

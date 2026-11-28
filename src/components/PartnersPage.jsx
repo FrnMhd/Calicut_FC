@@ -1,18 +1,14 @@
 import React from "react";
-import { kitPartners } from "./Layout";
+import { KitShowcase } from "./KitShowcase";
 import sections from "../../data/club-sections.json";
 import kit from "../assets/home-kit.webp";
 import launch from "../assets/season-launch.webp";
 import "./partners.css";
 
-const seasonRecord =
-  "https://en.wikipedia.org/wiki/2026_Super_League_Kerala#Personnel_and_sponsorship";
 const launchReport =
   "https://www.pninews.com/calicut-fc-unveils-season-3-jersey-through-a-series-of-fan-engagement-activities/";
 
 export function PartnersPage() {
-  const leadPartners = kitPartners.filter(([, role]) => role !== "Kit sponsor");
-  const sponsors = kitPartners.filter(([, role]) => role === "Kit sponsor");
   return (
     <article className="partner-edition">
       <header className="pe-hero">
@@ -43,28 +39,7 @@ export function PartnersPage() {
           </figure>
         </div>
       </header>
-      <section className="wrap pe-directory">
-        <div className="pe-title">
-          <h2>Kit partners</h2>
-          <a href={seasonRecord}>Season record</a>
-        </div>
-        <dl className="pe-leads">
-          {leadPartners.map(([name, role]) => (
-            <div key={name}>
-              <dt>{role}</dt>
-              <dd>{name}</dd>
-            </div>
-          ))}
-        </dl>
-        <section className="pe-sponsors">
-          <h3>Supporting kit sponsors</h3>
-          <ul>
-            {sponsors.map(([name]) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-        </section>
-      </section>
+      <KitShowcase />
       <section className="pe-launch">
         <div className="wrap pe-launch-grid">
           <img
