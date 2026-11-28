@@ -5,7 +5,7 @@ import fixtures from "../../data/fixtures.json";
 import shield from "../assets/shield.webp";
 import match from "../assets/match.webp";
 import champions from "../assets/champions.webp";
-import { crest } from "./Layout";
+import { HomeHero } from "./HomeHero";
 import { dateLabel, MatchCentre, NextFixture, results } from "./Matches";
 const images = { shield, match, champions };
 export function NewsGrid() {
@@ -59,33 +59,7 @@ function Counter({ value, label }) {
 export function Home() {
   return (
     <>
-      <section className="hero">
-        <div className="heroimage">
-          <img
-            src={shield}
-            alt="Maximiliano Urruti celebrating on the pitch"
-            fetchPriority="high"
-          />
-        </div>
-        <div className="speedlines" aria-hidden="true" />
-        <div className="wrap herocontent">
-          <div className="eyebrow">
-            <i /> SUPER LEAGUE KERALA <span>/</span> SEASON 03
-          </div>
-          <h1>
-            CALICUT
-            <br />
-            <em>FOOTBALL CLUB</em>
-            <span>.</span>
-          </h1>
-          <p>Kerala’s passion. One league. One vision.</p>
-          <a className="button" href="#/club">
-            DISCOVER THE CLUB <span>↗</span>
-          </a>
-        </div>
-        <div className="photolabel">37 / MAXIMILIANO URRUTI</div>
-        <img className="postercrest" src={crest} alt="Calicut Football Club crest" />
-      </section>
+      <HomeHero />
       <MatchCentre compact />
       <section className="wrap block">
         <div className="sectionhead">
