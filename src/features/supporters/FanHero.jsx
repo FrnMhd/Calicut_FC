@@ -1,8 +1,8 @@
 import React, { useRef } from "react";
 import {ArrowUpRight,ArrowDown,Ticket,PenLine,UserRoundPlus,ShoppingBag} from "lucide-react";
-import Crosshair from "./Crosshair";
-import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
-import champions from "../assets/champions.webp";
+import Crosshair from "../../components/Crosshair";
+import { useCrosshairEnabled } from "../../hooks/useCrosshairEnabled.js";
+import champions from "../../assets/champions.webp";
 import "./fan-hero.css";
 
 const actions=[

@@ -1,13 +1,13 @@
 import React,{useEffect,useRef,useState} from "react";
 import {ArrowRight,ArrowUpRight,UserRound,Ticket,ShoppingBag,PenLine,LogOut,Eye,EyeOff,ShieldCheck,Clock,FileText,LayoutDashboard,Award} from "lucide-react";
 import {demoEmail,demoPassword,categories,validDemoLogin,preparePost} from "./supporter-preview-model";
-import {readWallet} from "../features/tickets/demo-ticket-wallet";
+import {readWallet} from "../tickets/demo-ticket-wallet";
 import {SupporterProfile} from "./SupporterProfile";
-import {MonthlyVote} from "./MonthlyVote";
+import {MonthlyVote} from "../supporters/MonthlyVote";
 import {demoProfile} from "./supporter-profile-model";
 import {BlogImages,BlogArticlePreview,emptyImages} from "./BlogImages";
 import {validAttachments,MAX_PREVIEW_POSTS} from "./blog-image-model";
-import matchPhoto from "../assets/match.webp";
+import matchPhoto from "../../assets/match.webp";
 import "./supporter-account.css";
 
 const sessionKey="cfc:account-preview:v1";

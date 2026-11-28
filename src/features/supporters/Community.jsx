@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import squad from "../../data/squad.json";
-import { Socials, socials } from "./Layout";
-import { DirectoryCard } from "../features/squad/Players";
+import squad from "../../../data/squad.json";
+import { Socials, socials } from "../../components/Layout";
+import { DirectoryCard } from "../squad/Players";
 import { FanHero } from "./FanHero";
-import "./squad.css";
+import "../../components/squad.css";
 const positions = {
   All: "All positions",
   GK: "Goalkeepers",

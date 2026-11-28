@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from "react";
 
 import { Header, Footer } from "./components/Layout";
 import { Home, NewsPage } from "./features/home/Editorial";
-import { Squad, Fans } from "./components/Community";
+import { Squad, Fans } from "./features/supporters/Community";
 import { MatchdayLineup } from "./features/squad/MatchdayLineup";
 import { MatchCentre } from "./features/fixtures/Matches";
 import { PlayerProfile, playerForRoute } from "./features/squad/Players";
@@ -12,8 +12,8 @@ import { ClubHub } from "./components/ClubHub";
 import { StorePage } from "./features/store/StorePage";
 import { TicketPage } from "./features/tickets/TicketPage";
 import { MyTickets } from "./features/tickets/MyTickets";
-import { SupporterAccount } from "./components/SupporterAccount";
-import { FanRegistration } from "./components/FanRegistration";
+import { SupporterAccount } from "./features/account/SupporterAccount";
+import { FanRegistration } from "./features/supporters/FanRegistration";
 export function App({ page = "home" }) {
   const main = useRef(null);
   const section = sections.find((item) => item.path === page);

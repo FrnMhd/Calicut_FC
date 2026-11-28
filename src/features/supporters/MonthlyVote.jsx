@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from "react";
 import {Award,ArrowRight,ArrowUpRight,Check,CalendarDays,LockKeyhole,ShieldCheck,UserRound} from "lucide-react";
-import squad from "../../data/squad.json";
+import squad from "../../../data/squad.json";
 import {availableNominees,monthKey,nextMonthStart,readVote,castVote,votePrefix,InvalidSavedVoteError} from "./monthly-vote-model";
 import "./monthly-vote.css";
 
