@@ -2,7 +2,8 @@ import { build } from "vite";
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
-const base = "https://calicut-fc.vercel.app";
+import { origin as base, canonical, structuredData, serializeJsonLd } from "./structured-data.mjs";
+const squad = JSON.parse(await readFile("data/squad.json", "utf8"));
 process.env.VITE_BUILD_TIME = String(Date.now());
 await build();
 await build({ build: { copyPublicDir: false, ssr: "src/entry-server.jsx", outDir: ".prerender", emptyOutDir: true } });
@@ -10,8 +11,8 @@ const { render, metadata } = await import(pathToFileURL(resolve(".prerender/entr
 const template = await readFile("dist/index.html", "utf8");
 const esc = s => String(s).replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 for (const [page, [title, description]] of Object.entries(metadata)) {
-  const url = base + (page === "home" ? "/" : "/" + page);
-  let html = template.replace(/<title>[^<]*<\/title>/, () => "<title>"+esc(title)+"</title>")
+  const url = canonical(page);
+  let html = template.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => '<script type="application/ld+json">'+serializeJsonLd(structuredData(page, metadata, squad))+'</script>').replace(/<title>[^<]*<\/title>/, () => "<title>"+esc(title)+"</title>")
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, (_,a,b)=>a+esc(description)+b)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, (_,a,b)=>a+url+b)
     .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g, (_,a,b)=>a+esc(title)+b)
@@ -24,6 +25,6 @@ for (const [page, [title, description]] of Object.entries(metadata)) {
   await writeFile(file, html);
 }
 await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(metadata).map(p=>'  <url><loc>'+base+(p==="home"?"/":"/"+p)+'</loc></url>').join("\n")+'\n</urlset>\n');
-await writeFile("dist/404.html", template.replace(/<title>[^<]*<\/title>/, "<title>Page unavailable | Calicut FC</title>").replace(/(<meta name="robots" content=")[^"]*(")/, "$1noindex$2").replace('<div id="root"></div>', '<div id="root"><main><h1>Page unavailable</h1><a href="/">Return home</a></main></div>'));
+await writeFile("dist/404.html", template.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "").replace(/<link rel="canonical"[^>]*>/, "").replace(/<meta (?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>/g, "").replace(/<title>[^<]*<\/title>/, "<title>Page unavailable | Calicut FC</title>").replace(/(<meta name="robots" content=")[^"]*(")/, "$1noindex$2").replace('<div id="root"></div>', '<div id="root"><main><h1>Page unavailable</h1><a href="/">Return home</a></main></div>'));
 await rm(".prerender", {recursive:true,force:true});
 console.log("Prerendered "+Object.keys(metadata).length+" pages");
