@@ -1,6 +1,6 @@
 import {pageUrl,playerPage,findPlayer} from "../../routes/registry.js";
 import React, { useState } from "react";
-import squad from "../../../data/squad.json";
+import { squad } from "../../data/editorial";
 import { crest } from "../../components/Layout";
 import "./players.css";
 

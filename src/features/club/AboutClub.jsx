@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import sections from "../../../data/club-sections.json";
-import honours from "../../../data/honours.json";
-import fixtures from "../../../data/fixtures.json";
+import { sections } from "../../data/editorial";
+import { honours } from "../../data/editorial";
+import { fixtures } from "../../data/editorial";
 import champions from "../../assets/champions.webp";
 import shield from "../../assets/shield.webp";
 import kit from "../../assets/home-kit.webp";

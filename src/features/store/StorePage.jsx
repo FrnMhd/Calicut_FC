@@ -2,7 +2,7 @@ import React from "react";
 import {useStorePreview} from "./useStorePreview";
 import { ArrowRight, ArrowUpRight, ShoppingBag, Heart, X, ChevronRight } from "lucide-react";
 import { ProductArt } from "./ClubStore";
-import products from "../../../data/store-products.json";
+import { products } from "../../data/editorial";
 import {StoreInformation} from "./StoreInformation";
 import "./store-page.css";
 import {StoreNavigation} from "./StoreNavigation";

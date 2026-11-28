@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import news from "../../../data/news.json";
+import { news } from "../../data/editorial";
 import shield from "../../assets/shield.webp";
 import match from "../../assets/match.webp";
 import champions from "../../assets/champions.webp";
