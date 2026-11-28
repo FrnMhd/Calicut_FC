@@ -3,7 +3,7 @@ import {ArrowDown,ArrowUpRight,ArrowLeft,Ticket,MapPin,Wallet,ScanLine} from "lu
 import Crosshair from "./Crosshair";
 import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
 import matchPhoto from "../assets/match.webp";
-import "./news-hero.css";
+import "../features/news/news-hero.css";
 import "./ticket-hero.css";
 
 const labels=["Choose your tickets","Enter your details","Review your order","View demo passes"];
