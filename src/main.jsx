@@ -6,12 +6,13 @@ import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/barlow-condensed/latin-800.css";
 import "./style.css";
 import { Header, Footer, pages } from "./components/Layout";
-import { Home, Club, NewsGrid } from "./components/Editorial";
+import { Home, NewsGrid } from "./components/Editorial";
 import { Squad, Fans } from "./components/Community";
 import { MatchCentre } from "./components/Matches";
 import { PlayerProfile, playerForRoute } from "./components/Players";
+import sections from "../data/club-sections.json";
+import { ClubHub } from "./components/ClubHub";
 const routes = {
-  club: Club,
   news: NewsGrid,
   squad: Squad,
   fixtures: MatchCentre,
@@ -31,6 +32,7 @@ function App() {
   const [page, setPage] = useState(current),
     main = useRef(null),
     previous = useRef(page);
+  const section = sections.find((item) => item.path === page);
   const player = playerForRoute(page);
   useEffect(() => {
     const change = () => setPage(current());
@@ -39,7 +41,7 @@ function App() {
   }, []);
   useEffect(() => {
     document.title =
-      (player?.name || pages[page] || "Page unavailable") +
+      (player?.name || section?.label || pages[page] || "Page unavailable") +
       " · Calicut Football Club";
     if (previous.current !== page) {
       main.current.focus({ preventScroll: true });
@@ -64,7 +66,7 @@ function App() {
       .querySelectorAll(".story,.archivegrid,.timeline")
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [page, player]);
+  }, [page, player, section]);
   const Page = Object.hasOwn(routes, page) ? routes[page] : null;
   return (
     <>
@@ -82,6 +84,8 @@ function App() {
       <main id="main" tabIndex="-1" ref={main}>
         {page === "home" ? (
           <Home />
+        ) : section ? (
+          <ClubHub section={section} />
         ) : player ? (
           <PlayerProfile player={player} />
         ) : page === "squad" ? (

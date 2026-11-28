@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 
+import sections from "../../data/club-sections.json";
 export const pages = {
   home: "Home",
   club: "The club",
@@ -29,14 +30,35 @@ export function Brand() {
   );
 }
 export function Header({ page }) {
+  const [clubOpen, setClubOpen] = useState(false);
+  const clubControl = useRef(null);
+  const clubGroup = useRef(null);
+  useEffect(() => {
+    if (!clubOpen) return;
+    const outside = (e) => {
+      if (!clubGroup.current?.contains(e.target)) setClubOpen(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [clubOpen]);
   const [open, setOpen] = useState(false),
     button = useRef(null);
   useEffect(() => {
     setOpen(false);
+    setClubOpen(false);
   }, [page]);
   return (
     <header
       onKeyDown={(e) => {
+        if (e.key === "Escape" && clubOpen) {
+          setClubOpen(false);
+          clubControl.current.focus();
+          return;
+        }
         if (e.key === "Escape" && open) {
           setOpen(false);
           button.current.focus();
@@ -65,16 +87,47 @@ export function Header({ page }) {
           aria-label="Main navigation"
           className={open ? "open" : ""}
         >
-          {Object.entries(pages).map(([key, label]) => (
-            <a
-              key={key}
-              href={"#/" + key}
-              onClick={() => setOpen(false)}
-              aria-current={page === key ? "page" : undefined}
-            >
-              {label}
-            </a>
-          ))}
+          {Object.entries(pages).map(([key, label]) =>
+            key === "club" ? (
+              <div className="club-disclosure" ref={clubGroup} key={key}>
+                <button
+                  type="button"
+                  ref={clubControl}
+                  aria-expanded={clubOpen}
+                  aria-controls="club-subnavigation"
+                  className={page.split("/")[0] === "club" ? "within-club" : ""}
+                  onClick={() => setClubOpen(!clubOpen)}
+                >
+                  The club <span aria-hidden="true">⌄</span>
+                </button>
+                <ul id="club-subnavigation" hidden={!clubOpen}>
+                  {sections.map((item) => (
+                    <li key={item.path}>
+                      <a
+                        href={"#/" + item.path}
+                        aria-current={page === item.path ? "page" : undefined}
+                        onClick={() => {
+                          setClubOpen(false);
+                          setOpen(false);
+                        }}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <a
+                key={key}
+                href={"#/" + key}
+                onClick={() => setOpen(false)}
+                aria-current={page === key ? "page" : undefined}
+              >
+                {label}
+              </a>
+            ),
+          )}
         </nav>
       </div>
     </header>
@@ -94,7 +147,7 @@ export function Socials() {
     </div>
   );
 }
-const kitPartners = [
+export const kitPartners = [
   ["Aster", "Main kit sponsor"],
   ["Hyve Sports", "Kit manufacturer"],
   ["Peekay Steel Castings", "Kit sponsor"],
@@ -103,20 +156,66 @@ const kitPartners = [
 ];
 
 export function Footer() {
-  return <footer className="club-footer">
-    <section className="partner-wall" aria-label="Season three kit partners">
+  return (
+    <footer className="club-footer">
+      <section className="partner-wall" aria-label="Season three kit partners">
+        <div className="wrap">
+          <div className="partner-heading">
+            <span>CALICUT FC</span>
+            <h2>Club partners</h2>
+            <span>SLK / SEASON 03</span>
+          </div>
+          <ul>
+            {kitPartners.map(([name, role]) => (
+              <li key={name}>
+                <strong>{name}</strong>
+                <small>{role}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <div className="wrap">
-        <div className="partner-heading"><span>CALICUT FC</span><h2>Club partners</h2><span>SLK / SEASON 03</span></div>
-        <ul>{kitPartners.map(([name,role])=><li key={name}><strong>{name}</strong><small>{role}</small></li>)}</ul>
+        <div className="footer-directory">
+          <div>
+            <Brand />
+            <p>
+              EMS Corporation Stadium
+              <br />
+              Kozhikode, Kerala, India
+            </p>
+          </div>
+          <div>
+            <h3>Explore the club</h3>
+            <div className="footer-links">
+              {Object.entries(pages).map(([key, label]) => (
+                <a key={key} href={"#/" + key}>
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3>Club channels</h3>
+            <Socials />
+            <a href="mailto:calicutfootballclub2024@gmail.com">
+              Contact the club ↗
+            </a>
+          </div>
+          <div
+            className="jersey-detail"
+            role="img"
+            aria-label="Navy and teal home jersey with the Calicut lighthouse crest"
+          />
+        </div>
+        <div className="footer-base">
+          <span>Independent supporter project by Rashid</span>
+          <a href="https://www.superleaguekerala.com/">Super League Kerala ↗</a>
+        </div>
+        <small className="photo-credit">
+          Match photography: Super League Kerala via Football Kerala.
+        </small>
       </div>
-    </section>
-    <div className="wrap">
-      <div className="footer-directory">
-        <div><Brand/><p>EMS Corporation Stadium<br/>Kozhikode, Kerala, India</p></div>
-        <div><h3>Explore the club</h3><div className="footer-links">{Object.entries(pages).map(([key,label])=><a key={key} href={"#/"+key}>{label}</a>)}</div></div>
-        <div><h3>Club channels</h3><Socials/><a href="mailto:calicutfootballclub2024@gmail.com">Contact the club ↗</a></div>
-        <div className="jersey-detail" role="img" aria-label="Navy and teal home jersey with the Calicut lighthouse crest"/></div>
-      <div className="footer-base"><span>Independent supporter project by Rashid</span><a href="https://www.superleaguekerala.com/">Super League Kerala ↗</a></div>
-      <small className="photo-credit">Match photography: Super League Kerala via Football Kerala.</small>
-    </div></footer>;
+    </footer>
+  );
 }

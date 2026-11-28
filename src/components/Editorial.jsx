@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import news from "../../data/news.json";
-import honours from "../../data/honours.json";
-import fixtures from "../../data/fixtures.json";
 import shield from "../assets/shield.webp";
 import match from "../assets/match.webp";
 import champions from "../assets/champions.webp";
@@ -121,52 +119,6 @@ export function Home() {
             <a href="#/fans">The Beacons ↗</a>
           </div>
         </div>
-      </div>
-    </>
-  );
-}
-export function Club() {
-  return (
-    <>
-      <div className="clubintro">
-        <div>
-          <h2>From Kozhikode</h2>
-          <p>
-            Calicut Football Club was founded in May 2024. V K Mathews, Chairman
-            of IBS Group and the club’s founder-chairman, launched the team in a
-            city where football draws people from across Malabar.
-          </p>
-          <p>
-            Calicut compete in Super League Kerala and became the first SLK
-            franchise to earn a corporate entry into the Kerala Premier League.
-          </p>
-        </div>
-        <img src={champions} alt="Season one champions, Calicut FC" />
-      </div>
-      <h2>Honours timeline</h2>
-      {honours.map((h) => (
-        <article className="timeline" key={h.year}>
-          <b>{h.year}</b>
-          <div>
-            <span className="kicker">SEASON 0{h.season}</span>
-            <h3>{h.honour}</h3>
-            <p>{h.summary}</p>
-          </div>
-        </article>
-      ))}
-      <section className="upcoming">
-        <span className="kicker">OUR HOME GROUND</span>
-        <h2>EMS Corporation Stadium</h2>
-        <p>Kozhikode, Kerala · Home of the 2024 SLK final.</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=EMS+Corporation+Stadium+Kozhikode">
-          Stadium directions ↗
-        </a>
-      </section>
-      <h2>Across the league</h2>
-      <div className="rivals">
-        {fixtures.leagueClubs.slice(1).map((c) => (
-          <span key={c}>{c}</span>
-        ))}
       </div>
     </>
   );

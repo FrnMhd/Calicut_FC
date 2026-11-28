@@ -1,0 +1,37 @@
+[
+  {
+    "path": "club",
+    "label": "About Calicut FC",
+    "description": "The story of Kozhikode’s first SLK champions."
+  },
+  {
+    "path": "club/identity",
+    "label": "Club identity",
+    "description": "The lighthouse crest, the colours and the Beacons."
+  },
+  {
+    "path": "club/management",
+    "label": "Management & organisers",
+    "description": "The people behind the club and its competitions."
+  },
+  {
+    "path": "club/partners",
+    "label": "Partners & sponsors",
+    "description": "Meet the names on the Season 3 kit."
+  },
+  {
+    "path": "club/honours",
+    "label": "Honours",
+    "description": "The inaugural championship and the league shield."
+  },
+  {
+    "path": "club/stadium",
+    "label": "Our stadium",
+    "description": "Find the home of Calicut FC in Kozhikode."
+  },
+  {
+    "path": "club/careers",
+    "label": "Careers",
+    "description": "Opportunities and enquiries about working with the club."
+  }
+]
