@@ -27,3 +27,8 @@ test("crawler detects broken, noncanonical, empty and orphan links",()=>{
  assert.equal(result.noncanonical.length,1);
  assert.equal(result.empty.length,1);
 });
+
+test("legacy internal hash links are reported",()=>{
+ const result=auditLinks({home:'<a href="#/squad">Squad</a>',squad:'<a href="/">Home</a>'},{home:[],squad:[]});
+ assert.equal(result.noncanonical.length,1);
+});

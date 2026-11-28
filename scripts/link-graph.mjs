@@ -15,6 +15,7 @@ export function auditLinks(htmlByPage, metadata) {
       const label=decode(attr(match[1],"aria-label")||match[2].replace(/<[^>]*>/g," ").replace(/\s+/g," ")).trim();
       if(!label&&!/<img\b[^>]*\balt=["'][^"']+["']/i.test(match[2]))empty.push({page,href});
       if(/^(click here|read more|learn more|here)[\s↗→]*$/i.test(label))generic.push({page,href,label});
+      if(href.startsWith("#/")){noncanonical.push({page,href});continue;}
       if(href.startsWith("#")||/^(mailto:|tel:)/i.test(href))continue;
       let url;
       try{url=new URL(decode(href),canonical(page));}catch{broken.push({page,href});continue;}
