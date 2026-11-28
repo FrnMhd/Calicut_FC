@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { auditLinks } from "./link-graph.mjs";
 import { readFileSync, readdirSync } from "node:fs";
 import { createMetadata } from "../src/seo/metadata.mjs";
 import { canonical, sitemapXml, robotsDirective } from "../src/seo/routes.mjs";
@@ -31,3 +32,9 @@ assert.ok(!notFound.includes('rel="canonical"')&&!notFound.includes('application
 assert.match(read("robots.txt"),/Allow: \/\s/);
 assert.match(read("google46556ef5a2f9f247.html"),/google-site-verification:/);
 console.log("Validated "+expected.length+" static routes, sitemap, robots and 404 metadata");
+
+const audit=auditLinks(Object.fromEntries(expected.map(p=>[p,read(file(p))])),metadata);
+console.log(JSON.stringify(audit,null,2));
+for(const key of ["broken","noncanonical","empty","orphans","unreachable"])assert.equal(audit[key].length,0,key+" link audit failures");
+assert.ok(audit.maxDepth<=3,"Internal crawl depth exceeds three clicks");
+console.log("Internal link graph validated for "+audit.routes+" routes; external HTTP statuses not checked");

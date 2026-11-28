@@ -35,7 +35,7 @@ export function HomeHero() {
           <div className="ticket-top"><img src={crest} alt="" width="31" height="39"/><span>SUPER LEAGUE KERALA<br/>SEASON 03</span></div>
           <h2>League shield<br/><em>winners.</em></h2>
           <div className="ticket-result"><span>Calicut FC</span><b>{shield.score.join("–")}</b><span>{shield.opponent}</span></div>
-          <a href="/club">Honours archive <span aria-hidden="true">↗</span></a>
+          <a href="/club/honours">Honours archive <span aria-hidden="true">↗</span></a>
         </aside>
         <div className="poster-picker" role="group" aria-label="Choose a featured player">
           <span>PLAYER SPOTLIGHT</span>
