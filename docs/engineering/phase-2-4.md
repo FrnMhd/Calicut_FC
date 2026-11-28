@@ -1,0 +1,3 @@
+# Phase 2.4 — feature-local state controllers
+
+Phase 2.3 CI passed at 52dd91e. Extracted useTicketCheckout, useStorePreview and useSupporterAccount without moving state ownership outside the existing page instance. Retain existing effects, refs, initial values, handlers, validation, storage keys and DOM. Store receives its existing product dataset; account and ticket hooks retain existing demo models. MonthlyVote already uses a dedicated state hook. No global state library, provider, backend or new dependency. Inventory increases to 94 feature files. Existing regression gates must pass before certification. Remaining state review includes smaller components, shared theme and storage boundary audit; no need to centralize transient UI state.
