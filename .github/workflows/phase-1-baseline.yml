@@ -2,6 +2,8 @@ name: Phase 1 regression verification
 on:
   push:
     branches: ["engineering/phase-1-*", "engineering/phase-2-*"]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +21,8 @@ jobs:
           node-version: "22.16.0"
       - name: Install locked dependencies
         run: npm ci
+      - name: Verify locked design assets and quality evidence
+        run: node scripts/check-design-integrity.mjs
       - name: Audit feature architecture and relative references
         run: node scripts/audit-feature-architecture.mjs
       - name: Run unit tests and prerender build
