@@ -1,4 +1,5 @@
 import squad from "../data/squad.json";
+import { playerMetadata } from "./seo/player-seo.mjs";
 export const metadata = {
   "home": [
     "Calicut FC | Calicut Football Club, Kozhikode",
@@ -49,4 +50,4 @@ export const metadata = {
     "Explore careers on the independent Calicut FC supporter website."
   ]
 };
-for (const p of squad) metadata["squad/"+p.slug] = [p.name+" | Calicut FC player profile", "Explore "+p.name+"’s Calicut FC player profile, shirt number "+p.number+" and available season statistics."];
+for (const p of squad) metadata["squad/"+p.slug] = playerMetadata(p);

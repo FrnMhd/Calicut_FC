@@ -23,7 +23,7 @@ function PlayerImage({ player, priority = false }) {
       <img
         className="player-photo"
         src={player.photo ? "/" + player.photo.replace(/^\//, "") : undefined}
-        alt=""
+        alt={priority ? player.name + " portrait" : ""}
         loading={priority ? "eager" : "lazy"}
         onError={() => setFailed(true)}
       />

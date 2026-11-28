@@ -22,6 +22,7 @@ export function structuredData(page, metadata, squad) {
   }
   if (player) {
     const person = {"@type":"Person","@id":url+"#person",name:player.name};
+    if (player.leagueName && player.leagueName !== player.name) person.alternateName = player.leagueName;
     if (player.photo) person.image=origin+"/"+player.photo.replace(/^\/+/, "");
     web.mainEntity={"@id":person["@id"]};
     graph.push(person);
