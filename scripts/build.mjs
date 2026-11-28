@@ -6,6 +6,7 @@ import { origin as base, canonical, structuredData, serializeJsonLd } from "./st
 import { pageSocialImage, socialFiles } from "./page-social.mjs";
 import { imageManifest } from "./image-dimensions.mjs";
 import { robotsDirective, sitemapXml } from "../src/seo/routes.mjs";
+import { readContentDates } from "./content-dates.mjs";
 const robots = robotsDirective(process.env.VERCEL_ENV);
 const squad = JSON.parse(await readFile("data/squad.json", "utf8"));
 process.env.VITE_BUILD_TIME = String(Date.now());
@@ -42,7 +43,7 @@ for (const [page, [title, description]] of Object.entries(metadata)) {
   await mkdir(dirname(file), {recursive:true});
   await writeFile(file, html);
 }
-await writeFile("dist/sitemap.xml", sitemapXml(metadata));
+await writeFile("dist/sitemap.xml", sitemapXml(metadata, readContentDates(metadata,squad)));
 await writeFile("dist/404.html", template.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "").replace(/<link rel="canonical"[^>]*>/, "").replace(/<meta (?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>/g, "").replace(/<title>[^<]*<\/title>/, "<title>Page unavailable | Calicut FC</title>").replace(/(<meta name="robots" content=")[^"]*(")/, (_,a,b)=>a+"noindex, follow"+b)
   .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, (_,a,b)=>a+"The requested page could not be found."+b).replace('<div id="root"></div>', '<div id="root"><main><h1>Page unavailable</h1><a href="/">Return home</a></main></div>'));
 await rm(".prerender", {recursive:true,force:true});

@@ -3,12 +3,14 @@ import { auditLinks } from "./link-graph.mjs";
 import { readFileSync, readdirSync } from "node:fs";
 import { createMetadata } from "../src/seo/metadata.mjs";
 import { canonical, sitemapXml, robotsDirective } from "../src/seo/routes.mjs";
+import { readContentDates } from "./content-dates.mjs";
 const squad=JSON.parse(readFileSync("data/squad.json","utf8"));
 const metadata=createMetadata(squad);
 const expected=Object.keys(metadata);
 const read=p=>readFileSync("dist/"+p,"utf8");
 const file=p=>p==="home"?"index.html":p+".html";
-assert.equal(read("sitemap.xml"),sitemapXml(metadata));
+assert.equal(read("sitemap.xml"),sitemapXml(metadata,readContentDates(metadata,squad)));
+assert.equal(read("sitemap.xml"),readFileSync("public/sitemap.xml","utf8"),"Checked-in sitemap out of sync");
 const titles=new Set(), descriptions=new Set();
 for(const p of expected){
  const html=read(file(p));

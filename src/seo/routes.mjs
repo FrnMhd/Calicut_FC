@@ -13,6 +13,6 @@ export function pageForPath(path,metadata) {
 export function robotsDirective(environment) {
   return environment === "preview" || environment === "development" ? "noindex, follow" : "index, follow";
 }
-export function sitemapXml(metadata) {
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(metadata).map(p=>'  <url><loc>'+canonical(p)+'</loc></url>').join("\n")+'\n</urlset>\n';
+export function sitemapXml(metadata, dates = {}) {
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(metadata).map(p=>'  <url><loc>'+canonical(p)+'</loc>'+(dates[p]?'<lastmod>'+dates[p]+'</lastmod>':'')+'</url>').join("\n")+'\n</urlset>\n';
 }
