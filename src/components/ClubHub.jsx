@@ -1,3 +1,4 @@
+import { ManagementPage } from "./ManagementPage";
 import React from "react";
 import sections from "../../data/club-sections.json";
 import honours from "../../data/honours.json";
@@ -39,49 +40,6 @@ function Identity() {
         Corporation Stadium is their home end.
       </p>
       <a href="#/fans">Visit the fan zone →</a>
-    </>
-  );
-}
-function Management() {
-  return (
-    <>
-      <h2>Club leadership</h2>
-      <dl className="chapter-register">
-        <div>
-          <dt>V K Mathews</dt>
-          <dd>
-            Founder-chairman and club owner. The Executive Chairman of IBS Group
-            launched Calicut FC ahead of the inaugural SLK season.
-          </dd>
-        </div>
-        <div>
-          <dt>Korath V Mathew</dt>
-          <dd>
-            Named as CEO at the 2026 squad launch and listed as president in the
-            AIFF club directory.
-          </dd>
-        </div>
-        <div>
-          <dt>Futurepoint Sports and Entertainments Pvt Ltd</dt>
-          <dd>
-            The organisation named in Calicut FC’s registration with the All
-            India Football Federation.
-          </dd>
-        </div>
-      </dl>
-      <h3>League organisers</h3>
-      <p>
-        The Kerala Football Association and Unified Football Sports Development
-        Pvt Ltd organised the inaugural Super League Kerala. Calicut FC
-        participates as Kozhikode’s club.
-      </p>
-      <div className="chapter-links">
-        <a href={aiff}>AIFF club directory ↗</a>
-        <a href="https://businessnewsmatrix.com/business/calicut-fc-unveils-its-squad-ahead-of-the-upcoming-season">
-          2026 squad launch ↗
-        </a>
-        <a href={league}>League website ↗</a>
-      </div>
     </>
   );
 }
@@ -178,7 +136,6 @@ function Careers() {
 }
 const chapters = {
   "club/identity": Identity,
-  "club/management": Management,
   "club/partners": Partners,
   "club/honours": Honours,
   "club/stadium": Stadium,
@@ -186,13 +143,13 @@ const chapters = {
 };
 export function ClubHub({ section }) {
   if (section.path === "club") return <AboutClub />;
+  if (section.path === "club/management") return <ManagementPage />;
   const Content = chapters[section.path];
   const image =
     {
       "club/partners": kit,
       "club/identity": kit,
       "club/careers": shield,
-      "club/management": shield,
     }[section.path] || champions;
   return (
     <div className="club-hub">
