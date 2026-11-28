@@ -39,6 +39,28 @@ async function capture(path,viewport){
   entry.deploymentHeader=response.headers()["x-vercel-id"]||null;
   // Trigger below-fold lazy images without altering the page or its CSS.
   await page.evaluate(async()=>{const step=Math.max(300,innerHeight-100);let y=0;while(y<document.documentElement.scrollHeight&&y<80000){scrollTo(0,y);await new Promise(r=>setTimeout(r,35));y+=step;}await Promise.race([Promise.allSettled([...document.images].map(img=>img.decode())),new Promise(r=>setTimeout(r,2500))]);scrollTo(0,0);});
+  await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+  // Check critical component geometry independently of screenshot tolerance.
+  entry.components=await page.evaluate(()=>{
+   const selectors=["main",".match-poster",".nf-details",".lineup-bench-tile",".lineup-tactics",".scout-method-grid",".stadium-hero"];
+   return selectors.flatMap(selector=>{
+    const e=document.querySelector(selector);if(!e)return [];
+    const b=e.getBoundingClientRect(),overflow=Math.max(0,e.scrollWidth-e.clientWidth),overflowX=getComputedStyle(e).overflowX;
+    // The poster deliberately crops oversized artwork. Its own box and all
+    // visible links/buttons must remain inside the clipping boundary.
+    const clipped=selector===".match-poster"&&["hidden","clip"].includes(overflowX);
+    const clippedControls=clipped?[...e.querySelectorAll("a[href],button")].filter(n=>{
+     const r=n.getBoundingClientRect(),style=getComputedStyle(n);
+     return r.width>0&&r.height>0&&style.visibility!=="hidden"&&(r.left<b.left-2||r.right>b.right+2||r.top<b.top-2||r.bottom>b.bottom+2);
+    }).map(n=>n.getAttribute("aria-label")||n.textContent.trim()):[];
+    return [{selector,x:b.x,y:b.y+scrollY,width:b.width,height:b.height,overflow,overflowX,clipped,clippedControls,viewportWidth:innerWidth}];
+   });
+  });
+  for(const c of entry.components){
+   const invalidBox=![c.x,c.y,c.width,c.height].every(Number.isFinite)||c.width<=0||c.height<=0||c.x<-2||c.x+c.width>c.viewportWidth+2;
+   if(invalidBox||(!c.clipped&&c.overflow>2)||c.clippedControls.length)failures.push("Invalid component geometry: "+JSON.stringify(c));
+  }
+  if(path==="/squad/matchday"){const sizes=await page.locator(".lineup-bench-tile a").evaluateAll(es=>es.map(e=>e.getBoundingClientRect().height));if(sizes.length!==7||sizes.some(h=>h<24))failures.push("Substitute target height below 24px");}
   entry.details=await page.evaluate(()=>({
    title:document.title,h1:document.querySelector("main h1")?.textContent,
    rootPage:document.querySelector("#root")?.dataset.page,
@@ -59,6 +81,10 @@ async function capture(path,viewport){
   if(entry.details.brokenImages.length)failures.push("Broken first-party images");
   await mkdir(resolve(out,"screenshots",viewport.name),{recursive:true});
   await page.screenshot({path:resolve(out,screenshot),fullPage:true,animations:"disabled",caret:"hide",timeout:30000});
+  if(path==="/"&&viewport.name==="mobile"){
+   entry.mobileDiagnostic=await page.evaluate(()=>({elements:document.elementsFromPoint(253,526).map(e=>({tag:e.tagName,className:typeof e.className==="string"?e.className:e.getAttribute("class")})),fonts:document.fonts.status}));
+   for(let i=1;i<=2;i++){await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await page.screenshot({path:resolve(out,"screenshots/mobile/home-repeat-"+i+".png"),fullPage:true,animations:"disabled",caret:"hide",timeout:30000});}
+  }
   entry.captured=true;
  }catch(e){failures.push(String(e));}
  finally{if(log.errors.length||log.failed.length||log.httpErrors.length)failures.push("Browser/first-party resource errors");entry.status=failures.length?"failed":"passed";await context.close();}
