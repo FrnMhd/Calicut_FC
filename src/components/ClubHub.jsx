@@ -1,9 +1,10 @@
+import { PartnersPage } from "./PartnersPage";
 import { ManagementPage } from "./ManagementPage";
 import React from "react";
 import sections from "../../data/club-sections.json";
 import honours from "../../data/honours.json";
 import { AboutClub } from "./AboutClub";
-import { crest, kitPartners, socials } from "./Layout";
+import { crest, socials } from "./Layout";
 import champions from "../assets/champions.webp";
 import kit from "../assets/home-kit.webp";
 import shield from "../assets/shield.webp";
@@ -40,28 +41,6 @@ function Identity() {
         Corporation Stadium is their home end.
       </p>
       <a href="#/fans">Visit the fan zone →</a>
-    </>
-  );
-}
-function Partners() {
-  return (
-    <>
-      <h2>On the Season 3 kit</h2>
-      <p>
-        The 2026–27 shirt brings together the club’s main sponsor, kit
-        manufacturer and supporting kit sponsors.
-      </p>
-      <dl className="chapter-register">
-        {kitPartners.map(([name, role]) => (
-          <div key={name}>
-            <dt>{name}</dt>
-            <dd>{role}</dd>
-          </div>
-        ))}
-      </dl>
-      <a href="https://en.wikipedia.org/wiki/2026_Super_League_Kerala#Personnel_and_sponsorship">
-        Season sponsorship record ↗
-      </a>
     </>
   );
 }
@@ -136,7 +115,6 @@ function Careers() {
 }
 const chapters = {
   "club/identity": Identity,
-  "club/partners": Partners,
   "club/honours": Honours,
   "club/stadium": Stadium,
   "club/careers": Careers,
@@ -144,10 +122,10 @@ const chapters = {
 export function ClubHub({ section }) {
   if (section.path === "club") return <AboutClub />;
   if (section.path === "club/management") return <ManagementPage />;
+  if (section.path === "club/partners") return <PartnersPage />;
   const Content = chapters[section.path];
   const image =
     {
-      "club/partners": kit,
       "club/identity": kit,
       "club/careers": shield,
     }[section.path] || champions;

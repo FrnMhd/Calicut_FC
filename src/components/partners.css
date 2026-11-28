@@ -1,0 +1,228 @@
+.partner-edition {
+  background: #fafbf5;
+  color: #092e3b;
+}
+.partner-edition .wrap {
+  max-width: 1300px;
+}
+.partner-edition a {
+  color: #04665d;
+  text-underline-offset: 0.28em;
+  text-decoration: underline;
+  font-weight: 600;
+}
+.partner-edition a:hover {
+  text-decoration-thickness: 2px;
+}
+.partner-edition :focus-visible {
+  outline: 3px solid #159781;
+  outline-offset: 4px;
+}
+.pe-hero {
+  background: linear-gradient(
+    112deg,
+    #092c39 56%,
+    #073f49 56% 68%,
+    #0b6868 68%
+  );
+  color: white;
+  overflow: hidden;
+}
+.pe-cover {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding-block: clamp(28px, 4vw, 60px);
+}
+.pe-hero .pe-back {
+  color: #bbf4df;
+}
+.pe-cover h1 {
+  font: 800 clamp(3.9rem, 7.5vw, 8rem)/0.84 var(--display);
+  letter-spacing: -0.04em;
+  margin: 25px 0 18px;
+}
+.pe-cover em {
+  font-style: normal;
+  color: #98f2cc;
+}
+.pe-cover p {
+  color: #d9eee9;
+  max-width: 40ch;
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+}
+.pe-cover figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #035460;
+}
+.pe-cover figure img {
+  height: clamp(235px, 24vw, 365px);
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 53%;
+}
+.pe-cover figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 32px 16px 12px;
+  background: linear-gradient(transparent, #032635e6);
+  font-weight: 600;
+}
+.pe-directory {
+  padding-block: clamp(32px, 5vw, 75px);
+}
+.partner-edition h2 {
+  font: 600 clamp(2.1rem, 3.7vw, 4rem)/1.05 var(--body);
+  letter-spacing: -0.05em;
+  text-transform: none;
+}
+.pe-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pe-leads {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+  margin: 24px 0;
+}
+.pe-leads > div {
+  border-top: 3px solid #008274;
+  padding: clamp(16px, 2.8vw, 40px);
+  background: #e3f0e9;
+}
+.pe-leads > div + div {
+  background: #e7eef1;
+  border-color: #345a69;
+}
+.pe-leads dt,
+.pe-launch small {
+  font: 600 0.78rem/1.4 var(--body);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.pe-leads dd {
+  font: 700 clamp(2.8rem, 5.7vw, 6.3rem)/1 var(--display);
+  margin-top: 14px;
+}
+.pe-sponsors {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: baseline;
+  gap: 20px;
+  border-top: 1px solid #a9c8bb;
+  padding-top: 16px;
+}
+.pe-sponsors h3 {
+  font: 600 clamp(1.2rem, 2vw, 2rem) var(--body);
+}
+.pe-sponsors li {
+  padding: 10px 0;
+  border-bottom: 1px solid #c2d5cc;
+  font: 700 1.6rem var(--display);
+}
+.pe-launch {
+  background: #082f3c;
+  color: white;
+}
+.pe-launch-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding-block: clamp(26px, 4vw, 56px);
+}
+.pe-launch img {
+  width: 100%;
+  height: auto;
+}
+.pe-launch small,
+.pe-launch a {
+  color: #a3eed1;
+}
+.pe-launch h2 {
+  margin-top: 12px;
+}
+.pe-launch p {
+  color: #d6e9e4;
+}
+.pe-enquiries {
+  padding-block: clamp(30px, 4vw, 60px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.pe-enquiries h2 {
+  font-size: clamp(1.6rem, 2.8vw, 3rem);
+}
+.pe-enquiries p {
+  color: #46625e;
+}
+.pe-enquiries > a {
+  display: inline-flex;
+  gap: 20px;
+  align-items: center;
+  white-space: nowrap;
+  background: #0a504e;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 3px;
+  text-decoration: none;
+}
+.pe-more {
+  border-top: 1px solid #b8d1c6;
+  padding: 14px 0 22px;
+}
+.pe-more summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+}
+.pe-more > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding: 10px 0;
+}
+@media (max-width: 700px) {
+  .pe-cover,
+  .pe-launch-grid,
+  .pe-sponsors {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .pe-cover figure img {
+    height: 200px;
+  }
+  .pe-leads {
+    gap: 9px;
+  }
+  .pe-leads > div {
+    padding: 15px 10px;
+  }
+  .pe-leads dt {
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+  }
+  .pe-leads dd {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+  .pe-enquiries {
+    display: block;
+  }
+  .pe-cover h1 {
+    margin-top: 18px;
+  }
+  .pe-cover p {
+    margin-bottom: 0;
+  }
+}
