@@ -67,7 +67,7 @@ export function Home() {
               Club dispatch<span>.</span>
             </h2>
           </div>
-          <a href="#/news">ALL NEWS ↗</a>
+          <a href="/news">ALL NEWS ↗</a>
         </div>
         <NewsGrid />
       </section>
@@ -86,7 +86,7 @@ export function Home() {
               First champions.
             </h2>
             <p>A 2–1 win over Forca Kochi. A first title, lifted at home.</p>
-            <a className="button" href="#/club">
+            <a className="button" href="/club">
               CLUB HISTORY ↗
             </a>
           </div>
@@ -114,9 +114,9 @@ export function Home() {
             <NextFixture />
           </div>
           <div className="quicklinks">
-            <a href="#/squad">Meet the squad ↗</a>
-            <a href="#/fixtures">Fixtures & results ↗</a>
-            <a href="#/fans">The Beacons ↗</a>
+            <a href="/squad">Meet the squad ↗</a>
+            <a href="/fixtures">Fixtures & results ↗</a>
+            <a href="/fans">The Beacons ↗</a>
           </div>
         </div>
       </div>

@@ -40,7 +40,7 @@ function Identity() {
         Calicut’s supporters call themselves the Beacons. On matchdays, EMS
         Corporation Stadium is their home end.
       </p>
-      <a href="#/fans">Visit the fan zone →</a>
+      <a href="/fans">Visit the fan zone →</a>
     </>
   );
 }
@@ -83,7 +83,7 @@ function Stadium() {
         <a href="https://www.google.com/maps/search/?api=1&query=EMS+Corporation+Stadium+Kozhikode">
           Open stadium map ↗
         </a>
-        <a href="#/fixtures">Fixtures & results →</a>
+        <a href="/fixtures">Fixtures & results →</a>
         <a href={league}>SLK ticket information ↗</a>
       </div>
     </>
@@ -146,7 +146,7 @@ export function ClubHub({ section }) {
           {sections.map((item) => (
             <a
               key={item.path}
-              href={"#/" + item.path}
+              href={"/" + item.path}
               aria-current={section.path === item.path ? "page" : undefined}
             >
               {item.label}

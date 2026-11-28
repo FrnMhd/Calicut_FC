@@ -18,7 +18,7 @@ export function PartnersPage() {
       <header className="pe-hero">
         <div className="wrap pe-cover">
           <div>
-            <a className="pe-back" href="#/club">
+            <a className="pe-back" href="/club">
               ← The Club
             </a>
             <h1>
@@ -103,7 +103,7 @@ export function PartnersPage() {
           {sections
             .filter((s) => s.path !== "club/partners")
             .map((s) => (
-              <a key={s.path} href={"#/" + s.path}>
+              <a key={s.path} href={"/" + s.path}>
                 {s.label}
               </a>
             ))}

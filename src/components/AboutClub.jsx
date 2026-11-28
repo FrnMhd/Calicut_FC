@@ -58,7 +58,7 @@ function HonoursArchive() {
                 <dd>{entry.score[1]}</dd>
               </div>
             </dl>
-            <a href="#/club/honours">View all honours →</a>
+            <a href="/club/honours">View all honours →</a>
           </div>
         </div>
       </div>
@@ -126,7 +126,7 @@ export function AboutClub() {
             corporate entry into the Kerala Premier League. In the stands,
             Calicut’s supporters are known as the Beacons.
           </p>
-          <a href="#/club/stadium">Explore our home ground →</a>
+          <a href="/club/stadium">Explore our home ground →</a>
         </div>
       </section>
       <HonoursArchive />
@@ -149,21 +149,21 @@ export function AboutClub() {
             Navy and teal stripes carry the lighthouse, the stars and the
             Calicut name. For the Beacons, these are the colours of home.
           </p>
-          <a href="#/club/identity">Explore the crest and colours →</a>
+          <a href="/club/identity">Explore the crest and colours →</a>
         </div>
       </section>
       <section className="ac-directory">
         <div className="wrap">
           <h2>Inside Calicut FC</h2>
           <div className="ac-links">
-            <a className="ac-ground-link" href="#/club/stadium">
+            <a className="ac-ground-link" href="/club/stadium">
               <img src={shield} alt="" loading="lazy" />
               <span><small>OUR STADIUM</small>EMS Corporation Stadium</span>
               <i className="ac-chevron" aria-hidden="true" />
             </a>
             <div className="ac-chapter-list">
               {sections.filter(s => !["club","club/stadium"].includes(s.path)).map(s =>
-                <a key={s.path} href={"#/"+s.path}>
+                <a key={s.path} href={"/"+s.path}>
                   {s.label}<i className="ac-chevron" aria-hidden="true" />
                 </a>
               )}
@@ -176,7 +176,7 @@ export function AboutClub() {
                 .filter((n) => n !== "Calicut FC")
                 .join(" · ")}
             </p>
-            <a href="#/fixtures">Fixtures & results →</a>
+            <a href="/fixtures">Fixtures & results →</a>
           </details>
         </div>
       </section>

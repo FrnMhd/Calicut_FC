@@ -10,7 +10,7 @@ const roles = {
   FWD: "Forward",
 };
 const nations = { IND: "India", ARG: "Argentina", BRA: "Brazil" };
-const profileUrl = (p) => "#/squad/" + p.slug;
+const profileUrl = (p) => "/squad/" + p.slug;
 
 export function playerForRoute(route) {
   return squad.find((p) => route === "squad/" + p.slug);
@@ -22,7 +22,7 @@ function PlayerImage({ player, priority = false }) {
     return (
       <img
         className="player-photo"
-        src={player.photo}
+        src={player.photo ? "/" + player.photo.replace(/^\//, "") : undefined}
         alt=""
         loading={priority ? "eager" : "lazy"}
         onError={() => setFailed(true)}
@@ -138,7 +138,7 @@ export function PlayerProfile({ player }) {
       <section className="profile-cover">
         <div className="wrap profile-frame">
           <div className="profile-copy">
-            <a href="#/squad" className="profile-back">
+            <a href="/squad" className="profile-back">
               ← First team
             </a>
             <p className="player-label">SLK / 2026–27</p>
@@ -216,7 +216,7 @@ export function PlayerProfile({ player }) {
       <section className="wrap block">
         <div className="sectionhead">
           <h2>More first team</h2>
-          <a href="#/squad">FULL SQUAD ↗</a>
+          <a href="/squad">FULL SQUAD ↗</a>
         </div>
         <div className="roster-list">
           {teammates.map((p) => (

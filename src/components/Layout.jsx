@@ -19,7 +19,7 @@ export function Brand() {
   return (
     <a
       className="brand flex items-center gap-3"
-      href="#/home"
+      href="/"
       aria-label="Calicut Football Club home"
     >
       <img src={crest} alt="" width="40" height="47" />
@@ -104,7 +104,7 @@ export function Header({ page }) {
                   {sections.map((item) => (
                     <li key={item.path}>
                       <a
-                        href={"#/" + item.path}
+                        href={"/" + item.path}
                         aria-current={page === item.path ? "page" : undefined}
                         onClick={() => {
                           setClubOpen(false);
@@ -120,7 +120,7 @@ export function Header({ page }) {
             ) : (
               <a
                 key={key}
-                href={"#/" + key}
+                href={key === "home" ? "/" : "/" + key}
                 onClick={() => setOpen(false)}
                 aria-current={page === key ? "page" : undefined}
               >
@@ -189,7 +189,7 @@ export function Footer() {
             <h3>Explore the club</h3>
             <div className="footer-links">
               {Object.entries(pages).map(([key, label]) => (
-                <a key={key} href={"#/" + key}>
+                <a key={key} href={key === "home" ? "/" : "/" + key}>
                   {label}
                 </a>
               ))}

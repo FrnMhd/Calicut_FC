@@ -13,8 +13,9 @@ export function dateLabel(date) {
   }).format(new Date(date));
 }
 export function NextFixture() {
-  const [now, setNow] = useState(Date.now);
+  const [now, setNow] = useState(() => Number(import.meta.env.VITE_BUILD_TIME || 0));
   useEffect(() => {
+    setNow(Date.now());
     const timer = setInterval(() => setNow(Date.now()), 30000);
     return () => clearInterval(timer);
   }, []);
@@ -71,7 +72,7 @@ export function MatchCentre({ compact = false }) {
           <div className="board-tally"><small>Full time</small><b>{m.score[0]}<i>–</i>{m.score[1]}</b></div>
           <TeamMark name={m.away} side="Away"/>
         </div>
-        <div className="board-base"><div><time dateTime={m.date}>{dateLabel(m.date)}</time><span>{m.venue}</span></div><a href="#/fixtures">Match centre <span aria-hidden="true">→</span></a></div>
+        <div className="board-base"><div><time dateTime={m.date}>{dateLabel(m.date)}</time><span>{m.venue}</span></div><a href="/fixtures">Match centre <span aria-hidden="true">→</span></a></div>
       </section>
     );
   return (

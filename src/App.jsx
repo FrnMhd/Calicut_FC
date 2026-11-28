@@ -1,0 +1,99 @@
+import React, { useEffect, useState, useRef } from "react";
+
+
+import { Header, Footer, pages } from "./components/Layout";
+import { Home, NewsGrid } from "./components/Editorial";
+import { Squad, Fans } from "./components/Community";
+import { MatchCentre } from "./components/Matches";
+import { PlayerProfile, playerForRoute } from "./components/Players";
+import sections from "../data/club-sections.json";
+import { ClubHub } from "./components/ClubHub";
+const routes = {
+  news: NewsGrid,
+  squad: Squad,
+  fixtures: MatchCentre,
+  fans: Fans,
+};
+const titles = {
+  club: "The club",
+  squad: "First team",
+  news: "Club dispatch",
+  fixtures: "Match centre",
+  fans: "Fan zone",
+};
+export function App({ page = "home" }) {
+  const main = useRef(null);
+  const section = sections.find((item) => item.path === page);
+  const player = playerForRoute(page);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries)
+        if (e.isIntersecting) {
+          e.target.animate(
+            [
+              { transform: "translateY(12px)", opacity: 0.85 },
+              { transform: "none", opacity: 1 },
+            ],
+            { duration: 360 },
+          );
+          observer.unobserve(e.target);
+        }
+    });
+    document
+      .querySelectorAll(".story,.archivegrid,.timeline")
+      .forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [page, player, section]);
+  const Page = Object.hasOwn(routes, page) ? routes[page] : null;
+  return (
+    <>
+      <a
+        className="skip"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          main.current.focus();
+        }}
+      >
+        Skip to content
+      </a>
+      <Header page={player ? "squad" : page} />
+      <main id="main" tabIndex="-1" ref={main}>
+        {page === "home" ? (
+          <Home />
+        ) : section ? (
+          <ClubHub section={section} />
+        ) : player ? (
+          <PlayerProfile player={player} />
+        ) : page === "squad" ? (
+          <Squad />
+        ) : Page ? (
+          <>
+            <div className="pagehead">
+              <div className="wrap">
+                <span className="eyebrow">
+                  CALICUT FC / {pages[page].toUpperCase()}
+                </span>
+                <h1>
+                  {titles[page]}
+                  <em>.</em>
+                </h1>
+              </div>
+            </div>
+            <section className="wrap block">
+              <Page />
+            </section>
+          </>
+        ) : (
+          <div className="wrap block">
+            <h1>Page unavailable</h1>
+            <a href="/">Return home ↗</a>
+          </div>
+        )}
+      </main>
+      <Footer />
+    </>
+  );
+}
+

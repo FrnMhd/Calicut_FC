@@ -1,0 +1,174 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/squad",
+      "destination": "/squad/index.html"
+    },
+    {
+      "source": "/fixtures",
+      "destination": "/fixtures/index.html"
+    },
+    {
+      "source": "/news",
+      "destination": "/news/index.html"
+    },
+    {
+      "source": "/fans",
+      "destination": "/fans/index.html"
+    },
+    {
+      "source": "/club",
+      "destination": "/club/index.html"
+    },
+    {
+      "source": "/club/identity",
+      "destination": "/club/identity/index.html"
+    },
+    {
+      "source": "/club/management",
+      "destination": "/club/management/index.html"
+    },
+    {
+      "source": "/club/partners",
+      "destination": "/club/partners/index.html"
+    },
+    {
+      "source": "/club/honours",
+      "destination": "/club/honours/index.html"
+    },
+    {
+      "source": "/club/stadium",
+      "destination": "/club/stadium/index.html"
+    },
+    {
+      "source": "/club/careers",
+      "destination": "/club/careers/index.html"
+    },
+    {
+      "source": "/squad/debnath-mondal",
+      "destination": "/squad/debnath-mondal/index.html"
+    },
+    {
+      "source": "/squad/tluangpuia",
+      "destination": "/squad/tluangpuia/index.html"
+    },
+    {
+      "source": "/squad/alexis-sosa",
+      "destination": "/squad/alexis-sosa/index.html"
+    },
+    {
+      "source": "/squad/maximo-garcia",
+      "destination": "/squad/maximo-garcia/index.html"
+    },
+    {
+      "source": "/squad/leo-david",
+      "destination": "/squad/leo-david/index.html"
+    },
+    {
+      "source": "/squad/federico-boasso",
+      "destination": "/squad/federico-boasso/index.html"
+    },
+    {
+      "source": "/squad/gani-nigam",
+      "destination": "/squad/gani-nigam/index.html"
+    },
+    {
+      "source": "/squad/naseeb-rahman",
+      "destination": "/squad/naseeb-rahman/index.html"
+    },
+    {
+      "source": "/squad/ajith-kr",
+      "destination": "/squad/ajith-kr/index.html"
+    },
+    {
+      "source": "/squad/arun-kumar",
+      "destination": "/squad/arun-kumar/index.html"
+    },
+    {
+      "source": "/squad/emil-benny",
+      "destination": "/squad/emil-benny/index.html"
+    },
+    {
+      "source": "/squad/andrews-a",
+      "destination": "/squad/andrews-a/index.html"
+    },
+    {
+      "source": "/squad/riyas-pt",
+      "destination": "/squad/riyas-pt/index.html"
+    },
+    {
+      "source": "/squad/muhammed-ashique",
+      "destination": "/squad/muhammed-ashique/index.html"
+    },
+    {
+      "source": "/squad/loitongbam-bishorjit-singh",
+      "destination": "/squad/loitongbam-bishorjit-singh/index.html"
+    },
+    {
+      "source": "/squad/agustin-villalobos",
+      "destination": "/squad/agustin-villalobos/index.html"
+    },
+    {
+      "source": "/squad/fayad-firoz",
+      "destination": "/squad/fayad-firoz/index.html"
+    },
+    {
+      "source": "/squad/muhammed-ameen",
+      "destination": "/squad/muhammed-ameen/index.html"
+    },
+    {
+      "source": "/squad/cirin-varghese",
+      "destination": "/squad/cirin-varghese/index.html"
+    },
+    {
+      "source": "/squad/prasanth-mohan",
+      "destination": "/squad/prasanth-mohan/index.html"
+    },
+    {
+      "source": "/squad/calwin-thomas",
+      "destination": "/squad/calwin-thomas/index.html"
+    },
+    {
+      "source": "/squad/manoj-markose",
+      "destination": "/squad/manoj-markose/index.html"
+    },
+    {
+      "source": "/squad/mirshad-michu",
+      "destination": "/squad/mirshad-michu/index.html"
+    },
+    {
+      "source": "/squad/maximiliano-urruti",
+      "destination": "/squad/maximiliano-urruti/index.html"
+    },
+    {
+      "source": "/squad/anin-muhammed",
+      "destination": "/squad/anin-muhammed/index.html"
+    },
+    {
+      "source": "/squad/muhammed-roshal",
+      "destination": "/squad/muhammed-roshal/index.html"
+    },
+    {
+      "source": "/squad/girik-khosla",
+      "destination": "/squad/girik-khosla/index.html"
+    },
+    {
+      "source": "/squad/muhammed-shadhil",
+      "destination": "/squad/muhammed-shadhil/index.html"
+    },
+    {
+      "source": "/squad/jobin-j",
+      "destination": "/squad/jobin-j/index.html"
+    },
+    {
+      "source": "/squad/ajad-shaheem",
+      "destination": "/squad/ajad-shaheem/index.html"
+    },
+    {
+      "source": "/squad/ankit-mukherjee",
+      "destination": "/squad/ankit-mukherjee/index.html"
+    }
+  ]
+}

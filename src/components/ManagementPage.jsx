@@ -30,7 +30,7 @@ export function ManagementPage() {
       <header className="mg-cover">
         <div className="wrap mg-cover-grid">
           <div>
-            <a className="mg-back" href="#/club">
+            <a className="mg-back" href="/club">
               ← The Club
             </a>
             <h1>
@@ -116,7 +116,7 @@ export function ManagementPage() {
             {sections
               .filter((s) => s.path !== "club/management")
               .map((s) => (
-                <a key={s.path} href={"#/" + s.path}>
+                <a key={s.path} href={"/" + s.path}>
                   {s.label}
                 </a>
               ))}
