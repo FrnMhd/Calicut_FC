@@ -1,7 +1,7 @@
 import React from "react";
 import sections from "../../data/club-sections.json";
 import honours from "../../data/honours.json";
-import fixtures from "../../data/fixtures.json";
+import { AboutClub } from "./AboutClub";
 import { crest, kitPartners, socials } from "./Layout";
 import champions from "../assets/champions.webp";
 import kit from "../assets/home-kit.webp";
@@ -10,44 +10,6 @@ import "./club-hub.css";
 
 const aiff = "https://www.the-aiff.com/club/16381";
 const league = "https://www.superleaguekerala.com/";
-function About() {
-  return (
-    <>
-      <h2>From Kozhikode</h2>
-      <p className="chapter-lead">
-        In the club’s first season, the final came to Kozhikode. On 10 November
-        2024, Calicut beat Forca Kochi 2–1 at EMS Corporation Stadium and lifted
-        the first Super League Kerala trophy in front of their home crowd.
-      </p>
-      <dl className="club-facts">
-        <div>
-          <dt>Founded</dt>
-          <dd>May 2024</dd>
-        </div>
-        <div>
-          <dt>Home city</dt>
-          <dd>Kozhikode</dd>
-        </div>
-        <div>
-          <dt>Supporters</dt>
-          <dd>Beacons</dd>
-        </div>
-      </dl>
-      <h3>Football in Kerala</h3>
-      <p>
-        Founded by V K Mathews, Calicut entered the inaugural Super League
-        Kerala as the city’s franchise. The club also became the first SLK
-        franchise to secure a corporate entry to the Kerala Premier League.
-      </p>
-      <h3>Across the league</h3>
-      <p>
-        Calicut’s SLK opponents include{" "}
-        {fixtures.leagueClubs.filter((n) => n !== "Calicut FC").join(", ")}.
-      </p>
-      <a href="#/fixtures">Explore the match centre →</a>
-    </>
-  );
-}
 function Identity() {
   return (
     <>
@@ -215,7 +177,6 @@ function Careers() {
   );
 }
 const chapters = {
-  club: About,
   "club/identity": Identity,
   "club/management": Management,
   "club/partners": Partners,
@@ -224,6 +185,7 @@ const chapters = {
   "club/careers": Careers,
 };
 export function ClubHub({ section }) {
+  if (section.path === "club") return <AboutClub />;
   const Content = chapters[section.path];
   const image =
     {
