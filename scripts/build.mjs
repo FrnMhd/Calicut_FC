@@ -1,12 +1,16 @@
 import { build } from "vite";
-import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, copyFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 import { origin as base, canonical, structuredData, serializeJsonLd } from "./structured-data.mjs";
-import { playerSocialImage } from "../src/seo/player-seo.mjs";
+import { pageSocialImage, socialFiles } from "./page-social.mjs";
+import { imageManifest } from "./image-dimensions.mjs";
 const squad = JSON.parse(await readFile("data/squad.json", "utf8"));
 process.env.VITE_BUILD_TIME = String(Date.now());
 await build();
+await mkdir("dist/social",{recursive:true});
+for(const file of socialFiles) await copyFile("src/assets/"+file,"dist/social/"+file);
+const dimensions=imageManifest();
 await build({ build: { copyPublicDir: false, ssr: "src/entry-server.jsx", outDir: ".prerender", emptyOutDir: true } });
 const { render, metadata } = await import(pathToFileURL(resolve(".prerender/entry-server.js")).href);
 const template = await readFile("dist/index.html", "utf8");
@@ -14,7 +18,8 @@ const esc = s => String(s).replaceAll("&","&amp;").replaceAll('"',"&quot;").repl
 for (const [page, [title, description]] of Object.entries(metadata)) {
   const url = canonical(page);
   const player = squad.find(p => page === "squad/" + p.slug);
-  const social = playerSocialImage(player, base);
+  const social = pageSocialImage(page, player, base);
+  const size = dimensions[social.url.replace(base+"/","").replace(/^social\//,"")];
   let html = template.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => '<script type="application/ld+json">'+serializeJsonLd(structuredData(page, metadata, squad))+'</script>').replace(/<title>[^<]*<\/title>/, () => "<title>"+esc(title)+"</title>")
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, (_,a,b)=>a+esc(description)+b)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, (_,a,b)=>a+url+b)
@@ -22,9 +27,9 @@ for (const [page, [title, description]] of Object.entries(metadata)) {
     .replace(/(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*(")/g, (_,a,b)=>a+esc(description)+b)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, (_,a,b)=>a+url+b)
     .replace('<div id="root"></div>', () => '<div id="root" data-page="'+esc(page)+'">'+render(page)+'</div>');
-  if (player) {
+  {
     html = html.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")/g, (_,a,b)=>a+esc(social.url)+b)
-      .replace("</head>", () => '<meta property="og:image:alt" content="'+esc(social.alt)+'" /><meta name="twitter:image:alt" content="'+esc(social.alt)+'" /></head>');
+      .replace("</head>", () => '<meta property="og:image:alt" content="'+esc(social.alt)+'" /><meta name="twitter:image:alt" content="'+esc(social.alt)+'" />'+(size?'<meta property="og:image:width" content="'+size.width+'" /><meta property="og:image:height" content="'+size.height+'" />':'')+'</head>');
   }
   if (!html.includes('data-page=') || !html.includes("<h1")) throw new Error("Prerender root not found: "+page);
   const file = page === "home" ? "dist/index.html" : "dist/"+page+".html";

@@ -1,3 +1,4 @@
+import imageDimensions from "virtual:image-dimensions";
 import React, { useState } from "react";
 import squad from "../../data/squad.json";
 import { crest } from "./Layout";
@@ -24,7 +25,10 @@ function PlayerImage({ player, priority = false }) {
         className="player-photo"
         src={player.photo ? "/" + player.photo.replace(/^\//, "") : undefined}
         alt={priority ? player.name + " portrait" : ""}
+        {...imageDimensions[player.photo]}
         loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding={priority ? "auto" : "async"}
         onError={() => setFailed(true)}
       />
     );
