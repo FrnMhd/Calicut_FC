@@ -5,3 +5,5 @@ CI 46227741473 passed all checks, zero vulnerabilities. Exact generated lockfile
 Phase 1.1 certified by CI 46227824259: all eight baseline/candidate PNG comparisons identical; interaction journeys and security audit passed. Phase 1.2 introduced reusable Button, Field, Status and Modal primitives and brand CSS tokens without intended visual changes; added modal keyboard checks without removing original assertions. No new dependencies. Further primitives and accessibility audit pending CI.
 
 Phase 1.2 initial CI 46227923725 passed eight identical screenshots and modal keyboard assertions. Feedback primitives now integrated into application loading/error/success, login error and empty table states. Browser assertions added for successful mutation notification and empty search. Final certification pending. No routing changes yet.
+
+CI 46228081041 passed all existing checks. Added isolated development-only browser fixture using injected asynchronous service to verify actual App loading, rejected list/save and invalid login. No routing until this gate passes.
