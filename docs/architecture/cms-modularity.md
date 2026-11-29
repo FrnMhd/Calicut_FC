@@ -1,0 +1,1 @@
+Phase 1.1: entry point delegates to App; layouts own navigation; features own login and overview; reusable table/editor; asynchronous service contract and mock adapter. Preserve CSS and dataset adapter. Vite 7.3.8 addresses prior audit recommendation. Lockfile and browser verification pending. Domain-specific models and routing remain later phases.
