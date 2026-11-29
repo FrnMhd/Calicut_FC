@@ -27,6 +27,13 @@ jobs:
       - run: npm audit --audit-level=high
       - name: Verify demo credentials absent from production
         run: '! grep -R -F "CalicutDemo123!" dist'
+      - name: Build hosted mock preview and verify no demo credentials
+        run: |
+          npm run build -- --mode cms-preview
+          ! grep -R -F "CalicutDemo123!" dist
+          grep -R -F "Open demo dashboard" dist
+          npm run build
+          ! grep -R -F "Open demo dashboard" dist
       - name: Prepare original dashboard with identical resolved dependencies
         run: |
           git worktree add --detach "$RUNNER_TEMP/cms-baseline" 4fbe5011c5447ec0323d70c49d4242e9a1726dea

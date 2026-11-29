@@ -9,8 +9,9 @@ useEffect(()=>{if(!signed)return;let active=true;setLoading(true);Promise.all(mo
 const reset=(m:Module)=>{setPage(m);setSearch('');setEdit(null);setError('');setNotice('')};
 const navigate=(m:Module)=>{if(location.pathname!==routeFor(m))history.pushState(null,'',routeFor(m));reset(m)};
 useEffect(()=>{const sync=()=>{const m=matchRoute(location.pathname);if(!m&&location.pathname!=='/test/feedback.html')history.replaceState(null,'','/');reset(m??'Overview')};sync();window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[]);
-if(!import.meta.env.DEV)return <main className="login"><h1>CMS unavailable</h1><p>Production authentication is not configured.</p></main>;
-if(!signed)return <Login onLogin={()=>setSigned(true)}/>;
+const preview=import.meta.env.MODE==='cms-preview';
+if(!import.meta.env.DEV){if(!preview)return <main className="login"><h1>CMS unavailable</h1><p>Production authentication is not configured.</p></main>;}
+if(!signed)return import.meta.env.DEV?<Login onLogin={()=>setSigned(true)}/>:<main className="login"><div className="panel"><h1>Calicut FC CMS preview</h1><p>Mock content only. No changes reach the website or database.</p><button className="primary" onClick={()=>setSigned(true)}>Open demo dashboard</button></div></main>;
 const detailedSquad=page==='Squad & staff'&&!legacySquad&&service===defaultService;
 const rows=(data[page]??[]).filter(r=>(r.title+' '+r.detail).toLowerCase().includes(search.toLowerCase()));
 const mutate=async(action:()=>Promise<void>)=>{try{await action();setRevision(v=>v+1);setError('');setNotice('Preview record updated.')}catch{setNotice('');setError('Unable to save preview record')}};
