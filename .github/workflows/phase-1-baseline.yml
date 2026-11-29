@@ -104,6 +104,18 @@ jobs:
           mkdir -p test-results/phase-1-candidate
           set -o pipefail
           node --experimental-strip-types --experimental-test-coverage --test tests/*.test.js | tee test-results/phase-1-candidate/node-coverage.txt
+      - name: Audit tracked security surfaces
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p test-results/phase-1-candidate
+          set -o pipefail
+          node scripts/audit-security.mjs | tee test-results/phase-1-candidate/security-inventory.json
+      - name: Audit locked production dependencies
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p test-results/phase-1-candidate
+          set -o pipefail
+          npm audit --omit=dev --audit-level=high --json | tee test-results/phase-1-candidate/npm-audit.json
       - name: Retain candidate evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
