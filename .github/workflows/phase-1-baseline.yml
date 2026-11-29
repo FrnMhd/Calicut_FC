@@ -68,12 +68,11 @@ jobs:
       - name: Compare candidate to versioned visual references
         if: always()
         run: node scripts/compare-phase1-screenshots.mjs
-      - name: Verify empty-data production prerender and fallback UI
-        run: node scripts/test-phase13-empty-data.mjs
       - name: Measure Phase 2.7 baseline and candidate performance
         run: |
           git worktree add --detach /tmp/cfc-perf-baseline 98b0ad3c78a9e885c800c5f98e6aea7b34003df2
           (cd /tmp/cfc-perf-baseline && npm ci && npm run build)
+          diff -qr data /tmp/cfc-perf-baseline/data
           cmp package-lock.json /tmp/cfc-perf-baseline/package-lock.json
           cmp scripts/serve-phase1-candidate.mjs /tmp/cfc-perf-baseline/scripts/serve-phase1-candidate.mjs
           # Alter only the temporary server copy's listen port; identical routing and caching.
@@ -83,6 +82,9 @@ jobs:
           curl -fsS http://127.0.0.1:4190/store -o /dev/null
           node scripts/measure-performance.mjs baseline /tmp/cfc-perf-baseline/dist http://127.0.0.1:4190
           node scripts/measure-performance.mjs candidate dist http://127.0.0.1:4173
+          node scripts/compare-performance.mjs
+      - name: Verify empty-data production prerender and fallback UI
+        run: node scripts/test-phase13-empty-data.mjs
       - name: Retain candidate evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
