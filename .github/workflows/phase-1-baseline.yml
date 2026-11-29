@@ -57,6 +57,16 @@ jobs:
           exit 1
       - name: Verify browser failure recovery and denied storage
         run: node scripts/test-resilience-browser.mjs
+      - name: Measure Phase 2.7 baseline and candidate performance
+        run: |
+          git worktree add --detach /tmp/cfc-perf-baseline 98b0ad3c78a9e885c800c5f98e6aea7b34003df2
+          ln -s "$PWD/node_modules" /tmp/cfc-perf-baseline/node_modules
+          (cd /tmp/cfc-perf-baseline && npm run build)
+          # The existing candidate server uses port 4173; serve baseline on a separate Vite preview port.
+          (cd /tmp/cfc-perf-baseline && ./node_modules/.bin/vite preview --host 127.0.0.1 --port 4190 --strictPort) > /tmp/cfc-perf-preview.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4190/ -o /dev/null && break; sleep 1; done
+          node scripts/measure-performance.mjs baseline /tmp/cfc-perf-baseline/dist http://127.0.0.1:4190
+          node scripts/measure-performance.mjs candidate dist http://127.0.0.1:4173
       - name: Inspect original and candidate hydration
         run: node scripts/probe-phase1-hydration.mjs
       - name: Capture candidate screenshots and verify all workflows

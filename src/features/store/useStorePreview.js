@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useMemo,useRef,useState} from "react";
 import {readStorePreview} from "./store-preview-model";
 
 const storageKey = "cfc-store-preview-v1";
@@ -31,10 +31,14 @@ export function useStorePreview(products){
   }, [panel]);
 
   const count = bag.reduce((sum, line) => sum + line.qty, 0);
-  const visible = products.filter(p => (category === "All" || p.category === category)
-    && (!savedOnly || favorites.includes(p.id))
-    && (p.name + " " + p.category + " " + p.description).toLowerCase().includes(query.trim().toLowerCase()));
-  if (sort === "az") visible.sort((a,b) => a.name.localeCompare(b.name));
+  const visible = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    const filtered = products.filter(p => (category === "All" || p.category === category)
+      && (!savedOnly || favorites.includes(p.id))
+      && (p.name + " " + p.category + " " + p.description).toLowerCase().includes(normalizedQuery));
+    if (sort === "az") filtered.sort((a,b) => a.name.localeCompare(b.name));
+    return filtered;
+  }, [products, category, query, sort, savedOnly, favorites]);
   const selected = products.find(p => p.id === panel);
   function choose(value) { setCategory(value); setSavedOnly(false); }
   function open(value, event) {
