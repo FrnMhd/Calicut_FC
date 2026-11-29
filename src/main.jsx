@@ -10,6 +10,7 @@ import "./components/club-loader.css";
 import "./components/kit-theme.css";
 import { showClubIntro } from "./components/club-loader";
 import { App } from "./App";
+import { RouteErrorBoundary } from "./resilience/RouteErrorBoundary.js";
 import { metadata } from "./route-meta";
 import {resolveLocation} from "./routes/registry.js";
 const {page,redirect,known}=resolveLocation(location.pathname,location.hash,location.search,metadata);
@@ -17,12 +18,14 @@ const root = document.getElementById("root");
 if (redirect) {
   location.replace(redirect);
 } else {
-  if (known) showClubIntro();
+  if (known) {
+    try { showClubIntro(); } catch { /* Optional intro must never prevent application startup. */ }
+  }
   if (root.dataset.page === page && root.hasChildNodes()) {
-    hydrateRoot(root, <App page={page} />);
+    hydrateRoot(root, <RouteErrorBoundary root><App page={page} /></RouteErrorBoundary>);
   } else {
     const info = known ? metadata[page] : undefined;
     document.title = info?.[0] || "Page unavailable | Calicut FC";
-    createRoot(root).render(<App page={page} />);
+    createRoot(root).render(<RouteErrorBoundary root><App page={page} /></RouteErrorBoundary>);
   }
 }

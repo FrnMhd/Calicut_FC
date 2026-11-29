@@ -7,7 +7,7 @@ export class RouteErrorBoundary extends Component {
   retry = () => this.setState({ failed: false });
   render() {
     if (!this.state.failed) return this.props.children;
-    return h("section", { className: "wrap block", role: "alert" },
+    return h(this.props.root ? "main" : "section", { className: "wrap block", role: "alert" },
       h("h1", null, "Page temporarily unavailable"),
       h("p", null, "Please try again or return home."),
       h("button", { type: "button", onClick: this.retry }, "Try again"),
