@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import {chromium} from "@playwright/test";
-import {writeFile} from "node:fs/promises";
+import {writeFile,mkdir} from "node:fs/promises";
+await mkdir("test-results/phase-1-candidate",{recursive:true});
 const browser=await chromium.launch();
 const results=[];
+let failure;
+for(let repeat=0;repeat<3;repeat++){
 try{
  for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
  const context=await browser.newContext({viewport,reducedMotion:"reduce",locale:"en-GB",timezoneId:"Asia/Kolkata"});
@@ -22,7 +25,11 @@ try{
  await page.reload();await page.getByRole("button",{name:/Preview bag, 1 items/}).waitFor();
  await page.goto(origin+"/fixtures");assert.equal(await page.locator("#root").getAttribute("data-page"),"fixtures");
  await page.goBack();await page.getByRole("button",{name:/Preview bag, 1 items/}).waitFor();
- assert.deepEqual(errors,[]);results.push({viewport,status:"passed"});
+ assert.deepEqual(errors,[]);results.push({repeat,viewport,status:"passed"});
  }finally{await context.close();}
  }
-}finally{await browser.close();await writeFile("test-results/phase-1-candidate/interaction-contracts.json",JSON.stringify(results,null,2));}
+ }catch(error){failure=error;results.push({repeat,status:"failed",error:String(error)});console.error(error);break;}
+}
+try{await browser.close();await writeFile("test-results/phase-1-candidate/interaction-contracts.json",JSON.stringify(results,null,2));}catch(error){console.error("Evidence cleanup failed",error);if(!failure)throw error;}
+if(failure)throw failure;
+console.log(JSON.stringify(results));
