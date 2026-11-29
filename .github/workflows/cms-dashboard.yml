@@ -20,9 +20,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: npm install --ignore-scripts
-      - name: Record resolved lockfile
-        run: node -e 'console.log("LOCKFILE_JSON="+JSON.stringify(require("./package-lock.json")))'
+      - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run build
       - run: npm audit --audit-level=high
