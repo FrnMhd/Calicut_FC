@@ -1,10 +1,13 @@
+import {matchRoute,routeFor} from './routes';
 import {Loading,ErrorMessage,Notification} from '../components/ui/Feedback';
 import {useEffect,useState} from 'react';import {Plus} from 'lucide-react';import {modules,type Module,type RecordRow} from '../model';import {initial} from '../data';import {createAsyncMock} from '../services/mock';import {Login} from '../features/auth/Login';import {Overview} from '../features/dashboard/Overview';import {DashboardLayout} from '../layouts/DashboardLayout';import {RecordTable} from '../components/RecordTable';import {RecordEditor} from '../components/RecordEditor';
 import type {AsyncContentService} from '../services/contracts';
 const defaultService=createAsyncMock(initial);
-export function App({service=defaultService}:{service?:AsyncContentService}={}){const [signed,setSigned]=useState(false),[page,setPage]=useState<Module>('Overview'),[search,setSearch]=useState(''),[edit,setEdit]=useState<RecordRow|null>(null),[data,setData]=useState<Partial<Record<Module,RecordRow[]>>>(initial),[error,setError]=useState(''),[revision,setRevision]=useState(0),[loading,setLoading]=useState(false),[notice,setNotice]=useState('');
+export function App({service=defaultService}:{service?:AsyncContentService}={}){const [signed,setSigned]=useState(false),[page,setPage]=useState<Module>(()=>matchRoute(location.pathname)??'Overview'),[search,setSearch]=useState(''),[edit,setEdit]=useState<RecordRow|null>(null),[data,setData]=useState<Partial<Record<Module,RecordRow[]>>>(initial),[error,setError]=useState(''),[revision,setRevision]=useState(0),[loading,setLoading]=useState(false),[notice,setNotice]=useState('');
 useEffect(()=>{if(!signed)return;let active=true;setLoading(true);Promise.all(modules.map(async m=>[m,await service.list(m)] as const)).then(entries=>{if(active){setData(Object.fromEntries(entries));setLoading(false)}}).catch(()=>{if(active){setError('Unable to load preview records');setLoading(false)}});return()=>{active=false}},[signed,revision,service]);
-const navigate=(m:Module)=>{setPage(m);setSearch('');setEdit(null);setError('');setNotice('')};
+const reset=(m:Module)=>{setPage(m);setSearch('');setEdit(null);setError('');setNotice('')};
+const navigate=(m:Module)=>{if(location.pathname!==routeFor(m))history.pushState(null,'',routeFor(m));reset(m)};
+useEffect(()=>{const sync=()=>{const m=matchRoute(location.pathname);if(!m&&location.pathname!=='/test/feedback.html')history.replaceState(null,'','/');reset(m??'Overview')};sync();window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[]);
 if(!import.meta.env.DEV)return <main className="login"><h1>CMS unavailable</h1><p>Production authentication is not configured.</p></main>;
 if(!signed)return <Login onLogin={()=>setSigned(true)}/>;
 const rows=(data[page]??[]).filter(r=>(r.title+' '+r.detail).toLowerCase().includes(search.toLowerCase()));

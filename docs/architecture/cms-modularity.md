@@ -7,3 +7,5 @@ Phase 1.1 certified by CI 46227824259: all eight baseline/candidate PNG comparis
 Phase 1.2 initial CI 46227923725 passed eight identical screenshots and modal keyboard assertions. Feedback primitives now integrated into application loading/error/success, login error and empty table states. Browser assertions added for successful mutation notification and empty search. Final certification pending. No routing changes yet.
 
 CI 46228081041 passed all existing checks. Added isolated development-only browser fixture using injected asynchronous service to verify actual App loading, rejected list/save and invalid login. No routing until this gate passes.
+
+Phase 1.2 certified: CI 46228222591 passed feedback faults, eight identical PNGs, keyboard and CRUD checks, zero vulnerabilities. Phase 1.3 uses native History API, 19 typed canonical routes, unknown URLs replaced with overview; dev login retains requested path, reload requires login, production remains disabled. Isolated feedback fixture path preserved. Tests cover route mapping and browser history, all module links and login guards. CI pending.
