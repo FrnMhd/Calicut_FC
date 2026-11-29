@@ -46,7 +46,7 @@ jobs:
       - name: Compare original and refactored CMS
         run: node test/browser-regression.cjs
       - name: Verify production and hosted preview in a browser
-        if: success()
+        if: '!cancelled()'
         run: node test/hosted-preview.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
