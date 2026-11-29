@@ -116,6 +116,18 @@ jobs:
           mkdir -p test-results/phase-1-candidate
           set -o pipefail
           npm audit --omit=dev --audit-level=high --json | tee test-results/phase-1-candidate/npm-audit.json
+      - name: Audit complete locked dependency graph
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p test-results/phase-1-candidate
+          set -o pipefail
+          npm audit --include=dev --audit-level=high --json | tee test-results/phase-1-candidate/npm-audit-all.json
+      - name: Scan reachable Git history for credential signatures
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p test-results/phase-1-candidate
+          set -o pipefail
+          node scripts/audit-security-history.mjs | tee test-results/phase-1-candidate/security-history.json
       - name: Retain candidate evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
