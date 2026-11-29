@@ -5,3 +5,5 @@ Baseline commit 98b0ad3 passed both workflows. Store catalogue filtering/sorting
 CI correction: checkout full history with credentials still disabled; install baseline lockfile independently, verify lockfile and server source equality, use identical static server with only temporary port substitution. Run benchmark after established visual and empty-data gates so benchmark failure cannot suppress their evidence. No numeric results yet.
 
 Investigation: previous benchmark ran after protected empty-data test, which restores source JSON but leaves empty-data dist. Prior numerical comparisons invalid. Move benchmark before destructive test, require identical data directories and prerender root hashes, record post-GC heap snapshots and script duration, generate median comparison. No production change justified by invalid measurements. React commit-level profiling and repeated interaction leak tests remain outstanding.
+
+Fix malformed escaped regex using literal string boundaries for prerender fingerprint; add early Node syntax checks. Equivalent-content measurements and React interaction profiling remain pending CI.

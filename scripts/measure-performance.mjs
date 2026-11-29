@@ -21,7 +21,10 @@ try {
    const response=await page.goto(url+route,{waitUntil:"load"});
    assert.equal(response.status(),200);
    const html=await response.text();
-   const root=html.match(/<div id="root" data-page="[^"]+">([\\s\\S]*)<\\/div>/);
+   const rootStart=html.indexOf('<div id="root" data-page="');
+   const rootEnd=html.lastIndexOf("</div>");
+   assert.ok(rootStart>=0 && rootEnd>rootStart,"Missing prerender root "+route);
+   const root=[null,html.slice(rootStart,rootEnd+6)];
    assert.ok(root,"Missing prerender root "+route);
    const fingerprint=createHash("sha256").update(root[1]).digest("hex");
    if(i===0)htmlFingerprints[route]=fingerprint;

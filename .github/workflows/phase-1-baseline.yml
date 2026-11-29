@@ -28,6 +28,8 @@ jobs:
         run: node scripts/audit-feature-architecture.mjs
       - name: Compile editorial data contracts (TypeScript 5.9.3)
         run: npm exec --yes --package=typescript@5.9.3 -- tsc --project tsconfig.data.json
+      - name: Validate performance script syntax
+        run: node --check scripts/measure-performance.mjs && node --check scripts/compare-performance.mjs
       - name: Run unit tests and prerender build
         run: npm run build
       - name: Install Chromium
