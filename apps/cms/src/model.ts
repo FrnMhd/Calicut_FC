@@ -1,4 +1,4 @@
-export const modules=["Overview","Squad & staff","News & editorial","Fixtures & results","Match centre","Tickets","Voting & polls","Moments & TV","Sponsors","Club store","Honours","Club information","Media library","Homepage","Supporters","SEO","Administrators","Audit logs","Settings"] as const;
+export const modules=["Overview","Squad & staff","Player statistics","News & editorial","Fixtures & results","Match centre","Tickets","Voting & polls","Moments & TV","Sponsors","Club store","Honours","Club information","Media library","Homepage","Supporters","SEO","Administrators","Audit logs","Settings"] as const;
 export type Module=typeof modules[number];
 export type RecordRow={id:string;title:string;detail:string;status:'Draft'|'Published'|'Archived'};
 export interface ContentService {list(module:Module):RecordRow[];save(module:Module,row:RecordRow):void;archive(module:Module,id:string):void}

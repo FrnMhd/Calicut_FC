@@ -2,6 +2,7 @@ import type {Module} from '../model';
 export const routes={
   "Overview": "/",
   "Squad & staff": "/squad",
+  "Player statistics": "/players",
   "News & editorial": "/news",
   "Fixtures & results": "/fixtures",
   "Match centre": "/match-centre",

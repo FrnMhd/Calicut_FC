@@ -1,8 +1,8 @@
 import {useEffect,useState,type ReactNode} from 'react';
 import {PanelLeft,LayoutDashboard,Users,Newspaper,CalendarDays,Ticket,Video,Shield,Settings,LogOut,Image,ShoppingBag,Trophy,ChartBar,Globe,FileText,Flag,Handshake,Vote,Search,ArrowUpRight,Sun,Moon,Monitor,ChevronRight} from 'lucide-react';
 import {modules,type Module} from '../model';import {Modal} from '../components/ui/Modal';import {readTheme,writeTheme,resolveTheme,type Theme} from './theme';import crest from '../../../../public/crest.webp';import './dashboard.css';
-const icons=[LayoutDashboard,Users,Newspaper,CalendarDays,Flag,Ticket,Vote,Video,Handshake,ShoppingBag,Trophy,FileText,Image,LayoutDashboard,Users,Globe,Shield,ChartBar,Settings];
-const groups=[{name:'Workspace',items:modules.slice(0,5)},{name:'Club operations',items:modules.slice(5,12)},{name:'Content & administration',items:modules.slice(12)}];
+const icons=[LayoutDashboard,Users,ChartBar,Newspaper,CalendarDays,Flag,Ticket,Vote,Video,Handshake,ShoppingBag,Trophy,FileText,Image,LayoutDashboard,Users,Globe,Shield,ChartBar,Settings];
+const groups=[{name:'Workspace',items:modules.slice(0,6)},{name:'Club operations',items:modules.slice(6,13)},{name:'Content & administration',items:modules.slice(13)}];
 export function DashboardLayout({page,navigate,onLogout,children}:{page:Module;navigate:(m:Module)=>void;onLogout:()=>void;children:ReactNode}){const [collapsed,setCollapsed]=useState(false),[theme,setTheme]=useState<Theme>(readTheme),[systemDark,setSystemDark]=useState(()=>matchMedia('(prefers-color-scheme: dark)').matches),[searchOpen,setSearchOpen]=useState(false),[query,setQuery]=useState('');
 useEffect(()=>{const mq=matchMedia('(prefers-color-scheme: dark)');const sync=()=>setSystemDark(mq.matches);mq.addEventListener('change',sync);sync();return()=>mq.removeEventListener('change',sync)},[]);
 useEffect(()=>{writeTheme(theme)},[theme]);
