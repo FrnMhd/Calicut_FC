@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { RouteErrorBoundary } from "./resilience/RouteErrorBoundary.js";
 
 
 import { Header, Footer } from "./components/Layout";
@@ -20,7 +21,7 @@ export function App({ page = "home" }) {
   const main = useRef(null);
   const {kind,activePage,section,player}=resolveRoute(page,sections,squad);
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver !== "function") return;
+    if (typeof matchMedia !== "function" || matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver !== "function") return;
     const observer = new IntersectionObserver((entries) => {
       for (const e of entries)
         if (e.isIntersecting) {
@@ -46,13 +47,14 @@ export function App({ page = "home" }) {
         href="#main"
         onClick={(e) => {
           e.preventDefault();
-          main.current.focus();
+          main.current?.focus();
         }}
       >
         Skip to content
       </a>
       <Header page={activePage} />
       <main id="main" tabIndex="-1" ref={main}>
+        <RouteErrorBoundary key={page}>
         {kind === "home" ? (
           <Home />
         ) : kind === "account" ? (
@@ -85,6 +87,7 @@ export function App({ page = "home" }) {
             <a href="/">Return home ↗</a>
           </div>
         )}
+        </RouteErrorBoundary>
       </main>
       <Footer />
     </>
