@@ -31,7 +31,7 @@ jobs:
         run: |
           npm run build -- --mode cms-preview
           ! grep -R -F "CalicutDemo123!" dist
-          grep -R -F "Open demo dashboard" dist
+          grep -RqF "Open demo dashboard" dist
           npm run build
           ! grep -R -F "Open demo dashboard" dist
       - name: Prepare original dashboard with identical resolved dependencies
