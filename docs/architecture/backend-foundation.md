@@ -8,3 +8,5 @@ Acceptance: compile, configuration rejection tests, HTTP health and sanitized 40
 Initial CI 46225171229: compilation and 2 tests passed; audit failed with 4 high and 2 moderate findings. Upgrade all NestJS packages together to audit-recommended 11.2.12; retain generated lockfile as CI evidence. Local npm registry DNS unavailable; CI is execution authority. Audit threshold unchanged.
 
 CI 46225382160 passed: 2 tests, zero vulnerabilities, lockfile artifact 15295965756. Record resolved public dependency metadata for connector handoff; switch to npm ci after committing lockfile.
+
+CI 46225458865 succeeded. Committed its exact resolved dependency metadata; CI now uses npm ci. Compiler-based static lint gate checks unused symbols and strict types; full ESLint style rules are deferred.

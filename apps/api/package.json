@@ -8,7 +8,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/main.js",
-    "test": "npm run build && node --test test/*.test.cjs"
+    "test": "npm run build && node --test test/*.test.cjs",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters -p tsconfig.json"
   },
   "dependencies": {
     "@nestjs/common": "11.2.12",
