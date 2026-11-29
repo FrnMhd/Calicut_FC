@@ -1,3 +1,4 @@
+import {GlassPreview} from '../components/ui/liquid-glass-sign-in';
 import {Squad} from '../features/squad/Squad';
 import {matchRoute,routeFor} from './routes';
 import {Loading,ErrorMessage,Notification} from '../components/ui/Feedback';
@@ -11,7 +12,7 @@ const navigate=(m:Module)=>{if(location.pathname!==routeFor(m))history.pushState
 useEffect(()=>{const sync=()=>{const m=matchRoute(location.pathname);if(!m&&location.pathname!=='/test/feedback.html')history.replaceState(null,'','/');reset(m??'Overview')};sync();window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[]);
 const preview=import.meta.env.MODE==='cms-preview';
 if(!import.meta.env.DEV){if(!preview)return <main className="login"><h1>CMS unavailable</h1><p>Production authentication is not configured.</p></main>;}
-if(!signed)return import.meta.env.DEV?<Login onLogin={()=>setSigned(true)}/>:<main className="login"><div className="panel"><h1>Calicut FC CMS preview</h1><p>Mock content only. No changes reach the website or database.</p><button className="primary" onClick={()=>setSigned(true)}>Open demo dashboard</button></div></main>;
+if(!signed)return import.meta.env.DEV?<Login onLogin={()=>setSigned(true)}/>:<GlassPreview onEnter={()=>setSigned(true)}/>;
 const detailedSquad=page==='Squad & staff'&&!legacySquad&&service===defaultService;
 const rows=(data[page]??[]).filter(r=>(r.title+' '+r.detail).toLowerCase().includes(search.toLowerCase()));
 const mutate=async(action:()=>Promise<void>)=>{try{await action();setRevision(v=>v+1);setError('');setNotice('Preview record updated.')}catch{setNotice('');setError('Unable to save preview record')}};
