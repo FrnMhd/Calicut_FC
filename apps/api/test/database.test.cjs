@@ -1,8 +1,8 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {PrismaClient}=require('@prisma/client');
+const {PrismaClient}=require('../dist/generated/prisma/client.js');
 test('seed, uniqueness and transaction rollback',async()=>{
- const db=new PrismaClient();
+ const db=new PrismaClient({adapter:new (require('@prisma/adapter-pg').PrismaPg)({connectionString:process.env.DATABASE_URL,connectionTimeoutMillis:3000})});
  try{
  const p=await db.player.findUniqueOrThrow({where:{slug:'qa-example-player'}});
  assert.equal(p.status,'DRAFT');
