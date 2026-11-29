@@ -6,10 +6,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "prisma generate && tsc -p tsconfig.json",
     "start": "node dist/main.js",
-    "test": "npm run build && node --test test/*.test.cjs",
-    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters -p tsconfig.json"
+    "test": "npm run build && node --test test/foundation.test.cjs",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters -p tsconfig.json",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.cjs",
+    "test:db": "node --test test/database.test.cjs"
   },
   "dependencies": {
     "@nestjs/common": "11.2.12",
@@ -18,10 +22,12 @@
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
     "class-validator": "0.14.2",
-    "class-transformer": "0.5.1"
+    "class-transformer": "0.5.1",
+    "@prisma/client": "6.19.0"
   },
   "devDependencies": {
     "@types/node": "22.15.30",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "prisma": "6.19.0"
   }
 }

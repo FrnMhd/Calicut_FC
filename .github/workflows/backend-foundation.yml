@@ -9,6 +9,23 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://cfc:cfc_test@127.0.0.1:5432/cfc?connect_timeout=3&pool_timeout=3
+      NODE_ENV: test
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: cfc
+          POSTGRES_PASSWORD: cfc_test
+          POSTGRES_DB: cfc
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cfc"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: apps/api
@@ -19,9 +36,16 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: npm ci --ignore-scripts
+      - run: npm install --ignore-scripts
+      - run: npm run db:generate
+      - run: npm run db:migrate
+      - run: npm run db:seed
+      - run: npm run db:seed
+      - name: Record updated lockfile
+        run: node -e 'console.log("LOCKFILE_JSON="+JSON.stringify(require("./package-lock.json")))'
       - run: npm run lint
       - run: npm test
+      - run: npm run test:db
       - run: npm audit --audit-level=high
       - name: Retain resolved lockfile
         if: ${{ !cancelled() }}
