@@ -128,6 +128,9 @@ jobs:
           mkdir -p test-results/phase-1-candidate
           set -o pipefail
           node scripts/audit-security-history.mjs | tee test-results/phase-1-candidate/security-history.json
+      - name: Verify isolated video dialog and live playback
+        if: ${{ !cancelled() }}
+        run: node scripts/test-video-playback.mjs
       - name: Retain candidate evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
