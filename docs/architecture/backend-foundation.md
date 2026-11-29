@@ -1,0 +1,6 @@
+# Phase 4.1 — isolated self-hosted API
+Branch starts from the frontend PR base, not its unverified candidate. No public website files changed.
+Run: cd apps/api; npm install; npm test; npm start.
+Configuration is supplied through process environment (or Node --env-file explicitly). Default binding is loopback.
+Health: GET /api/v1/health/live and /api/v1/health/ready. Readiness currently checks application only; database checks belong to Phase 4.2.
+Acceptance: compile, configuration rejection tests, HTTP health and sanitized 404 tests, independent CI and dependency audit. Lockfile must be generated and committed before reproducible release certification. No deployment or database provisioned.
