@@ -85,6 +85,11 @@ jobs:
           node scripts/measure-performance.mjs baseline /tmp/cfc-perf-baseline/dist http://127.0.0.1:4190
           node scripts/measure-performance.mjs candidate dist http://127.0.0.1:4173
           node scripts/compare-performance.mjs
+      - name: Profile catalogue derivation and repeated interactions
+        run: |
+          cp tests/catalogue-profile.html tests/catalogue-profile.jsx /tmp/cfc-perf-baseline/tests/
+          node --check scripts/profile-catalogue.mjs
+          node scripts/profile-catalogue.mjs
       - name: Verify empty-data production prerender and fallback UI
         run: node scripts/test-phase13-empty-data.mjs
       - name: Retain candidate evidence
