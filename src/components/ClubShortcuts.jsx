@@ -1,5 +1,5 @@
 import React from "react";
-import { Shield, UserRound, Vote, MapPin } from "lucide-react";
+import { Shield, UserRound, Vote, MapPin, Plus } from "lucide-react";
 import "./club-shortcuts.css";
 
 const links = [
@@ -12,13 +12,15 @@ const links = [
 export function ClubShortcuts() {
   return (
     <>
-      <button className="club-shortcut-trigger" type="button" popoverTarget="club-shortcuts" aria-label="Open club shortcuts">
+      <button className="club-shortcut-trigger" type="button" popoverTarget="club-shortcuts" aria-label="Club shortcuts" aria-controls="club-shortcuts">
+        <span className="club-fab-seal" aria-hidden="true"><Plus size={14} strokeWidth={3} /></span>
         <img src="/crest.webp" alt="" width="36" height="42" />
       </button>
       <div role="navigation" id="club-shortcuts" popover="auto" aria-label="Club shortcuts">
-        {links.map(({ label, href, Icon }) => (
-          <a key={href} href={href} onClick={event => event.currentTarget.closest("[popover]").hidePopover()}>
-            <Icon size={20} aria-hidden="true" />{label}
+        {links.map(({ label, href, Icon }, index) => (
+          <a key={href} href={href} style={{ "--step": links.length - 1 - index }} onClick={event => event.currentTarget.closest("[popover]").hidePopover()}>
+            <span className="club-fab-label">{label}</span>
+            <span className="club-fab-disc"><Icon size={20} aria-hidden="true" /></span>
           </a>
         ))}
       </div>
