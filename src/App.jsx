@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from "react";
 
 import { Header, Footer } from "./components/Layout";
 import { Home, NewsPage } from "./components/Editorial";
+import { ClubShortcuts } from "./components/ClubShortcuts";
 import { Squad, Fans } from "./components/Community";
 import { MatchdayLineup } from "./components/MatchdayLineup";
 import { MatchCentre } from "./components/Matches";
@@ -86,6 +87,7 @@ export function App({ page = "home" }) {
         )}
       </main>
       <Footer />
+      {page === "home" && <ClubShortcuts />}
     </>
   );
 }
