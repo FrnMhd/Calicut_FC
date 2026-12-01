@@ -1,4 +1,7 @@
 # Phase 4.1 — isolated self-hosted API
+
+For current setup and verification, see the [backend delivery guide](backend-delivery.md). The notes below record earlier implementation milestones.
+
 Branch starts from the frontend PR base, not its unverified candidate. No public website files changed.
 Run: cd apps/api; npm install; npm test; npm start.
 Configuration is supplied through process environment (or Node --env-file explicitly). Default binding is loopback.
