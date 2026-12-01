@@ -1,3 +1,4 @@
+import { MatchdayGuide } from "./MatchdayGuide";
 import React, { useEffect, useRef, useState } from "react";
 import news from "../../data/news.json";
 import shield from "../assets/shield.webp";
@@ -77,6 +78,7 @@ export function Home() {
     <>
       <HomeHero />
       <MatchCentre compact />
+      <MatchdayGuide />
       <MatchTickets />
       <section className="wrap block">
         <div className="sectionhead">
