@@ -43,6 +43,9 @@ model Admin {
   inviteHash String? @unique
   inviteExpires DateTime?
   passwordHash String?
+  resetHash String? @unique
+  resetExpires DateTime?
+  authVersion Int @default(0)
   credentialId String? @unique
   publicKey Bytes?
   counter BigInt @default(0)

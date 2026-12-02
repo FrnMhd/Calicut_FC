@@ -76,7 +76,7 @@ class AdminController {
     const session=token();
     await this.db.$transaction(async tx=>{
       // Row lock through guarded update prevents a concurrent disable/reset from issuing a fresh session.
-      const result=await tx.admin.updateMany({where:{id:admin.id,disabled:false,passwordHash:admin.passwordHash},data:{passwordHash:admin.passwordHash}});
+      const result=await tx.admin.updateMany({where:{id:admin.id,disabled:false,passwordHash:admin.passwordHash,authVersion:admin.authVersion},data:{passwordHash:admin.passwordHash}});
       if(!result.count)throw new UnauthorizedException();
       await tx.adminSession.deleteMany({where:{OR:[{digest:digest(cookie(req,'session'))},{expires:{lte:new Date()}}]}});
       await tx.adminSession.create({data:{digest:digest(session),adminId:admin.id,expires:minutes(480)}});
@@ -103,6 +103,52 @@ class AdminController {
       await tx.adminPasswordAttempt.deleteMany({where:{key:digest('enroll:'+email)}});
     });
     setCookie(res,'session',session,28800);return {authenticated:true};
+  }
+
+  @Post('password/change')
+  @UseGuards(AdminGuard)
+  @Throttle({default:{limit:5,ttl:60000}})
+  @Header('Cache-Control','no-store')
+  async passwordChange(@Req() req:IncomingMessage,@Res({passthrough:true}) res:ServerResponse,@Body() body:{currentPassword?:unknown,newPassword?:unknown}){
+    requireOrigin(req);
+    const current=body?.currentPassword,next=body?.newPassword;
+    if(typeof current!=='string'||!current.length||Buffer.byteLength(current,'utf8')>256||!validPassword(next)||current===next)throw new BadRequestException();
+    const sessionDigest=digest(cookie(req,'session'));
+    const session=await this.db.adminSession.findFirst({where:{digest:sessionDigest,expires:{gt:new Date()},admin:{disabled:false}},include:{admin:true}});
+    if(!session)throw new UnauthorizedException();
+    const admin=session.admin;
+    await this.passwordAttempt('change:'+admin.email,5);
+    if(!await this.passwordWork(()=>verifyPassword(current,admin.passwordHash)))throw new UnauthorizedException();
+    const passwordHash=await this.passwordWork(()=>hashPassword(next));
+    await this.db.$transaction(async tx=>{
+      const updated=await tx.admin.updateMany({where:{id:admin.id,disabled:false,passwordHash:admin.passwordHash,authVersion:admin.authVersion},data:{passwordHash,resetHash:null,resetExpires:null,authVersion:{increment:1}}});
+      if(!updated.count)throw new UnauthorizedException();
+      const active=await tx.adminSession.findFirst({where:{digest:sessionDigest,adminId:admin.id,expires:{gt:new Date()}}});
+      if(!active)throw new UnauthorizedException();
+      await tx.adminSession.deleteMany({where:{adminId:admin.id}});
+      await tx.adminPasswordAttempt.deleteMany({where:{key:digest('change:'+admin.email)}});
+    });
+    setCookie(res,'session','',0);return {authenticated:false};
+  }
+
+  @Post('password/reset')
+  @Throttle({default:{limit:5,ttl:60000}})
+  @Header('Cache-Control','no-store')
+  async passwordReset(@Req() req:IncomingMessage,@Res({passthrough:true}) res:ServerResponse,@Body() body:{email?:unknown,password?:unknown,code?:unknown}){
+    requireOrigin(req);
+    const email=normalizeEmail(body?.email),password=body?.password,code=body?.code;
+    if(!validEmail(email)||!validPassword(password)||typeof code!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(code))throw new BadRequestException();
+    await this.passwordAttempt('reset:'+email,5);
+    const admin=await this.db.admin.findFirst({where:{email,disabled:false,passwordHash:{not:null},resetHash:digest(code),resetExpires:{gt:new Date()}}});
+    if(!admin)throw new UnauthorizedException();
+    const passwordHash=await this.passwordWork(()=>hashPassword(password));
+    await this.db.$transaction(async tx=>{
+      const changed=await tx.admin.updateMany({where:{id:admin.id,disabled:false,authVersion:admin.authVersion,resetHash:digest(code),resetExpires:{gt:new Date()}},data:{passwordHash,resetHash:null,resetExpires:null,authVersion:{increment:1}}});
+      if(!changed.count)throw new UnauthorizedException();
+      await tx.adminSession.deleteMany({where:{adminId:admin.id}});
+      await tx.adminPasswordAttempt.deleteMany({where:{key:{in:['reset:','login:','change:'].map(p=>digest(p+email))}}});
+    });
+    setCookie(res,'session','',0);return {authenticated:false};
   }
 
   @Post('options')
@@ -165,7 +211,7 @@ class AdminController {
         credential:{id:response.id,publicKey:new Uint8Array(admin.publicKey),counter:Number(admin.counter)}}).catch(()=>null);
       if (!verification?.verified) throw new UnauthorizedException();
       await this.db.$transaction(async tx => {
-        const change = await tx.admin.updateMany({where:{id:admin.id,disabled:false,counter:admin.counter},data:{counter:verification.authenticationInfo.newCounter}});
+        const change = await tx.admin.updateMany({where:{id:admin.id,disabled:false,counter:admin.counter,authVersion:admin.authVersion},data:{counter:verification.authenticationInfo.newCounter}});
         if (!change.count) throw new UnauthorizedException();
         await tx.adminSession.create({data:{digest:digest(session),adminId:admin.id,expires:minutes(480)}});
       });
