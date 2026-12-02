@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import sections from "../../data/club-sections.json";
 import honours from "../../data/honours.json";
 import fixtures from "../../data/fixtures.json";
+import { useLiveHonours } from "../lib/public-api.js";
 import champions from "../assets/champions.webp";
 import shield from "../assets/shield.webp";
 import kit from "../assets/home-kit.webp";
@@ -11,8 +12,9 @@ import "./about-club.css";
 const archiveImages = { 2024: champions, 2026: shield };
 
 function HonoursArchive() {
-  const [year, setYear] = useState(honours.at(-1)?.year);
-  const entry = honours.find((item) => item.year === year);
+  const liveHonours = useLiveHonours(honours);
+  const [year, setYear] = useState(liveHonours.at(-1)?.year);
+  const entry = liveHonours.find((item) => item.year === year) ?? liveHonours.at(-1);
   if (!entry) return <section className="ac-archive"><div className="wrap"><h2>Honours archive</h2><p role="status">Honours records awaiting updates.</p></div></section>;
   return (
     <section className="ac-archive">
@@ -24,7 +26,7 @@ function HonoursArchive() {
             role="group"
             aria-label="Choose an honours season"
           >
-            {honours.map((h) => (
+            {liveHonours.map((h) => (
               <button
                 key={h.year}
                 aria-pressed={year === h.year}
