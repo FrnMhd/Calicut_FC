@@ -36,3 +36,32 @@ model Honour {
   updatedAt DateTime @updatedAt
   @@unique([season, honour])
 }
+
+model Admin {
+  id String @id @default(uuid()) @db.Uuid
+  email String @unique
+  inviteHash String? @unique
+  inviteExpires DateTime?
+  credentialId String? @unique
+  publicKey Bytes?
+  counter BigInt @default(0)
+  disabled Boolean @default(false)
+  sessions AdminSession[]
+}
+
+model AdminSession {
+  digest String @id
+  adminId String @db.Uuid
+  admin Admin @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expires DateTime
+  @@index([expires])
+}
+
+model AdminChallenge {
+  digest String @id
+  challenge String
+  purpose String
+  adminId String? @db.Uuid
+  expires DateTime
+  @@index([expires])
+}

@@ -8,7 +8,7 @@ function lensMap(w:number,h:number){
   return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="x" x2="1"><stop stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop stop-color="#00f"/><stop offset="1" stop-color="#000"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="8"/></filter></defs><rect width="${w}" height="${h}" rx="30" fill="url(#x)"/><rect width="${w}" height="${h}" rx="30" fill="url(#y)" style="mix-blend-mode:difference"/><rect x="${bezel}" y="${bezel}" width="${Math.max(1,w-2*bezel)}" height="${Math.max(1,h-2*bezel)}" rx="22" fill="#808080" filter="url(#b)"/></svg>`);
 }
 function Roll({text}:{text:string}){return <span className="lgs__roll" aria-hidden="true">{[...text].map((c,i)=><span key={i} style={{'--i':i} as CSSProperties}>{c===' '?'\u00a0':c}</span>)}</span>}
-function GlassShell({children}:{children:ReactNode}){
+export function GlassShell({children}:{children:ReactNode}){
   const uid=useId(),panel=useRef<HTMLDivElement>(null),[box,setBox]=useState({w:0,h:0}),[refract,setRefract]=useState(false),[reduced,setReduced]=useState(false);
   useEffect(()=>{const mq=matchMedia('(prefers-reduced-motion: reduce)');const sync=()=>setReduced(mq.matches);sync();mq.addEventListener('change',sync);setRefract(/Chrome\//.test(navigator.userAgent)&&CSS.supports('backdrop-filter','url(#x) blur(1px)'));return()=>mq.removeEventListener('change',sync)},[]);
   useLayoutEffect(()=>{const el=panel.current;if(!el)return;const read=()=>setBox({w:el.offsetWidth,h:el.offsetHeight});read();const ro=new ResizeObserver(read);ro.observe(el);return()=>ro.disconnect()},[]);
