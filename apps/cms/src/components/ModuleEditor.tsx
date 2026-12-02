@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { X } from 'lucide-react';
 import type { Module } from '../model';
 import { structuredApi } from '../services/api';
 import { MediaField } from './MediaField';
@@ -44,151 +45,158 @@ export function ModuleEditor({ module, record, onDismiss, onSaved }: ModuleEdito
 
   return (
     <Modal title={`${isNew ? 'Add' : 'Edit'} ${module}`} onDismiss={onDismiss}>
-      <form className="panel editor" style={{ width: 'min(580px, 95vw)' }} onSubmit={submit}>
-        <h2>{isNew ? `Add ${module}` : `Edit ${module}`}</h2>
+      <form className="cms-modal-card" onSubmit={submit}>
+        <div className="cms-modal-head">
+          <h2>{isNew ? `Add ${module}` : `Edit ${module}`}</h2>
+          <button type="button" aria-label="Close modal" className="cms-modal-close" onClick={onDismiss}>
+            <X size={18} />
+          </button>
+        </div>
 
-        {module === 'Squad & staff' && (
-          <>
-            <Field label="Name"><input required value={str('name')} onChange={(e) => set('name', e.target.value)} /></Field>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <Field label="Squad Number"><input type="number" min={0} required value={num('number', '0')} onChange={(e) => set('number', Number(e.target.value))} /></Field>
-              <Field label="Position">
-                <select value={str('position', 'MID')} onChange={(e) => set('position', e.target.value)}>
-                  {['GK', 'DEF', 'MID', 'FWD', 'COACH'].map((p) => <option key={p} value={p}>{p}</option>)}
+        <div className="cms-modal-body">
+          {module === 'Squad & staff' && (
+            <>
+              <Field label="Name"><input required value={str('name')} onChange={(e) => set('name', e.target.value)} /></Field>
+              <div className="cms-modal-row2">
+                <Field label="Squad Number"><input type="number" min={0} required value={num('number', '0')} onChange={(e) => set('number', Number(e.target.value))} /></Field>
+                <Field label="Position">
+                  <select value={str('position', 'MID')} onChange={(e) => set('position', e.target.value)}>
+                    {['GK', 'DEF', 'MID', 'FWD', 'COACH'].map((p) => <option key={p} value={p}>{p}</option>)}
+                  </select>
+                </Field>
+              </div>
+              <Field label="Country"><input required value={str('country', 'IND')} onChange={(e) => set('country', e.target.value)} /></Field>
+              <MediaField
+                label="Player Photo"
+                folder="players"
+                value={str('photo')}
+                previewUrl={str('photoUrl')}
+                onChange={(val, url) => { set('photo', val); set('photoUrl', url ?? val); }}
+              />
+            </>
+          )}
+
+          {module === 'News & editorial' && (
+            <>
+              <Field label="Title"><input required value={str('title')} onChange={(e) => set('title', e.target.value)} /></Field>
+              <Field label="Category"><input required value={str('category', 'Club News')} onChange={(e) => set('category', e.target.value)} /></Field>
+              <Field label="Summary"><textarea required rows={2} value={str('summary')} onChange={(e) => set('summary', e.target.value)} /></Field>
+              <Field label="Full Article Body"><textarea rows={5} value={str('body')} onChange={(e) => set('body', e.target.value)} /></Field>
+              <MediaField
+                label="Cover Image"
+                folder="news"
+                value={str('coverImage')}
+                previewUrl={str('coverImageUrl')}
+                onChange={(val, url) => { set('coverImage', val); set('coverImageUrl', url ?? val); }}
+              />
+            </>
+          )}
+
+          {module === 'Fixtures & results' && (
+            <>
+              <Field label="Opponent"><input required value={str('opponent')} onChange={(e) => set('opponent', e.target.value)} /></Field>
+              <div className="cms-modal-row2">
+                <Field label="Competition"><input value={str('competition', 'Super League Kerala')} onChange={(e) => set('competition', e.target.value)} /></Field>
+                <Field label="Stage"><input value={str('stage', 'League Stage')} onChange={(e) => set('stage', e.target.value)} /></Field>
+              </div>
+              <Field label="Venue"><input value={str('venue', 'EMS Corporation Stadium, Kozhikode')} onChange={(e) => set('venue', e.target.value)} /></Field>
+              <div className="cms-modal-row3">
+                <Field label="Match Status">
+                  <select value={str('matchStatus', 'SCHEDULED')} onChange={(e) => set('matchStatus', e.target.value)}>
+                    {['SCHEDULED', 'LIVE', 'COMPLETED', 'POSTPONED'].map((s) => <option key={s} value={s}>{s}</option>)}
+                  </select>
+                </Field>
+                <Field label="Calicut Score"><input type="number" min={0} value={num('clubScore')} onChange={(e) => set('clubScore', e.target.value === '' ? null : Number(e.target.value))} /></Field>
+                <Field label="Opponent Score"><input type="number" min={0} value={num('opponentScore')} onChange={(e) => set('opponentScore', e.target.value === '' ? null : Number(e.target.value))} /></Field>
+              </div>
+              <MediaField
+                label="Opponent Crest"
+                folder="fixtures"
+                value={str('opponentCrest')}
+                previewUrl={str('opponentCrestUrl')}
+                onChange={(val, url) => { set('opponentCrest', val); set('opponentCrestUrl', url ?? val); }}
+              />
+            </>
+          )}
+
+          {module === 'Honours' && (
+            <>
+              <Field label="Honour / Trophy"><input required value={str('honour')} onChange={(e) => set('honour', e.target.value)} /></Field>
+              <div className="cms-modal-row2">
+                <Field label="Season"><input type="number" required value={num('season', '1')} onChange={(e) => set('season', Number(e.target.value))} /></Field>
+                <Field label="Year"><input type="number" required value={num('year', String(new Date().getFullYear()))} onChange={(e) => set('year', Number(e.target.value))} /></Field>
+              </div>
+              <Field label="Summary"><textarea rows={3} value={str('summary')} onChange={(e) => set('summary', e.target.value)} /></Field>
+            </>
+          )}
+
+          {module === 'Moments & TV' && (
+            <>
+              <Field label="Title"><input required value={str('title')} onChange={(e) => set('title', e.target.value)} /></Field>
+              <Field label="Kind">
+                <select value={str('kind', 'VIDEO')} onChange={(e) => set('kind', e.target.value)}>
+                  {['VIDEO', 'PHOTO', 'HIGHLIGHT'].map((k) => <option key={k} value={k}>{k}</option>)}
                 </select>
               </Field>
-            </div>
-            <Field label="Country"><input required value={str('country', 'IND')} onChange={(e) => set('country', e.target.value)} /></Field>
-            <MediaField
-              label="Player Photo"
-              folder="players"
-              value={str('photo')}
-              previewUrl={str('photoUrl')}
-              onChange={(val, url) => { set('photo', val); set('photoUrl', url ?? val); }}
-            />
-          </>
-        )}
+              <MediaField
+                label="Uploaded Video / Photo"
+                folder="moments"
+                value={str('mediaUrl')}
+                previewUrl={str('resolvedMediaUrl')}
+                onChange={(val, url) => { set('mediaUrl', val); set('resolvedMediaUrl', url ?? val); }}
+              />
+              <Field label="Or External URL (YouTube / Instagram)"><input value={str('externalUrl')} onChange={(e) => set('externalUrl', e.target.value)} /></Field>
+            </>
+          )}
 
-        {module === 'News & editorial' && (
-          <>
-            <Field label="Title"><input required value={str('title')} onChange={(e) => set('title', e.target.value)} /></Field>
-            <Field label="Category"><input required value={str('category', 'Club News')} onChange={(e) => set('category', e.target.value)} /></Field>
-            <Field label="Summary"><textarea required rows={2} value={str('summary')} onChange={(e) => set('summary', e.target.value)} /></Field>
-            <Field label="Full Article Body"><textarea rows={5} value={str('body')} onChange={(e) => set('body', e.target.value)} /></Field>
-            <MediaField
-              label="Cover Image"
-              folder="news"
-              value={str('coverImage')}
-              previewUrl={str('coverImageUrl')}
-              onChange={(val, url) => { set('coverImage', val); set('coverImageUrl', url ?? val); }}
-            />
-          </>
-        )}
+          {module === 'Sponsors' && (
+            <>
+              <Field label="Sponsor Name"><input required value={str('name')} onChange={(e) => set('name', e.target.value)} /></Field>
+              <div className="cms-modal-row2">
+                <Field label="Tier"><input required value={str('tier', 'Partner')} onChange={(e) => set('tier', e.target.value)} /></Field>
+                <Field label="Season Year"><input type="number" required value={num('season', String(new Date().getFullYear()))} onChange={(e) => set('season', Number(e.target.value))} /></Field>
+              </div>
+              <Field label="Website URL"><input value={str('websiteUrl')} onChange={(e) => set('websiteUrl', e.target.value)} /></Field>
+              <MediaField
+                label="Sponsor Logo"
+                folder="sponsors"
+                value={str('logoUrl')}
+                previewUrl={str('resolvedLogoUrl')}
+                onChange={(val, url) => { set('logoUrl', val); set('resolvedLogoUrl', url ?? val); }}
+              />
+            </>
+          )}
 
-        {module === 'Fixtures & results' && (
-          <>
-            <Field label="Opponent"><input required value={str('opponent')} onChange={(e) => set('opponent', e.target.value)} /></Field>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <Field label="Competition"><input value={str('competition', 'Super League Kerala')} onChange={(e) => set('competition', e.target.value)} /></Field>
-              <Field label="Stage"><input value={str('stage', 'League Stage')} onChange={(e) => set('stage', e.target.value)} /></Field>
-            </div>
-            <Field label="Venue"><input value={str('venue', 'EMS Corporation Stadium, Kozhikode')} onChange={(e) => set('venue', e.target.value)} /></Field>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
-              <Field label="Match Status">
-                <select value={str('matchStatus', 'SCHEDULED')} onChange={(e) => set('matchStatus', e.target.value)}>
-                  {['SCHEDULED', 'LIVE', 'COMPLETED', 'POSTPONED'].map((s) => <option key={s} value={s}>{s}</option>)}
-                </select>
-              </Field>
-              <Field label="Calicut Score"><input type="number" min={0} value={num('clubScore')} onChange={(e) => set('clubScore', e.target.value === '' ? null : Number(e.target.value))} /></Field>
-              <Field label="Opponent Score"><input type="number" min={0} value={num('opponentScore')} onChange={(e) => set('opponentScore', e.target.value === '' ? null : Number(e.target.value))} /></Field>
-            </div>
-            <MediaField
-              label="Opponent Crest"
-              folder="fixtures"
-              value={str('opponentCrest')}
-              previewUrl={str('opponentCrestUrl')}
-              onChange={(val, url) => { set('opponentCrest', val); set('opponentCrestUrl', url ?? val); }}
-            />
-          </>
-        )}
+          {module === 'Club store' && (
+            <>
+              <Field label="Product Name"><input required value={str('name')} onChange={(e) => set('name', e.target.value)} /></Field>
+              <div className="cms-modal-row2">
+                <Field label="Category"><input required value={str('category', 'Kits')} onChange={(e) => set('category', e.target.value)} /></Field>
+                <Field label="Price (INR)"><input type="number" min={0} required value={num('priceInr', '999')} onChange={(e) => set('priceInr', Number(e.target.value))} /></Field>
+              </div>
+              <Field label="Description"><textarea rows={3} value={str('description')} onChange={(e) => set('description', e.target.value)} /></Field>
+              <MediaField
+                label="Product Image"
+                folder="store"
+                value={str('imageUrl')}
+                previewUrl={str('resolvedImageUrl')}
+                onChange={(val, url) => { set('imageUrl', val); set('resolvedImageUrl', url ?? val); }}
+              />
+            </>
+          )}
 
-        {module === 'Honours' && (
-          <>
-            <Field label="Honour / Trophy"><input required value={str('honour')} onChange={(e) => set('honour', e.target.value)} /></Field>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <Field label="Season"><input type="number" required value={num('season', '1')} onChange={(e) => set('season', Number(e.target.value))} /></Field>
-              <Field label="Year"><input type="number" required value={num('year', String(new Date().getFullYear()))} onChange={(e) => set('year', Number(e.target.value))} /></Field>
-            </div>
-            <Field label="Summary"><textarea rows={3} value={str('summary')} onChange={(e) => set('summary', e.target.value)} /></Field>
-          </>
-        )}
+          <Field label="Publication Status">
+            <select value={str('status', 'DRAFT')} onChange={(e) => set('status', e.target.value)}>
+              <option value="DRAFT">Draft</option>
+              <option value="PUBLISHED">Published</option>
+              <option value="ARCHIVED">Archived</option>
+            </select>
+          </Field>
 
-        {module === 'Moments & TV' && (
-          <>
-            <Field label="Title"><input required value={str('title')} onChange={(e) => set('title', e.target.value)} /></Field>
-            <Field label="Kind">
-              <select value={str('kind', 'VIDEO')} onChange={(e) => set('kind', e.target.value)}>
-                {['VIDEO', 'PHOTO', 'HIGHLIGHT'].map((k) => <option key={k} value={k}>{k}</option>)}
-              </select>
-            </Field>
-            <MediaField
-              label="Uploaded Video / Photo"
-              folder="moments"
-              value={str('mediaUrl')}
-              previewUrl={str('resolvedMediaUrl')}
-              onChange={(val, url) => { set('mediaUrl', val); set('resolvedMediaUrl', url ?? val); }}
-            />
-            <Field label="Or External URL (YouTube / Instagram)"><input value={str('externalUrl')} onChange={(e) => set('externalUrl', e.target.value)} /></Field>
-          </>
-        )}
+          {error && <p role="alert">{error}</p>}
+        </div>
 
-        {module === 'Sponsors' && (
-          <>
-            <Field label="Sponsor Name"><input required value={str('name')} onChange={(e) => set('name', e.target.value)} /></Field>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <Field label="Tier"><input required value={str('tier', 'Partner')} onChange={(e) => set('tier', e.target.value)} /></Field>
-              <Field label="Season Year"><input type="number" required value={num('season', String(new Date().getFullYear()))} onChange={(e) => set('season', Number(e.target.value))} /></Field>
-            </div>
-            <Field label="Website URL"><input value={str('websiteUrl')} onChange={(e) => set('websiteUrl', e.target.value)} /></Field>
-            <MediaField
-              label="Sponsor Logo"
-              folder="sponsors"
-              value={str('logoUrl')}
-              previewUrl={str('resolvedLogoUrl')}
-              onChange={(val, url) => { set('logoUrl', val); set('resolvedLogoUrl', url ?? val); }}
-            />
-          </>
-        )}
-
-        {module === 'Club store' && (
-          <>
-            <Field label="Product Name"><input required value={str('name')} onChange={(e) => set('name', e.target.value)} /></Field>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <Field label="Category"><input required value={str('category', 'Kits')} onChange={(e) => set('category', e.target.value)} /></Field>
-              <Field label="Price (INR)"><input type="number" min={0} required value={num('priceInr', '999')} onChange={(e) => set('priceInr', Number(e.target.value))} /></Field>
-            </div>
-            <Field label="Description"><textarea rows={3} value={str('description')} onChange={(e) => set('description', e.target.value)} /></Field>
-            <MediaField
-              label="Product Image"
-              folder="store"
-              value={str('imageUrl')}
-              previewUrl={str('resolvedImageUrl')}
-              onChange={(val, url) => { set('imageUrl', val); set('resolvedImageUrl', url ?? val); }}
-            />
-          </>
-        )}
-
-        <Field label="Publication Status">
-          <select value={str('status', 'DRAFT')} onChange={(e) => set('status', e.target.value)}>
-            <option value="DRAFT">Draft</option>
-            <option value="PUBLISHED">Published</option>
-            <option value="ARCHIVED">Archived</option>
-          </select>
-        </Field>
-
-        {error && <p role="alert">{error}</p>}
-
-        <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+        <div className="cms-modal-foot">
           <Button type="button" onClick={onDismiss}>Cancel</Button>
           <Button variant="primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</Button>
         </div>
