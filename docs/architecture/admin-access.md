@@ -18,3 +18,9 @@ One-time challenges expire after five minutes. Sessions use random tokens, store
 Protect each future administrative content endpoint with AdminGuard and reuse the same origin for state-changing browser requests. The first protected endpoint is GET /api/v1/admin/auth/session. This release uses an in-process rate limiter suited to a single API instance. Use shared rate limiting before scaling horizontally.
 
 Content editors still use their existing preview data. Production rollout requires a persistent API, PostgreSQL, same-origin routing and enrollment of the first authorized administrator.
+
+### Vercel CMS with a Render API
+
+Set CALICUT_ADMIN_API_ORIGIN in the CMS project's production environment to the exact HTTPS origin of the API. The CMS Vercel configuration selects cms-admin for this deployment and proxies /api/ before the SPA fallback. Configure ADMIN_ORIGIN on the API as the permanent HTTPS CMS origin. Keep the database connection string exclusively on the API host.
+
+On Render, build from apps/api with `npm ci --include=dev --ignore-scripts && npm run build` and start with `npm run db:migrate && npm start`. Set HOST to 0.0.0.0 and use the host-supplied PORT. Check /api/v1/health/ready directly and through the CMS host, and check that GET /api/v1/admin/auth/session returns HTTP 401 when signed out, before pointing the public site's admin shortcut at the permanent CMS host.
