@@ -5,20 +5,20 @@ type StatusLabel = RecordRow['status'];
 
 const API_BASE = '/api/v1/admin';
 
-function toLabel(status: unknown): StatusLabel {
+export function toLabel(status: unknown): StatusLabel {
   const s = String(status ?? '').toUpperCase();
   if (s === 'PUBLISHED') return 'Published';
   if (s === 'ARCHIVED') return 'Archived';
   return 'Draft';
 }
 
-function toEnum(status: StatusLabel): 'DRAFT' | 'PUBLISHED' | 'ARCHIVED' {
+export function toEnum(status: StatusLabel): 'DRAFT' | 'PUBLISHED' | 'ARCHIVED' {
   if (status === 'Published') return 'PUBLISHED';
   if (status === 'Archived') return 'ARCHIVED';
   return 'DRAFT';
 }
 
-async function apiJson<T>(path: string, init?: RequestInit): Promise<T> {
+export async function apiJson<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     credentials: 'same-origin',
     cache: 'no-store',
@@ -59,6 +59,50 @@ export const mediaApi = {
     });
   },
   remove: (id: string) => apiJson<{ ok: boolean }>(`/media/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+};
+
+export interface SiteSettingItem {
+  id: string;
+  key: string;
+  value: Record<string, unknown>;
+  description?: string | null;
+  updatedAt: string;
+}
+
+export const settingsApi = {
+  list: () => apiJson<SiteSettingItem[]>('/settings'),
+  upsert: (key: string, value: unknown, description?: string) =>
+    apiJson<SiteSettingItem>(`/settings/${encodeURIComponent(key)}`, {
+      method: 'PUT',
+      body: JSON.stringify({ value, description }),
+    }),
+};
+
+const MODULE_ENDPOINT: Partial<Record<Module, string>> = {
+  'Squad & staff': '/players',
+  'Honours': '/honours',
+  'News & editorial': '/news',
+  'Fixtures & results': '/fixtures',
+  'Moments & TV': '/moments',
+  'Sponsors': '/sponsors',
+  'Club store': '/store',
+};
+
+export const structuredApi = {
+  endpointFor: (m: Module) => MODULE_ENDPOINT[m] ?? null,
+  listRaw: (m: Module) => {
+    const ep = MODULE_ENDPOINT[m];
+    if (!ep) return Promise.resolve([]);
+    return apiJson<Array<Record<string, unknown>>>(ep);
+  },
+  saveRaw: (m: Module, id: string | null, payload: Record<string, unknown>) => {
+    const ep = MODULE_ENDPOINT[m];
+    if (!ep) return Promise.reject(new Error('Unsupported module'));
+    return apiJson<Record<string, unknown>>(id ? `${ep}/${encodeURIComponent(id)}` : ep, {
+      method: id ? 'PATCH' : 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
 };
 
 export function createApiService(): AsyncContentService {
@@ -169,17 +213,7 @@ export function createApiService(): AsyncContentService {
     },
 
     async archive(m: Module, id: string): Promise<void> {
-      const map: Partial<Record<Module, string>> = {
-        'Squad & staff': '/players',
-        'Honours': '/honours',
-        'News & editorial': '/news',
-        'Fixtures & results': '/fixtures',
-        'Moments & TV': '/moments',
-        'Sponsors': '/sponsors',
-        'Club store': '/store',
-        'Media library': '/media',
-      };
-      const base = map[m];
+      const base = MODULE_ENDPOINT[m] ?? (m === 'Media library' ? '/media' : undefined);
       if (!base) return;
       await apiJson(`${base}/${encodeURIComponent(id)}`, { method: 'DELETE' });
     },

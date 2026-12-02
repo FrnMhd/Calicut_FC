@@ -28,6 +28,7 @@ const ALLOWED_MIME: Record<string, { kind: AssetKind; ext: string }> = {
   'image/webp': { kind: 'IMAGE', ext: '.webp' },
   'image/avif': { kind: 'IMAGE', ext: '.avif' },
   'image/gif': { kind: 'IMAGE', ext: '.gif' },
+  'image/svg+xml': { kind: 'IMAGE', ext: '.svg' },
   'video/mp4': { kind: 'VIDEO', ext: '.mp4' },
   'video/webm': { kind: 'VIDEO', ext: '.webm' },
   'video/quicktime': { kind: 'VIDEO', ext: '.mov' },
