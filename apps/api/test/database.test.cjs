@@ -100,3 +100,26 @@ test('password change and operator recovery revoke all sessions and reject repla
  const stored=await db.admin.findUniqueOrThrow({where:{id:admin.id}});assert.equal(stored.resetHash,null);assert.equal(stored.authVersion,2);
  }finally{await app.close();await db.admin.delete({where:{id:admin.id}});await db.adminPasswordAttempt.deleteMany({where:{key:{in:['login:','change:','reset:'].map(p=>createHash('sha256').update(p+email).digest('hex'))}}});await db.$disconnect();if(previous===undefined)delete process.env.ADMIN_ORIGIN;else process.env.ADMIN_ORIGIN=previous}
 });
+
+test('first administrator bootstrap is bounded, idempotent and cannot reissue after enrollment',async()=>{
+ const {provisionFirstAdmin}=require('../dist/auth/first-admin');
+ const {randomBytes,createHash}=require('node:crypto');
+ const db=new PrismaClient({adapter:new (require('@prisma/adapter-pg').PrismaPg)({connectionString:process.env.DATABASE_URL})});
+ const email='bootstrap-'+randomBytes(12).toString('hex')+'@example.invalid';
+ const hash=createHash('sha256').update(randomBytes(32)).digest('hex');
+ const now=new Date(), expiry=new Date(now.getTime()+60000).toISOString();
+ const env={FIRST_ADMIN_EMAIL:email,FIRST_ADMIN_INVITE_HASH:hash,FIRST_ADMIN_INVITE_EXPIRES:expiry};
+ try {
+  assert.equal(await provisionFirstAdmin(db,{},now),'unconfigured');
+  await assert.rejects(provisionFirstAdmin(db,{FIRST_ADMIN_EMAIL:email},now),/Invalid/);
+  await assert.rejects(provisionFirstAdmin(db,{...env,FIRST_ADMIN_INVITE_EXPIRES:new Date(now.getTime()+3600001).toISOString()},now),/expiry/);
+  assert.equal(await provisionFirstAdmin(db,env,new Date(now.getTime()+60001)),'expired');
+  assert.equal(await provisionFirstAdmin(db,env,now),'issued');
+  assert.equal(await provisionFirstAdmin(db,env,now),'already-issued');
+  assert.equal(await provisionFirstAdmin(db,{...env,FIRST_ADMIN_EMAIL:'other-'+email},now),'blocked');
+  assert.equal(await provisionFirstAdmin(db,{...env,FIRST_ADMIN_INVITE_HASH:'a'.repeat(64)},now),'blocked');
+  await db.admin.update({where:{email},data:{passwordHash:'test-enrolled',inviteHash:null,inviteExpires:null}});
+  assert.equal(await provisionFirstAdmin(db,env,now),'blocked');
+  assert.equal((await db.admin.findUniqueOrThrow({where:{email}})).inviteHash,null);
+ }finally{await db.admin.deleteMany({where:{email}});await db.$disconnect()}
+});
