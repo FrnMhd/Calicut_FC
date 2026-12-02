@@ -1,3 +1,4 @@
+import { JerseyCampaign } from "./JerseyCampaign";
 import { MatchdayGuide } from "./MatchdayGuide";
 import React, { useEffect, useRef, useState } from "react";
 import news from "../../data/news.json";
@@ -138,6 +139,7 @@ export function Home() {
         <FanRegistration />
         <NextFixture />
       </div>
+      <JerseyCampaign />
     </>
   );
 }
