@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import type { Module } from '../model';
 import { structuredApi } from '../services/api';
@@ -22,6 +22,14 @@ export function ModuleEditor({ module, record, onDismiss, onSaved }: ModuleEdito
   }));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [fixtures, setFixtures] = useState<Array<{ id: string; opponent: string; stage: string }>>([]);
+
+  useEffect(() => {
+    if (module !== 'Tickets') return;
+    structuredApi.listRaw('Fixtures & results').then((rows) => {
+      setFixtures(rows.map((r) => ({ id: String(r.id), opponent: String(r.opponent ?? ''), stage: String(r.stage ?? '') })));
+    }).catch(() => undefined);
+  }, [module]);
 
   const str = (k: string, fallback = '') => (typeof form[k] === 'string' ? (form[k] as string) : fallback);
   const num = (k: string, fallback = '') => (form[k] !== undefined && form[k] !== null ? String(form[k]) : fallback);
@@ -167,6 +175,40 @@ export function ModuleEditor({ module, record, onDismiss, onSaved }: ModuleEdito
             </>
           )}
 
+          {module === 'Tickets' && (
+            <>
+              <Field label="Fixture">
+                <select required value={str('fixtureId', fixtures[0]?.id ?? '')} onChange={(e) => set('fixtureId', e.target.value)}>
+                  <option value="">Select fixture…</option>
+                  {fixtures.map((f) => <option key={f.id} value={f.id}>{f.opponent} · {f.stage}</option>)}
+                </select>
+              </Field>
+              <Field label="Stand Name"><input required placeholder="e.g. East Stand / Beacons" value={str('standName')} onChange={(e) => set('standName', e.target.value)} /></Field>
+              <div className="cms-modal-row2">
+                <Field label="Price (INR)"><input type="number" min={0} required value={num('priceInr', '250')} onChange={(e) => set('priceInr', Number(e.target.value))} /></Field>
+                <Field label="Capacity"><input type="number" min={1} required value={num('capacity', '500')} onChange={(e) => set('capacity', Number(e.target.value))} /></Field>
+              </div>
+            </>
+          )}
+
+          {module === 'Voting & polls' && (
+            <>
+              <Field label="Poll Question"><input required value={str('question')} onChange={(e) => set('question', e.target.value)} /></Field>
+              <Field label="Description"><textarea rows={2} value={str('description')} onChange={(e) => set('description', e.target.value)} /></Field>
+              {isNew && (
+                <Field label="Options (one per line)">
+                  <textarea
+                    required
+                    rows={4}
+                    placeholder={'Maximiliano Urruti\nFederico Boasso\nLéo David'}
+                    value={str('optionsText')}
+                    onChange={(e) => set('optionsText', e.target.value)}
+                  />
+                </Field>
+              )}
+            </>
+          )}
+
           {module === 'Club store' && (
             <>
               <Field label="Product Name"><input required value={str('name')} onChange={(e) => set('name', e.target.value)} /></Field>
@@ -234,6 +276,15 @@ function buildPayload(module: Module, form: Record<string, unknown>): Record<str
   }
   if (module === 'Sponsors') {
     return { name: form.name, tier: form.tier || 'Partner', season: Number(form.season ?? new Date().getFullYear()), websiteUrl: form.websiteUrl || null, logoUrl: form.logoUrl || null, status };
+  }
+  if (module === 'Tickets') {
+    return { fixtureId: form.fixtureId, standName: form.standName, priceInr: Number(form.priceInr ?? 250), capacity: Number(form.capacity ?? 500), status };
+  }
+  if (module === 'Voting & polls') {
+    const options = typeof form.optionsText === 'string'
+      ? form.optionsText.split('\n').map((s) => s.trim()).filter(Boolean)
+      : undefined;
+    return { question: form.question, description: form.description || null, ...(options ? { options } : {}), status };
   }
   return { name: form.name, category: form.category || 'Kits', priceInr: Number(form.priceInr ?? 999), description: form.description || null, imageUrl: form.imageUrl || null, status };
 }

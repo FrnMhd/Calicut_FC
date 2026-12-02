@@ -6,6 +6,8 @@ import { SquadModule } from './modules/squad/squad.module';
 import { EditorialModule } from './modules/editorial/editorial.module';
 import { FixturesModule } from './modules/fixtures/fixtures.module';
 import { ClubModule } from './modules/club/club.module';
+import { AdministratorsModule } from './modules/administrators/administrators.module';
+import { TicketsModule } from './modules/tickets/tickets.module';
 
 @Module({
   imports: [
@@ -16,6 +18,8 @@ import { ClubModule } from './modules/club/club.module';
     EditorialModule,
     FixturesModule,
     ClubModule,
+    AdministratorsModule,
+    TicketsModule,
   ],
 })
 export class AppModule {}

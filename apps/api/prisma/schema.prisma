@@ -55,9 +55,16 @@ enum ReservationStatus {
   EXPIRED
 }
 
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+}
+
 model Admin {
   id String @id @default(uuid()) @db.Uuid
   email String @unique
+  role AdminRole @default(ADMIN)
   inviteHash String? @unique
   inviteExpires DateTime?
   passwordHash String?

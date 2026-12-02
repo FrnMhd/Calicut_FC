@@ -83,6 +83,8 @@ const MODULE_ENDPOINT: Partial<Record<Module, string>> = {
   'Honours': '/honours',
   'News & editorial': '/news',
   'Fixtures & results': '/fixtures',
+  'Tickets': '/tickets',
+  'Voting & polls': '/polls',
   'Moments & TV': '/moments',
   'Sponsors': '/sponsors',
   'Club store': '/store',
@@ -148,6 +150,10 @@ export function createApiService(): AsyncContentService {
       if (m === 'Club store') {
         const rows = await apiJson<Array<{ id: string; name: string; category: string; priceInr: number; status: string }>>('/store');
         return remember(m, rows.map((r) => ({ id: r.id, title: r.name, detail: `${r.category} · ₹${r.priceInr}`, status: toLabel(r.status) })));
+      }
+      if (m === 'Tickets') {
+        const rows = await apiJson<Array<{ id: string; standName: string; priceInr: number; capacity: number; reservedCount: number; status: string; fixture?: { opponent: string } }>>('/tickets');
+        return remember(m, rows.map((r) => ({ id: r.id, title: `${r.standName} (${r.fixture?.opponent ?? 'Match'})`, detail: `₹${r.priceInr} · ${r.reservedCount}/${r.capacity} reserved`, status: toLabel(r.status) })));
       }
       if (m === 'Voting & polls') {
         const rows = await apiJson<Array<{ id: string; question: string; status: string; options?: Array<{ label: string }> }>>('/polls');

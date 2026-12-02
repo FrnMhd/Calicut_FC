@@ -18,6 +18,7 @@ test('public endpoints return 200 and admin endpoints enforce 401 without sessio
       '/public/sponsors',
       '/public/store',
       '/public/polls',
+      '/public/tickets',
       '/public/settings',
     ]) {
       const res = await fetch(`${base}${path}`);
@@ -35,6 +36,8 @@ test('public endpoints return 200 and admin endpoints enforce 401 without sessio
       '/admin/sponsors',
       '/admin/store',
       '/admin/polls',
+      '/admin/tickets',
+      '/admin/administrators',
       '/admin/settings',
       '/admin/audit-logs',
       '/admin/media',

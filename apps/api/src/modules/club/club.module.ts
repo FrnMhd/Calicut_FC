@@ -56,6 +56,28 @@ class AdminClubController {
     return { ...created, resolvedLogoUrl: resolveMediaPath(created.logoUrl) };
   }
 
+  @Patch('sponsors/:id')
+  async updateSponsor(@Req() req: AdminRequest, @Param('id', new ParseUUIDPipe()) id: string, @Body() body: Record<string, unknown>) {
+    const existing = await this.db.sponsor.findFirst({ where: { id, deletedAt: null } });
+    if (!existing) throw new NotFoundException('Sponsor not found');
+    const admin = actorId(req);
+    const updated = await this.db.sponsor.update({
+      where: { id },
+      data: {
+        name: typeof body.name === 'string' && body.name.trim() ? body.name.trim() : undefined,
+        tier: typeof body.tier === 'string' && body.tier.trim() ? body.tier.trim() : undefined,
+        season: body.season !== undefined ? Number(body.season) : undefined,
+        websiteUrl: body.websiteUrl !== undefined ? (typeof body.websiteUrl === 'string' ? body.websiteUrl.trim() || null : null) : undefined,
+        logoUrl: body.logoUrl !== undefined ? (typeof body.logoUrl === 'string' ? body.logoUrl.trim() || null : null) : undefined,
+        sortOrder: body.sortOrder !== undefined ? Number(body.sortOrder) : undefined,
+        status: body.status !== undefined ? parseStatus(body.status) : undefined,
+        updatedById: admin,
+      },
+    });
+    await recordAudit(this.db, { actorAdminId: admin, action: 'UPDATE', entityType: 'Sponsor', entityId: id });
+    return { ...updated, resolvedLogoUrl: resolveMediaPath(updated.logoUrl) };
+  }
+
   @Delete('sponsors/:id')
   async deleteSponsor(@Req() req: AdminRequest, @Param('id', new ParseUUIDPipe()) id: string) {
     const existing = await this.db.sponsor.findFirst({ where: { id, deletedAt: null } });
@@ -173,6 +195,35 @@ class AdminClubController {
     });
     await recordAudit(this.db, { actorAdminId: admin, action: 'CREATE', entityType: 'Poll', entityId: created.id });
     return created;
+  }
+
+  @Patch('polls/:id')
+  async updatePoll(@Req() req: AdminRequest, @Param('id', new ParseUUIDPipe()) id: string, @Body() body: Record<string, unknown>) {
+    const existing = await this.db.poll.findFirst({ where: { id, deletedAt: null } });
+    if (!existing) throw new NotFoundException('Poll not found');
+    const admin = actorId(req);
+    const updated = await this.db.poll.update({
+      where: { id },
+      data: {
+        question: typeof body.question === 'string' && body.question.trim() ? body.question.trim() : undefined,
+        description: body.description !== undefined ? (typeof body.description === 'string' ? body.description.trim() || null : null) : undefined,
+        status: body.status !== undefined ? parseStatus(body.status) : undefined,
+        updatedById: admin,
+      },
+      include: { options: true },
+    });
+    await recordAudit(this.db, { actorAdminId: admin, action: 'UPDATE', entityType: 'Poll', entityId: id });
+    return updated;
+  }
+
+  @Delete('polls/:id')
+  async deletePoll(@Req() req: AdminRequest, @Param('id', new ParseUUIDPipe()) id: string) {
+    const existing = await this.db.poll.findFirst({ where: { id, deletedAt: null } });
+    if (!existing) throw new NotFoundException('Poll not found');
+    const admin = actorId(req);
+    await this.db.poll.update({ where: { id }, data: { deletedAt: new Date(), deletedById: admin, updatedById: admin } });
+    await recordAudit(this.db, { actorAdminId: admin, action: 'DELETE', entityType: 'Poll', entityId: id });
+    return { ok: true };
   }
 
   // Site settings (Club info, Homepage, SEO, Supporters)
