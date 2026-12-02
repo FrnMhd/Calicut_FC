@@ -3,7 +3,7 @@ on:
   push:
     branches: [engineering/phase-4-cms]
   pull_request:
-    paths: ['apps/api/**', '.github/workflows/backend-foundation.yml']
+    paths: ['apps/api/**', 'apps/cms/**', '.github/workflows/backend-foundation.yml']
 permissions:
   contents: read
 jobs:
@@ -45,3 +45,12 @@ jobs:
       - run: npm test
       - run: npm run test:db
       - run: npm audit --audit-level=high
+      - name: Install browser and CMS dependencies
+        working-directory: .
+        run: |
+          npm ci --ignore-scripts
+          npm ci --ignore-scripts --prefix apps/cms
+          npx playwright install --with-deps chromium
+      - name: Verify administrator login in real browser against PostgreSQL
+        working-directory: apps/cms
+        run: node test/admin-auth-browser.cjs
