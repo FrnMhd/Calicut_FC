@@ -108,12 +108,20 @@ npm start
 
 ---
 
-## 5. First-Time Database Setup (Fresh Neon DB)
-Once deployed and migrations (`npm run db:migrate`) have run:
-1. **Seed static club data & media** (optional, one-time):
+## 5. First-Time Database & Media Seeding (Fresh Neon DB)
+
+> **Note:** Your current Neon database (`cfc_db`) and Cloudinary account (`wzrxx7yt`) are **already seeded**. You only need to run this step if you provision a brand-new empty database/media account.
+
+Once migrations (`npm run db:migrate`) have run:
+1. **Seed all club data & upload static media to Cloudinary/S3/Local:**
    ```sh
    cd apps/api && node prisma/seed-static-site.cjs
    ```
+   This idempotent script:
+   - Uploads all static media (`public/players/*.webp`, `public/opponents/*.webp`, `public/sponsors/*`, `public/matchday/*.webp`, `public/crest.webp`, and `src/assets/match.webp`, `shield.webp`, `champions.webp`) to whichever `MEDIA_STORAGE` driver is configured (`cloudinary`, `s3`, or `local`) and records them in `MediaAsset`.
+   - Upserts **31 players**, **2 honours**, **3 news articles**, **11 fixtures**, **3 store products**, **5 sponsors**, and **4 site settings** (`club-info`, `homepage`, `seo`, `supporters`) as `PUBLISHED`.
+   *(Safe to re-run: it skips already-uploaded assets and upserts DB records by slug/key.)*
+
 2. **Invite your first `SUPER_ADMIN`** (valid 1 hour):
    ```sh
    cd apps/api && node prisma/invite-admin.cjs your-email@calicutfc.in
