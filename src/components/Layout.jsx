@@ -5,7 +5,7 @@ import { SponsorLaser } from "./SponsorLaser";
 import React, { useEffect, useRef, useState } from "react";
 
 import sections from "../../data/club-sections.json";
-import { useLiveClubSections } from "../lib/public-api.js";
+import { useLiveClubSections, useLiveSponsors } from "../lib/public-api.js";
 export const pages = {
   home: "Home",
   club: "The club",
@@ -169,6 +169,10 @@ export const kitPartners = [
 
 export function Footer() {
   const sponsorSurface = useRef(null);
+  const liveSponsors = useLiveSponsors();
+  const partners = liveSponsors.length
+    ? liveSponsors.map((s) => ({ name: s.name, role: s.tier, logo: s.resolvedLogoUrl || s.logoUrl }))
+    : kitPartners.map(([name, role]) => ({ name, role, logo: null }));
   return (
     <footer className="club-footer">
       <section className="partner-wall" aria-label="Season three kit partners">
@@ -180,10 +184,10 @@ export function Footer() {
         </div>
         <div className="wrap partner-wall-content">
           <ul ref={sponsorSurface}>
-            {kitPartners.map(([name, role]) => (
-              <li key={name}>
-                <SponsorLogo name={name}/>
-                <small>{role}</small>
+            {partners.map((p) => (
+              <li key={p.name}>
+                {p.logo ? <img src={p.logo} alt={p.name} loading="lazy" style={{ maxHeight: 42, width: "auto", objectFit: "contain" }} /> : <SponsorLogo name={p.name} />}
+                <small>{p.role}</small>
               </li>
             ))}
           </ul>
