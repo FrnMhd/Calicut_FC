@@ -42,6 +42,7 @@ model Admin {
   email String @unique
   inviteHash String? @unique
   inviteExpires DateTime?
+  passwordHash String?
   credentialId String? @unique
   publicKey Bytes?
   counter BigInt @default(0)
@@ -64,4 +65,11 @@ model AdminChallenge {
   adminId String? @db.Uuid
   expires DateTime
   @@index([expires])
+}
+
+model AdminPasswordAttempt {
+  key String @id
+  windowStart DateTime
+  count Int
+  @@index([windowStart])
 }

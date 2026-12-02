@@ -11,7 +11,7 @@ async function invite() {
     const fields = {inviteHash:createHash('sha256').update(token).digest('hex'), inviteExpires:new Date(Date.now()+3600000)};
     await db.$transaction(async tx => {
       const admin = await tx.admin.upsert({where:{email}, create:{email}, update:{}});
-      const changed = await tx.admin.updateMany({where:{id:admin.id,credentialId:null,disabled:false},data:fields});
+      const changed = await tx.admin.updateMany({where:{id:admin.id,credentialId:null,passwordHash:null,disabled:false},data:fields});
       if (!changed.count) throw new Error('Account already enrolled or disabled');
     });
     console.log(token);

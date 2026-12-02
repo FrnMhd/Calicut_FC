@@ -46,3 +46,24 @@ test('admin session requires an active account, a current session and same-origi
    else process.env.ADMIN_ORIGIN=previous;
  }
 });
+
+
+test('password invitation, login, rate limit, logout and passkey account preservation',async()=>{
+ const {createHash,randomBytes}=require('node:crypto');const {createApp}=require('../dist/bootstrap');const previous=process.env.ADMIN_ORIGIN;process.env.ADMIN_ORIGIN='http://localhost:5174';
+ const db=new PrismaClient({adapter:new (require('@prisma/adapter-pg').PrismaPg)({connectionString:process.env.DATABASE_URL})});const invite=randomBytes(32).toString('base64url'),email=invite+'@example.invalid',password='unique test passphrase 2026';
+ const admin=await db.admin.create({data:{email,inviteHash:createHash('sha256').update(invite).digest('hex'),inviteExpires:new Date(Date.now()+60000)}});
+ const app=await createApp();try{await app.listen(0,'127.0.0.1');const url=(await app.getUrl())+'/api/v1/admin/auth/';const post=(path,body,extra={})=>fetch(url+path,{method:'POST',headers:{origin:process.env.ADMIN_ORIGIN,'Content-Type':'application/json',...extra},body:JSON.stringify(body)});
+ assert.equal((await post('password/enroll',{email,password,invite},{origin:'https://wrong.example'})).status,401);
+ assert.equal((await post('password/enroll',{email,password:'short',invite})).status,400);
+ const enrolled=await post('password/enroll',{email,password,invite});assert.equal(enrolled.status,201);const first=enrolled.headers.get('set-cookie').split(';')[0];assert.match(enrolled.headers.get('set-cookie'),/HttpOnly; SameSite=Strict/);
+ const stored=await db.admin.findUniqueOrThrow({where:{id:admin.id}});assert.match(stored.passwordHash,/^scrypt:v1:/);assert.equal(stored.inviteHash,null);
+ assert.equal((await post('password/enroll',{email,password,invite})).status,401);
+ assert.equal((await post('password/login',{email,password:'wrong'})).status,401);
+ const login=await post('password/login',{email:email.toUpperCase(),password},{cookie:first});assert.equal(login.status,201);const session=login.headers.get('set-cookie').split(';')[0];assert.notEqual(first,session);
+ assert.equal((await fetch(url+'session',{headers:{cookie:first}})).status,401);
+ assert.equal((await fetch(url+'session',{headers:{cookie:session}})).status,200);
+ await post('logout',{}, {cookie:session});assert.equal((await fetch(url+'session',{headers:{cookie:session}})).status,401);
+ for(let i=0;i<5;i++)assert.equal((await post('password/login',{email,password:'incorrect'})).status,401);
+ assert.equal((await post('password/login',{email,password})).status,429);
+ }finally{await app.close();await db.admin.delete({where:{id:admin.id}});await db.adminPasswordAttempt.deleteMany({where:{key:{in:['login:','enroll:'].map(p=>createHash('sha256').update(p+email).digest('hex'))}}});await db.$disconnect();if(previous===undefined)delete process.env.ADMIN_ORIGIN;else process.env.ADMIN_ORIGIN=previous}
+});

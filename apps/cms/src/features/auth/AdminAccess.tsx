@@ -29,23 +29,26 @@ export function useAdminSession(signed:boolean, setSigned:(value:boolean)=>void)
 }
 export async function logoutAdmin() { await post('logout',{}); }
 export function AdminAccess({onLogin}:{onLogin:()=>void}) {
-  const [enroll,setEnroll]=useState(false),[invite,setInvite]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  const [mode,setMode]=useState<'password'|'passkey'|'enroll'|'passkey-enroll'>('password'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[confirm,setConfirm]=useState(''),[show,setShow]=useState(false),[invite,setInvite]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
   async function submit(event:React.FormEvent) {
     event.preventDefault();
     if (busy) return;
+    if(mode==='enroll'&&password!==confirm){setError('Passwords do not match.');return}
     setBusy(true);setError('');
     try {
-      const options=await post('options',enroll?{invite:invite.trim()}:{});
-      const credential=enroll?await startRegistration({optionsJSON:options}):await startAuthentication({optionsJSON:options});
-      await post('verify',credential);setInvite('');onLogin();
-    } catch {setError('Sign-in could not be completed. Check your passkey or invitation and try again.')}
+      if(mode==='password'||mode==='enroll'){await post(mode==='password'?'password/login':'password/enroll',{email:email.trim(),password,...(mode==='enroll'?{invite:invite.trim()}:{})})}else{const options=await post('options',mode==='passkey-enroll'?{invite:invite.trim()}:{});const credential=mode==='passkey-enroll'?await startRegistration({optionsJSON:options}):await startAuthentication({optionsJSON:options});await post('verify',credential)}
+      setInvite('');setPassword('');setConfirm('');onLogin();
+    } catch {setError('Sign-in could not be completed. Check your credentials or invitation, or retry later.')}
     finally {setBusy(false)}
   }
-  return <GlassShell><h1>{enroll?'Accept invitation':'Welcome back'}</h1><p className="lgs__sub">Calicut FC administration</p>
+  const enrolling=mode==='enroll'||mode==='passkey-enroll',usesPassword=mode==='password'||mode==='enroll';
+  const changeMode=(next:typeof mode)=>{setMode(next);setError('');setInvite('');setPassword('');setConfirm('');setShow(false)};
+  return <GlassShell><h1>{enrolling?'Accept invitation':'Welcome back'}</h1><p className="lgs__sub">Calicut FC administration</p>
     <form className="lgs__form" onSubmit={submit}>
-      {enroll && <label>Invitation code<input type="password" autoComplete="off" required value={invite} onChange={e=>setInvite(e.target.value)}/></label>}
-      {error && <p role="alert" className="lgs__error">{error}</p>}
-      <button className="lgs__submit" disabled={busy}>{busy?'Waiting for passkey…':enroll?'Create admin passkey':'Sign in with passkey'}</button>
-      <button type="button" disabled={busy} onClick={()=>{setEnroll(!enroll);setError('');setInvite('')}}>{enroll?'Back to sign in':'Use an invitation'}</button>
-    </form></GlassShell>;
+      {usesPassword&&<><label>Email<input type="email" autoComplete="username" required maxLength={254} value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type={show?'text':'password'} autoComplete={enrolling?'new-password':'current-password'} required minLength={enrolling?15:undefined} maxLength={256} value={password} onChange={e=>setPassword(e.target.value)}/></label><button type="button" aria-pressed={show} onClick={()=>setShow(v=>!v)}>{show?'Hide password':'Show password'}</button>{enrolling&&<><p>Use at least 15 characters. A unique passphrase is recommended.</p><label>Confirm password<input type={show?'text':'password'} autoComplete="new-password" required minLength={15} maxLength={256} value={confirm} onChange={e=>setConfirm(e.target.value)}/></label></>}</>}
+      {enrolling&&<label>Invitation code<input type="password" autoComplete="off" required maxLength={43} value={invite} onChange={e=>setInvite(e.target.value)}/></label>}
+      {error&&<p role="alert" className="lgs__error">{error}</p>}
+      <button className="lgs__submit" disabled={busy}>{busy?'Verifying…':mode==='password'?'Sign in':mode==='enroll'?'Create administrator password':mode==='passkey'?'Continue with passkey':'Create admin passkey'}</button>
+      {mode==='password'?<><button type="button" disabled={busy} onClick={()=>changeMode('passkey')}>Sign in with passkey</button><button type="button" disabled={busy} onClick={()=>changeMode('enroll')}>Use an invitation</button></>:<><button type="button" disabled={busy} onClick={()=>changeMode('password')}>Back to sign in</button>{mode==='enroll'&&<button type="button" disabled={busy} onClick={()=>changeMode('passkey-enroll')}>Set up passkey instead</button>}</>}
+    </form><p className="lgs__sub">Authorized administrators only</p></GlassShell>;
 }

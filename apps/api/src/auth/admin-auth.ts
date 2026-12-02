@@ -1,8 +1,9 @@
-import { BadRequestException, Body, CanActivate, Controller, ExecutionContext, Get, Header, Injectable, Module, Post, Req, Res, ServiceUnavailableException, UnauthorizedException, UseGuards } from '@nestjs/common';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { BadRequestException, Body, CanActivate, Controller, ExecutionContext, Get, Header, Injectable, Module, Post, Req, Res, ServiceUnavailableException, UnauthorizedException, UseGuards, HttpException, HttpStatus } from '@nestjs/common';
+import { Throttle, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { generateRegistrationOptions, generateAuthenticationOptions, verifyRegistrationResponse, verifyAuthenticationResponse, type RegistrationResponseJSON, type AuthenticationResponseJSON } from '@simplewebauthn/server';
 import { createHash, randomBytes } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import {normalizeEmail,validEmail,validPassword,hashPassword,verifyPassword,boundedPasswordWork} from './password';
 import { DatabaseModule, DatabaseService } from '../database/database.module';
 
 const digest = (value: string) => createHash('sha256').update(value).digest('hex');
@@ -52,6 +53,58 @@ export class AdminGuard implements CanActivate {
 class AdminController {
   constructor(private readonly db: DatabaseService) {}
 
+  // Atomic fixed-window account throttle shared by every API instance.
+  private async passwordAttempt(key:string,limit:number){
+    const now=new Date(),cutoff=new Date(now.getTime()-15*60000);
+    const rows=await this.db.$queryRaw<{count:number}[]>`INSERT INTO "AdminPasswordAttempt" ("key","windowStart","count") VALUES (${digest(key)},${now},1) ON CONFLICT ("key") DO UPDATE SET "count"=CASE WHEN "AdminPasswordAttempt"."windowStart"<=${cutoff} THEN 1 ELSE LEAST("AdminPasswordAttempt"."count"+1,1000000) END,"windowStart"=CASE WHEN "AdminPasswordAttempt"."windowStart"<=${cutoff} THEN ${now} ELSE "AdminPasswordAttempt"."windowStart" END RETURNING "count"`;
+    if(rows[0].count>limit)throw new HttpException('Too many attempts',HttpStatus.TOO_MANY_REQUESTS);
+  }
+  private async passwordWork<T>(work:()=>Promise<T>){
+    try{return await boundedPasswordWork(work)}catch{throw new ServiceUnavailableException()}
+  }
+  @Post('password/login')
+  @Throttle({default:{limit:10,ttl:60000}})
+  @Header('Cache-Control','no-store')
+  async passwordLogin(@Req() req:IncomingMessage,@Res({passthrough:true}) res:ServerResponse,@Body() body:{email?:unknown,password?:unknown}){
+    requireOrigin(req);
+    const email=normalizeEmail(body?.email),password=body?.password;
+    if(!validEmail(email)||typeof password!=='string'||!password.length||Buffer.byteLength(password,'utf8')>256)throw new UnauthorizedException();
+    await this.passwordAttempt('login:'+email,5);
+    const admin=await this.db.admin.findUnique({where:{email}});
+    const verified=await this.passwordWork(()=>verifyPassword(password,admin?.disabled?null:admin?.passwordHash));
+    if(!verified||!admin||admin.disabled||!admin.passwordHash)throw new UnauthorizedException();
+    const session=token();
+    await this.db.$transaction(async tx=>{
+      // Row lock through guarded update prevents a concurrent disable/reset from issuing a fresh session.
+      const result=await tx.admin.updateMany({where:{id:admin.id,disabled:false,passwordHash:admin.passwordHash},data:{passwordHash:admin.passwordHash}});
+      if(!result.count)throw new UnauthorizedException();
+      await tx.adminSession.deleteMany({where:{OR:[{digest:digest(cookie(req,'session'))},{expires:{lte:new Date()}}]}});
+      await tx.adminSession.create({data:{digest:digest(session),adminId:admin.id,expires:minutes(480)}});
+      await tx.adminPasswordAttempt.deleteMany({where:{key:digest('login:'+email)}});
+    });
+    setCookie(res,'session',session,28800);return {authenticated:true};
+  }
+  @Post('password/enroll')
+  @Throttle({default:{limit:5,ttl:60000}})
+  @Header('Cache-Control','no-store')
+  async passwordEnroll(@Req() req:IncomingMessage,@Res({passthrough:true}) res:ServerResponse,@Body() body:{email?:unknown,password?:unknown,invite?:unknown}){
+    requireOrigin(req);
+    const email=normalizeEmail(body?.email),password=body?.password,invite=body?.invite;
+    if(!validEmail(email)||!validPassword(password)||typeof invite!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(invite))throw new BadRequestException();
+    await this.passwordAttempt('enroll:'+email,5);
+    const admin=await this.db.admin.findFirst({where:{email,disabled:false,passwordHash:null,credentialId:null,inviteHash:digest(invite),inviteExpires:{gt:new Date()}}});
+    if(!admin)throw new UnauthorizedException();
+    const passwordHash=await this.passwordWork(()=>hashPassword(password)),session=token();
+    await this.db.$transaction(async tx=>{
+      const change=await tx.admin.updateMany({where:{id:admin.id,disabled:false,passwordHash:null,credentialId:null,inviteHash:digest(invite),inviteExpires:{gt:new Date()}},data:{passwordHash,inviteHash:null,inviteExpires:null}});
+      if(!change.count)throw new UnauthorizedException();
+      await tx.adminSession.deleteMany({where:{adminId:admin.id}});
+      await tx.adminSession.create({data:{digest:digest(session),adminId:admin.id,expires:minutes(480)}});
+      await tx.adminPasswordAttempt.deleteMany({where:{key:digest('enroll:'+email)}});
+    });
+    setCookie(res,'session',session,28800);return {authenticated:true};
+  }
+
   @Post('options')
   @Header('Cache-Control','no-store')
   async options(@Req() req: IncomingMessage, @Res({passthrough:true}) res: ServerResponse,
@@ -62,7 +115,7 @@ class AdminController {
     let admin;
     if (invite !== undefined) {
       if (typeof invite !== 'string' || invite.length !== 43) throw new UnauthorizedException();
-      admin = await this.db.admin.findFirst({where:{inviteHash:digest(invite),inviteExpires:{gt:new Date()},disabled:false,credentialId:null}});
+      admin = await this.db.admin.findFirst({where:{inviteHash:digest(invite),inviteExpires:{gt:new Date()},disabled:false,passwordHash:null,credentialId:null}});
       if (!admin) throw new UnauthorizedException();
     }
     const options = admin ? await generateRegistrationOptions({
@@ -73,6 +126,7 @@ class AdminController {
     await this.db.$transaction([
       this.db.adminChallenge.deleteMany({where:{expires:{lte:new Date()}}}),
       this.db.adminSession.deleteMany({where:{expires:{lte:new Date()}}}),
+      this.db.adminPasswordAttempt.deleteMany({where:{windowStart:{lt:minutes(-60)}}}),
       this.db.adminChallenge.create({data:{digest:digest(secret),purpose:admin?.inviteHash || 'login',
         adminId:admin?.id, challenge:options.challenge, expires:minutes(5)}})
     ]);
@@ -98,7 +152,7 @@ class AdminController {
       if (!verification?.verified || !verification.registrationInfo) throw new UnauthorizedException();
       const key = verification.registrationInfo.credential;
       await this.db.$transaction(async tx => {
-        const change = await tx.admin.updateMany({where:{id:pending.adminId!,disabled:false,credentialId:null,
+        const change = await tx.admin.updateMany({where:{id:pending.adminId!,disabled:false,passwordHash:null,credentialId:null,
           inviteHash:pending.purpose,inviteExpires:{gt:new Date()}},data:{credentialId:key.id,
           publicKey:Buffer.from(key.publicKey),counter:key.counter,inviteHash:null,inviteExpires:null}});
         if (!change.count) throw new UnauthorizedException();
