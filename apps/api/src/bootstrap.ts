@@ -31,6 +31,9 @@ export async function createApp() {
   app.enableCors({
     origin: (origin, cb) => {
       if (!origin || !publicOrigins.length || publicOrigins.includes(origin)) return cb(null, true);
+      if (process.env.NODE_ENV !== 'production' && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) {
+        return cb(null, true);
+      }
       return cb(null, false);
     },
     methods: ['GET', 'HEAD', 'OPTIONS'],
