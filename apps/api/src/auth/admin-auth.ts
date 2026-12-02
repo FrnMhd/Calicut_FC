@@ -38,12 +38,13 @@ function requireOrigin(req: IncomingMessage) {
 export class AdminGuard implements CanActivate {
   constructor(private readonly db: DatabaseService) {}
   async canActivate(context: ExecutionContext) {
-    const request = context.switchToHttp().getRequest<IncomingMessage>();
+    const request = context.switchToHttp().getRequest<IncomingMessage & { adminId?: string }>();
     if (!['HEAD','GET','OPTIONS'].includes(request.method || '')) requireOrigin(request);
     const session = await this.db.adminSession.findFirst({where:{
       digest:digest(cookie(request,'session')), expires:{gt:new Date()}, admin:{disabled:false}
     }});
     if (!session) throw new UnauthorizedException();
+    request.adminId = session.adminId;
     return true;
   }
 }

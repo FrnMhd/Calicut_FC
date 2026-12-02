@@ -1,5 +1,21 @@
-import { AdminAuthModule } from "./auth/admin-auth";
 import { Module } from '@nestjs/common';
+import { AdminAuthModule } from './auth/admin-auth';
 import { HealthModule } from './health/health.module';
-@Module({imports:[HealthModule,AdminAuthModule]})
+import { MediaModule } from './media/media.module';
+import { SquadModule } from './modules/squad/squad.module';
+import { EditorialModule } from './modules/editorial/editorial.module';
+import { FixturesModule } from './modules/fixtures/fixtures.module';
+import { ClubModule } from './modules/club/club.module';
+
+@Module({
+  imports: [
+    HealthModule,
+    AdminAuthModule,
+    MediaModule,
+    SquadModule,
+    EditorialModule,
+    FixturesModule,
+    ClubModule,
+  ],
+})
 export class AppModule {}
