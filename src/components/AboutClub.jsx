@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import sections from "../../data/club-sections.json";
 import honours from "../../data/honours.json";
 import fixtures from "../../data/fixtures.json";
-import { useLiveHonours } from "../lib/public-api.js";
+import { useLiveClubSections, useLiveFixtures, useLiveHonours } from "../lib/public-api.js";
 import champions from "../assets/champions.webp";
 import shield from "../assets/shield.webp";
 import kit from "../assets/home-kit.webp";
@@ -70,6 +70,8 @@ function HonoursArchive() {
 }
 
 export function AboutClub() {
+  const liveSections = useLiveClubSections(sections);
+  const liveFixtures = useLiveFixtures(fixtures);
   return (
     <article className="about-feature">
       <header className="ac-cover">
@@ -165,7 +167,7 @@ export function AboutClub() {
               <i className="ac-chevron" aria-hidden="true" />
             </a>
             <div className="ac-chapter-list">
-              {sections.filter(s => !["club","club/stadium"].includes(s.path)).map(s =>
+              {liveSections.filter(s => !["club","club/stadium"].includes(s.path)).map(s =>
                 <a key={s.path} href={"/"+s.path}>
                   {s.label}<i className="ac-chevron" aria-hidden="true" />
                 </a>
@@ -175,7 +177,7 @@ export function AboutClub() {
           <details>
             <summary>Across Super League Kerala</summary>
             <p>
-              {fixtures.leagueClubs
+              {(liveFixtures.leagueClubs || [])
                 .filter((n) => n !== "Calicut FC")
                 .join(" · ")}
             </p>

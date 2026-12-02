@@ -5,6 +5,7 @@ import { SponsorLaser } from "./SponsorLaser";
 import React, { useEffect, useRef, useState } from "react";
 
 import sections from "../../data/club-sections.json";
+import { useLiveClubSections } from "../lib/public-api.js";
 export const pages = {
   home: "Home",
   club: "The club",
@@ -36,6 +37,7 @@ export function Brand() {
   );
 }
 export function Header({ page }) {
+  const liveSections = useLiveClubSections(sections);
   const [clubOpen, setClubOpen] = useState(false);
   const clubControl = useRef(null);
   const clubGroup = useRef(null);
@@ -111,7 +113,7 @@ export function Header({ page }) {
                   The club <span aria-hidden="true">⌄</span>
                 </button>
                 <ul id="club-subnavigation" hidden={!clubOpen}>
-                  {sections.map((item) => (
+                  {liveSections.map((item) => (
                     <li key={item.path}>
                       <a
                         href={"/" + item.path}

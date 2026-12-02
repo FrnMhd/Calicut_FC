@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 const DEFAULT_API = "http://127.0.0.1:3001/api/v1/public";
+const cache = new Map();
 
 export function publicApiBase() {
   const configured =
@@ -16,15 +17,17 @@ export function resolvePublicMediaSrc(src) {
   return "/" + src.replace(/^\//, "");
 }
 
-async function fetchPublic(path) {
-  if (typeof fetch !== "function") return null;
-  try {
-    const res = await fetch(`${publicApiBase()}${path}`, { cache: "no-store" });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
+function fetchPublic(path) {
+  if (typeof fetch !== "function" || typeof window === "undefined") return Promise.resolve(null);
+  if (!cache.has(path)) {
+    cache.set(
+      path,
+      fetch(`${publicApiBase()}${path}`, { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
+    );
   }
+  return cache.get(path);
 }
 
 export function useLivePlayers(fallback) {
@@ -183,6 +186,44 @@ export function useLiveStore(fallback) {
   return items;
 }
 
+export function useLiveMoments(fallback) {
+  const [items, setItems] = useState(fallback);
+  useEffect(() => {
+    let active = true;
+    fetchPublic("/moments").then((rows) => {
+      if (!active || !Array.isArray(rows) || rows.length === 0) return;
+      setItems(
+        rows.map((r) => ({
+          id: r.id,
+          title: r.title,
+          category: r.kind,
+          youtubeId: r.externalUrl || "",
+          mediaUrl: r.resolvedMediaUrl || r.mediaUrl || null,
+        })),
+      );
+    });
+    return () => {
+      active = false;
+    };
+  }, [fallback]);
+  return items;
+}
+
+export function useLiveSponsors() {
+  const [items, setItems] = useState([]);
+  useEffect(() => {
+    let active = true;
+    fetchPublic("/sponsors").then((rows) => {
+      if (!active || !Array.isArray(rows)) return;
+      setItems(rows);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  return items;
+}
+
 export function useLiveSettings() {
   const [settings, setSettings] = useState({});
   useEffect(() => {
@@ -196,4 +237,10 @@ export function useLiveSettings() {
     };
   }, []);
   return settings;
+}
+
+export function useLiveClubSections(fallback) {
+  const settings = useLiveSettings();
+  const sections = settings?.["club-info"]?.sections;
+  return Array.isArray(sections) && sections.length ? sections : fallback;
 }

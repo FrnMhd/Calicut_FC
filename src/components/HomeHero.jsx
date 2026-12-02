@@ -3,7 +3,7 @@ import Crosshair from "./Crosshair";
 import { useCrosshairEnabled } from "../hooks/useCrosshairEnabled.js";
 import squad from "../../data/squad.json";
 import honours from "../../data/honours.json";
-import { resolvePublicMediaSrc, useLivePlayers } from "../lib/public-api.js";
+import { resolvePublicMediaSrc, useLiveHonours, useLivePlayers, useLiveSettings } from "../lib/public-api.js";
 import { crest } from "./Layout";
 import "./home-hero.css";
 
@@ -14,8 +14,12 @@ const shield = honours.find(honour => honour.year === 2026 && honour.season === 
 
 export function HomeHero() {
   const liveSquad = useLivePlayers(squad);
+  const liveHonours = useLiveHonours(honours);
+  const settings = useLiveSettings();
+  const hp = settings?.homepage || {};
   const liveFeatured = ["maximiliano-urruti", "emil-benny", "mirshad-michu"]
     .map(slug => liveSquad.find(player => player.slug === slug)).filter(Boolean);
+  const liveShield = liveHonours.find(honour => honour.year === 2026 && honour.season === 3) || shield;
   const [active, setActive] = useState(0);
   const heroRef = useRef(null);
   const crosshairEnabled=useCrosshairEnabled();
@@ -24,9 +28,9 @@ export function HomeHero() {
     <div className="poster-field" aria-hidden="true"><div className="pitch-markings"/></div>
     <div className="poster-layout">
       <div className="poster-intro">
-        <p className="poster-city"><span aria-hidden="true"/> KOZHIKODE, KERALA</p>
-        <h1 id="poster-title">Calicut<br/><em>Football</em><br/>Club<span>.</span></h1>
-        <p className="poster-motto">Kerala’s passion.<br/>One league. One vision.</p>
+        <p className="poster-city"><span aria-hidden="true"/> {hp.heroEyebrow || "KOZHIKODE, KERALA"}</p>
+        <h1 id="poster-title">{hp.heroHeadline ? hp.heroHeadline : <>Calicut<br/><em>Football</em><br/>Club<span>.</span></>}</h1>
+        <p className="poster-motto">{hp.heroSubheadline || <>Kerala’s passion.<br/>One league. One vision.</>}</p>
         <a className="poster-button" href="/club">Discover the club <span aria-hidden="true">↗</span></a>
       </div>
       <div className="poster-athlete">{player ? <>
