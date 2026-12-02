@@ -21,6 +21,10 @@ useEffect(()=>{if(!signed)return;let active=true;setLoading(true);Promise.all(mo
 const reset=(m:Module)=>{setPage(m);setSearch('');setEdit(null);setRawEdit(null);setError('');setNotice('')};
 const navigate=(m:Module)=>{if(location.pathname!==routeFor(m))history.pushState(null,'',routeFor(m));reset(m)};
 useEffect(()=>{const sync=()=>{const m=matchRoute(location.pathname);if(!m&&location.pathname!=='/test/feedback.html')history.replaceState(null,'','/admin');reset(m??'Overview')};sync();window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[]);
+const mediaLibrary=adminMode&&page==='Media library';
+const siteSettingPage=adminMode&&(page==='Club information'||page==='Homepage'||page==='SEO'||page==='Supporters');
+const structuredSupported=adminMode&&Boolean(structuredApi.endpointFor(page));
+useEffect(()=>{if(!signed||!structuredSupported)return;let active=true;structuredApi.listRaw(page).then(list=>{if(active)setRawRows(Object.fromEntries(list.map(r=>[String(r.id),r])))}).catch(()=>{});return()=>{active=false}},[signed,page,revision,structuredSupported]);
 const preview=import.meta.env.MODE==='cms-preview';
 if(adminMode&&!signed)return <AdminAccess onLogin={()=>setSigned(true)}/>;
 if(!import.meta.env.DEV){if(!adminMode&&!preview)return <main className="login"><h1>CMS unavailable</h1><p>Production authentication is not configured.</p></main>;}
@@ -30,10 +34,6 @@ const detailedMatchCentre=!adminMode&&page==='Match centre'&&service===defaultSe
 const detailedFixtures=!adminMode&&page==='Fixtures & results'&&service===defaultService;
 const detailedNews=!adminMode&&page==='News & editorial'&&service===defaultService;
 const playerStatistics=!adminMode&&page==='Player statistics'&&service===defaultService;
-const mediaLibrary=adminMode&&page==='Media library';
-const siteSettingPage=adminMode&&(page==='Club information'||page==='Homepage'||page==='SEO'||page==='Supporters');
-const structuredSupported=adminMode&&Boolean(structuredApi.endpointFor(page));
-useEffect(()=>{if(!signed||!structuredSupported)return;let active=true;structuredApi.listRaw(page).then(list=>{if(active)setRawRows(Object.fromEntries(list.map(r=>[String(r.id),r])))}).catch(()=>{});return()=>{active=false}},[signed,page,revision,structuredSupported]);
 const rows=(data[page]??[]).filter(r=>(r.title+' '+r.detail).toLowerCase().includes(search.toLowerCase()));
 const mutate=async(action:()=>Promise<void>)=>{try{await action();setRevision(v=>v+1);setError('');setNotice(adminMode?'Saved to database.':'Preview record updated.')}catch{setNotice('');setError(adminMode?'Unable to save record':'Unable to save preview record')}};
 const Layout=DashboardLayout;const OverviewPage=Overview;
