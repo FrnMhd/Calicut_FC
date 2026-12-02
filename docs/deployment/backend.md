@@ -106,6 +106,18 @@ npm start
    ```
 5. Reverse-proxy `api.yourdomain.com` → `127.0.0.1:3001` (with Caddy: `reverse_proxy 127.0.0.1:3001`).
 
+### Option C: Single Vercel Project (Frontend + `/admin` + `/api/*` on one domain)
+If you want **everything in one Vercel project** (`calicut-fc.vercel.app`) with no Render server:
+1. Root `vercel.json` is already configured with `buildCommand: "npm run vercel-build"`, `outputDirectory: "dist"`, `api/index.js` serverless function, and rewrites for `/api/:path*` and `/admin/:path*`.
+2. In Vercel **Project Settings → Environment Variables** (on the single `calicut-fc` project, **Root Directory:** `.`), set:
+   - `NODE_ENV=production`
+   - `VITE_API_BASE=/api/v1/public`
+   - `DATABASE_URL` = your Neon URL
+   - `ADMIN_ORIGIN` = `https://calicut-fc.vercel.app`
+   - `PUBLIC_ORIGIN` = `https://calicut-fc.vercel.app`
+   - `MEDIA_STORAGE=cloudinary` + `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
+3. Deploy. *(Note: Vercel Hobby serverless functions have a 4.5 MB upload body limit on `/api/v1/admin/media/upload`; use external/YouTube URLs for large videos.)*
+
 ---
 
 ## 5. First-Time Database & Media Seeding (Fresh Neon DB)
